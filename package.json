@@ -32,10 +32,10 @@
     "@vitejs/plugin-react": "^6.3.0",
     "dexie": "^4.4.7",
     "fflate": "^0.8.3",
-    "html2canvas-pro": "^2.6.4",
+    "html2canvas-pro": "^2.6.6",
     "jspdf": "^4.2.1",
     "libphonenumber-js": "^1.13.17",
-    "lucide-react": "^1.76.0",
+    "lucide-react": "^1.84.0",
     "motion": "^14.14.0",
     "pdfjs-dist": "^6.5.438",
     "react": "^19.3.1",
@@ -43,7 +43,7 @@
     "react-markdown": "^10.1.0",
     "react-to-print": "^3.3.0",
     "remark-gfm": "^4.0.1",
-    "vite": "^8.3.8",
+    "vite": "^8.4.0",
     "zustand": "^5.1.0"
   },
   "devDependencies": {
@@ -60,7 +60,7 @@
     "tsx": "^4.23.15",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.72.1",
-    "vite": "^8.3.8",
+    "vite": "^8.4.0",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.0"
   }
