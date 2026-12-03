@@ -21,6 +21,7 @@ import {
   type TemplateGroup,
 } from '../../lib/template-presentation';
 import { useResumeStore } from '../../store/useResumeStore';
+import { activeResumePersistence, isCommittedSnapshotCurrent } from '../../lib/resume-persistence';
 
 interface TemplateCenterModalProps {
   isOpen: boolean;
@@ -181,7 +182,15 @@ export function TemplateCenterModal({
   const dialogRef = useRef<HTMLDivElement>(null);
   const isEn = uiLanguage === 'en';
 
-  useDialogFocus({ isOpen, dialogRef, onClose });
+  const applyingRef = useRef(false);
+  const dismissedRef = useRef(false);
+  const [isApplying, setIsApplying] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
+  const handleClose = () => {
+    dismissedRef.current = true;
+    onClose();
+  };
+  useDialogFocus({ isOpen, dialogRef, onClose: handleClose });
 
   const [selectedId, setSelectedId] = useState('cn_demo');
   const [activeFilter, setActiveFilter] = useState<FilterKey>('all');
@@ -255,30 +264,52 @@ export function TemplateCenterModal({
   };
 
   const handleApply = async () => {
-    if (isExactCurrent) return;
+    if (applyingRef.current || (isExactCurrent && !saveFailed)) return;
+    applyingRef.current = true;
+    dismissedRef.current = false;
+    try {
+      if (!isExactCurrent) {
+        const confirmed = await confirm({
+          title: isEn ? 'Use this content template?' : '使用这个内容模板？',
+          message: isEn
+            ? 'Using "' +
+              selectedPresentation.name +
+              '" replaces the active resume content. Target paper size (' +
+              (selectedTemplate.defaultPaperSize?.toUpperCase() || 'A4') +
+              '), resume language, and market standards will be synchronized.'
+            : '使用「' +
+              selectedPresentation.name +
+              '」会替换当前简历内容，并自动同步目标市场格式与纸张规格（' +
+              (selectedTemplate.defaultPaperSize?.toUpperCase() || 'A4') +
+              '），并同步简历语言。',
+          confirmText: isEn ? 'Use content template' : '使用内容模板',
+          cancelText: isEn ? 'Cancel' : '取消',
+          type: 'warning',
+        });
+    
+        if (!confirmed) return;
+        if (dismissedRef.current || !applyTemplate(selectedTemplate.id)) return;
+      }
 
-    const confirmed = await confirm({
-      title: isEn ? 'Use this content template?' : '使用这个内容模板？',
-      message: isEn
-        ? 'Using "' +
-          selectedPresentation.name +
-          '" replaces the active resume content. Target paper size (' +
-          (selectedTemplate.defaultPaperSize?.toUpperCase() || 'A4') +
-          '), resume language, and market standards will be synchronized.'
-        : '使用「' +
-          selectedPresentation.name +
-          '」会替换当前简历内容，并自动同步目标市场格式与纸张规格（' +
-          (selectedTemplate.defaultPaperSize?.toUpperCase() || 'A4') +
-          '），并同步简历语言。',
-      confirmText: isEn ? 'Use content template' : '使用内容模板',
-      cancelText: isEn ? 'Cancel' : '取消',
-      type: 'warning',
-    });
-
-    if (!confirmed) return;
-
-    applyTemplate(selectedTemplate.id);
-    onClose();
+      setIsApplying(true);
+      setSaveFailed(false);
+      const { markdown, profiles, jdText } = useResumeStore.getState();
+      const snapshot = { markdown, profiles, jdText };
+      // The dialog's automatic completion is a durability boundary. Use the
+      // existing ordered writer, not localStorage or an independent DB write.
+      await activeResumePersistence.saveNow(snapshot);
+      if (!isCommittedSnapshotCurrent(snapshot, useResumeStore.getState())) {
+        setSaveFailed(true);
+        return;
+      }
+      if (!dismissedRef.current) onClose();
+    } catch (error) {
+      console.error('[template-center] Could not confirm local template save:', error);
+      setSaveFailed(true);
+    } finally {
+      applyingRef.current = false;
+      setIsApplying(false);
+    }
   };
 
   return createPortal(
@@ -286,7 +317,7 @@ export function TemplateCenterModal({
       <button
         type="button"
         className="absolute inset-0 cursor-default bg-slate-950/65 backdrop-blur-sm"
-        onClick={onClose}
+        onClick={handleClose}
         aria-label={isEn ? 'Close content template library' : '关闭内容模板库'}
       />
 
@@ -326,7 +357,7 @@ export function TemplateCenterModal({
             <button
               type="button"
               onClick={() => {
-                onClose();
+                handleClose();
                 window.dispatchEvent(new Event('pagevela:open-style'));
               }}
               aria-label={isEn ? 'Browse visual resume styles' : '浏览视觉简历模板'}
@@ -337,7 +368,7 @@ export function TemplateCenterModal({
             </button>
             <button
               type="button"
-              onClick={onClose}
+              onClick={handleClose}
               aria-label={isEn ? 'Close content template library' : '关闭内容模板库'}
               className="min-h-10 min-w-10 inline-flex items-center justify-center rounded-xl p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
             >
@@ -508,13 +539,25 @@ export function TemplateCenterModal({
                     : '你的排版和样式设置。'}
                 </div>
 
+                {saveFailed && (
+                  <p role="alert" className="mt-3 text-xs text-rose-700 dark:text-rose-300">
+                    {isEn
+                      ? 'Local save could not be confirmed. Keep this page open and retry or export a backup.'
+                      : '无法确认本地保存成功。请保持页面开启，重试或导出备份。'}
+                  </p>
+                )}
                 <button
                   type="button"
                   onClick={handleApply}
-                  disabled={isExactCurrent}
+                  aria-busy={isApplying}
+                  disabled={isApplying || (isExactCurrent && !saveFailed)}
                   className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-xs font-black text-white shadow-md shadow-indigo-500/20 transition hover:bg-indigo-500 disabled:cursor-default disabled:bg-emerald-600 disabled:shadow-none"
                 >
-                  {isExactCurrent ? (
+                  {isApplying ? (
+                    isEn ? 'Saving template…' : '正在保存模板…'
+                  ) : isExactCurrent && saveFailed ? (
+                    isEn ? 'Retry local save' : '重试本地保存'
+                  ) : isExactCurrent ? (
                     <>
                       <Check className="h-4 w-4" />
                       {isEn ? 'Currently applied' : '当前正在使用'}

@@ -64,3 +64,11 @@ Run `pnpm run typecheck`, `pnpm run lint`, `pnpm run test`, `pnpm run build`, an
 - `src/lib/resume-lifecycle.ts` connects `visibilitychange` (`hidden` only) and `pagehide` to the existing `activeResumePersistence.flush()` queue; there is no new writer, localStorage markdown fallback or second storage baseline. It moves the flush attempt earlier when the editor is backgrounded by a mobile OS.
 - `main.tsx` keeps the Zustand persistence subscription alive for the **page lifetime**, including BFCache restores; the old `beforeunload` unsubscribe/flush hook is removed. Read [background lifecycle acceptance](./BACKGROUND_SAVE_LIFECYCLE_20261125.md).
 - Neither lifecycle event can synchronously await IndexedDB; a browser kill or abrupt power loss may still discard in-flight edits. Latest committed revision alone controls the `saved` status. Full unit/CI and new main+Pages must pass before calling the follow-up deployed.
+
+## 2026-12-03：模板库自动完成与数据库提交时序（#349 修复候选）
+
+- 证据：main `2ca434de` 的 [main-push CI #45932555522](https://github.com/kunlong-luo/pagevela/actions/runs/45932555522) 与 [定时 CI #46747320958](https://github.com/kunlong-luo/pagevela/actions/runs/46747320958) 均在 `international-market.e2e.ts` 的 US 模板刷新后选中状态失败（首次和重试）；[定时 CI #47020045745](https://github.com/kunlong-luo/pagevela/actions/runs/47020045745) 成功，但不能代替生产 push 门禁。
+- 源码机制：`applyTemplate` 同步更新轻量 settings 和 Zustand、清除旧 settings journal；正文/档案由 `main.tsx` 订阅通过 350ms 防抖队列保存。模板库原先立即自动关闭，重载时启动代码优先读取已提交 IndexedDB 档案。不能把新设置单独重放到旧正文。该时序与两次失败吻合，但未在完整应用本地复现，尚不能证明是唯一根因。
+- 候选范围：只调整 `TemplateCenterModal.tsx` 的模板库确认/重试，复用 `activeResumePersistence.saveNow` 与当前快照比较；自动关闭等待真实提交，保存期间防重复确认，失败保留明确双语提示和重试机会，允许用户主动关闭以保留备份入口。未改变持久化协议、跨标签事务、旧版恢复规则或其他应用模板入口；未承诺浏览器强杀时保存。测试增加受控 Chromium Web Lock 阻塞场景，释放锁后立即断言真实 IndexedDB 正文和档案市场/纸张/日期一起落盘并重载；旧回归不删、不延长等待掩盖竞争。
+- 本地有限验证：Node 22 的独立队列时序模型 3/3 通过（同步偏好不代表提交、等待提交后完成、拒绝写入不报告完成）。这不是仓库代码的 Vitest/Playwright 测试；完整 checkout 无法克隆（DNS），Node 24/pnpm 不可用，系统 Chromium 启动后本地 HTTP 导航被环境策略拒绝（ERR_BLOCKED_BY_ADMINISTRATOR）。完整应用复现、实际代码本地测试/构建、故障注入与双语交互仍待验证，不给工程评分加分。
+- 下一验收：可用工作区按 AGENTS.md 安装锁定依赖，复现原失败，运行新增及原国际市场回归、模板库回归和保存/冲突相关测试，检查失败与重试行为；通过本地质量/构建门禁后再走 PR、生产及发版门禁。当前不启动下一个任务。

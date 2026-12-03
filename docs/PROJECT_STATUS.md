@@ -1,6 +1,6 @@
 # Pagevela 项目状态 / Project status
 
-> **核验日期：2026-11-27。** 此处是精确 Git SHA 的验收快照，不是实时 Actions 控制台。最新版正式发布包仍为 [v2.8.4](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.4)，随后合并到 main 的代码**不会自动进入历史 ZIP/TAR**。
+> **核验日期：2026-12-03（修复候选分支，未合并）。** 此处是精确 Git SHA 的验收快照，不是实时 Actions 控制台。最新版正式发布包仍为 [v2.8.4](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.4)，随后合并到 main 的代码**不会自动进入历史 ZIP/TAR**。
 
 ## 已完成的同 SHA 生产验收
 
@@ -22,13 +22,13 @@
 - **[#342](https://github.com/kunlong-luo/pagevela/pull/342) 已上线：** 完整主分支 CI 及同 SHA Pages 均成功，详见 [专项说明](./QUICK_PDF_SMART_SPLIT_INTEGRITY_20261126.md)。
 - **[#343](https://github.com/kunlong-luo/pagevela/pull/343) 已上线验收：** 见上表和 [引导恢复](./ONBOARDING_REPLAY_STARTUP_RECOVERY_20261125.md)。
 - **[#344](https://github.com/kunlong-luo/pagevela/pull/344) 紧急备份：** 已完成同 SHA CI/Pages（见上表），详见 [恢复专项](./FULL_LOCAL_DATA_RESET_20261125.md)。
-- **v2.8.5 版本准备：** [Issue #349](https://github.com/kunlong-luo/pagevela/issues/349) / `release/v2.8.5`，[版本 PR #350](https://github.com/kunlong-luo/pagevela/pull/350) 首次 [CI #45925954837](https://github.com/kunlong-luo/pagevela/actions/runs/45925954837) 因版本一致性单测失败（448/449 通过；浏览器任务跳过）；本次修正双语 README 与 RELEASE_NOTES 的新版本链接和标题，保留待发布边界及原测试。新 HEAD 待完整 CI，合并后完整 main CI、同 SHA Pages、Release tag/附件及独立下载校验均未完成。#347/#348 依赖更新单独保留。
+- **v2.8.5 发布阻塞：** [#350](https://github.com/kunlong-luo/pagevela/pull/350) 已合并 `2ca434ded87600a81fee3efc16a3aea80055d2a0`；[main-push CI #45932555522](https://github.com/kunlong-luo/pagevela/actions/runs/45932555522) 的 Chromium US 模板刷新测试初次及重试失败，Pages/Release skipped。[定时 CI #46747320958](https://github.com/kunlong-luo/pagevela/actions/runs/46747320958) 再次出现同一 Chromium 失败；[定时 CI #47020045745](https://github.com/kunlong-luo/pagevela/actions/runs/47020045745) 成功但不是发布门禁所需的 main-push CI。最新正式 Release 仍 v2.8.4。当前 [#349](https://github.com/kunlong-luo/pagevela/issues/349) 同一任务的候选修复：模板库确认后由现有 FIFO 保存队列提交正文与档案设置，提交回执后再自动关闭；增加受控 Web Lock 回归，未修改旧断言。见 [持久化专项](./PERSISTENCE_ARCHITECTURE_20261026.md)。本地仅独立队列模型 3/3 通过；缺完整 checkout、Node 24/pnpm，浏览器本地服务器访问被环境策略阻止。完整应用本地验收、PR CI、合并后 main CI、Pages、Release 与独立下载校验均待完成；不得视为修复已通过。#347/#348 保持独立。
 - **仍未覆盖的风险：** 大画布内存保护和尾页/页间完整性修复尚无低端 Android CPU/内存实测；极快后台强杀仍不保证异步 IndexedDB 落盘；[#262](https://github.com/kunlong-luo/pagevela/issues/262) 的 Android 系统打印、OEM 浏览器、安装 PWA、真实下载单项未各自确认；[#312](https://github.com/kunlong-luo/pagevela/issues/312) 真实打印分页、[#282](https://github.com/kunlong-luo/pagevela/issues/282) 架构/旧客户端冲突与 [#298](https://github.com/kunlong-luo/pagevela/issues/298) 私有安全告警仍待独立审查。
 - **治理清理：** 重复发布归档草稿 [#333](https://github.com/kunlong-luo/pagevela/pull/333) 已关闭、未合并；主分支已包含其可核实的发布证据。旧版已打开的标签页需另行保障兼容。
 
 ## 新会话接手 / Handoff
 
-先读 [AGENTS.md](../AGENTS.md)，查询实时 main / PR / Actions / Releases。#346 已上线；[#345](https://github.com/kunlong-luo/pagevela/issues/345) 已关闭，但严格无历史上下文盲测没有独立证据，不宣称已通过。当前任务 [Issue #349](https://github.com/kunlong-luo/pagevela/issues/349)：先核对版本 PR 最新 HEAD 必需 CI，再合并并完成新版本独立生产与下载归档门禁。真实设备及私有告警另行跟踪；不要为写入文档自身未来 SHA 而无限重启 CI。
+先读 [AGENTS.md](../AGENTS.md)，查询实时 main / PR / Actions / Releases。#346 已上线；[#345](https://github.com/kunlong-luo/pagevela/issues/345) 已关闭，严格无历史上下文盲测仍无独立证据。当前唯一任务 [#349](https://github.com/kunlong-luo/pagevela/issues/349) 的模板提交时序修复，分支 `fix/template-commit-before-close`。先在可执行完整项目的本地工作区复现、运行国际市场与模板库回归及质量/构建检查；本地完成前不启动下一任务。随后独立核验 PR、main-push CI、同 SHA Pages、Release 与归档。真实设备及私有告警仍另行跟踪。
 
 ## 工程评分与交付规则
 
