@@ -286,7 +286,7 @@ export function TemplateCenterModal({
           cancelText: isEn ? 'Cancel' : '取消',
           type: 'warning',
         });
-    
+
         if (!confirmed) return;
         if (dismissedRef.current || !applyTemplate(selectedTemplate.id)) return;
       }
@@ -386,6 +386,7 @@ export function TemplateCenterModal({
                   key={filter.value}
                   type="button"
                   onClick={() => chooseFilter(filter.value)}
+                  disabled={isApplying}
                   aria-pressed={active}
                   className={
                     'flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-bold transition ' +
@@ -416,6 +417,7 @@ export function TemplateCenterModal({
                     key={template.id}
                     type="button"
                     onClick={() => setSelectedId(template.id)}
+                    disabled={isApplying}
                     aria-pressed={selected}
                     aria-label={presentation.name}
                     className={
@@ -551,7 +553,10 @@ export function TemplateCenterModal({
                   onClick={handleApply}
                   aria-busy={isApplying}
                   disabled={isApplying || (isExactCurrent && !saveFailed)}
-                  className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-xs font-black text-white shadow-md shadow-indigo-500/20 transition hover:bg-indigo-500 disabled:cursor-default disabled:bg-emerald-600 disabled:shadow-none"
+                  className={
+                    'mt-5 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-black text-white transition disabled:cursor-default disabled:shadow-none ' +
+                    (isApplying ? 'bg-slate-500' : isExactCurrent && !saveFailed ? 'bg-emerald-600' : 'bg-indigo-600 shadow-md shadow-indigo-500/20 hover:bg-indigo-500')
+                  }
                 >
                   {isApplying ? (
                     isEn ? 'Saving template…' : '正在保存模板…'

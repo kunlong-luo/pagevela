@@ -72,3 +72,9 @@ Run `pnpm run typecheck`, `pnpm run lint`, `pnpm run test`, `pnpm run build`, an
 - 候选范围：只调整 `TemplateCenterModal.tsx` 的模板库确认/重试，复用 `activeResumePersistence.saveNow` 与当前快照比较；自动关闭等待真实提交，保存期间防重复确认，失败保留明确双语提示和重试机会，允许用户主动关闭以保留备份入口。未改变持久化协议、跨标签事务、旧版恢复规则或其他应用模板入口；未承诺浏览器强杀时保存。测试增加受控 Chromium Web Lock 阻塞场景，释放锁后立即断言真实 IndexedDB 正文和档案市场/纸张/日期一起落盘并重载；旧回归不删、不延长等待掩盖竞争。
 - 本地有限验证：Node 22 的独立队列时序模型 3/3 通过（同步偏好不代表提交、等待提交后完成、拒绝写入不报告完成）。这不是仓库代码的 Vitest/Playwright 测试；完整 checkout 无法克隆（DNS），Node 24/pnpm 不可用，系统 Chromium 启动后本地 HTTP 导航被环境策略拒绝（ERR_BLOCKED_BY_ADMINISTRATOR）。完整应用复现、实际代码本地测试/构建、故障注入与双语交互仍待验证，不给工程评分加分。
 - 下一验收：可用工作区按 AGENTS.md 安装锁定依赖，复现原失败，运行新增及原国际市场回归、模板库回归和保存/冲突相关测试，检查失败与重试行为；通过本地质量/构建门禁后再走 PR、生产及发版门禁。当前不启动下一个任务。
+
+### 2026-12-03：首个 PR CI 通过与失败重试补强
+
+- [PR #352](https://github.com/kunlong-luo/pagevela/pull/352) 首个 HEAD `a3d5a8179afa671cfe5899f2738938ae09e6760d` 的 [CI #47031873090](https://github.com/kunlong-luo/pagevela/actions/runs/47031873090) 已通过。实际 Chromium 日志：247 项，246 通过、1 跳过；原 US 重载测试和受控 Web Lock 测试均执行并通过。quality、Firefox/WebKit 关键回归及 build-and-test 均成功。该证据仅适用于首个 HEAD，不等于已上线。
+- 复查发现保存中仍允许切换模板/筛选项，禁用主按钮会继承完成态绿色。本轮阻止保存期间的模板/筛选切换，独立显示保存中中性状态；显式关闭及备份入口保留。新增单次 Web Lock 拒绝测试：保留对话框和原已提交正文，显示失败、允许重试，重试后重载验证正文及市场/纸型。修正新增测试的确认对话框正则，不改变既有断言。新增代码尚待当前 HEAD CI 与完整本地运行。
+- 本轮实际环境复查：`git ls-remote` 无法解析 github.com，Node v22.16.0、pnpm 不存在；系统 TypeScript 5.8.3 不替代项目固定版本。没有完成完整本地复现、构建、测试或真实设备验证。继续同一 #349/#352，保持草稿和评分 88/100；当前本地任务未结束，不生成下一任务命令。
