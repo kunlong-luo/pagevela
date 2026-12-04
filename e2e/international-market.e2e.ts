@@ -345,6 +345,113 @@ test.describe('international market flows', () => {
     );
   });
 
+  test('template completion waits for the locked IndexedDB write', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'Controlled Web Lock regression; normal reload assertions still run in every browser.');
+    await page.goto('/?page=editor');
+    await expect.poll(() => readActiveMarkdown(page)).not.toBeNull();
+    const original = await readActiveMarkdown(page);
+
+    await page.getByRole('button', { name: /Browse resume templates|浏览与切换简历模板/ }).click();
+    const dialog = page.getByRole('dialog', { name: /Choose a content template|选择内容模板/ });
+    await dialog.getByRole('button', { name: 'US Software Engineer (Resume)' }).click();
+    await dialog.getByRole('button', { name: /Use content template|使用内容模板/ }).click();
+    const confirm = page.getByRole('dialog', { name: /Use this content template\?|使用这个内容模板？/ });
+
+    // Hold the same production write lock without modifying stored resume data.
+    await page.evaluate(() => new Promise<void>((resolve, reject) => {
+      void navigator.locks.request('resume-craft:indexeddb-write', () => new Promise<void>((release) => {
+        window.addEventListener('pagevela-e2e:release-template-lock', () => release(), { once: true });
+        resolve();
+      })).catch(reject);
+    }));
+    try {
+      await confirm.getByRole('button', { name: /Use content template|使用内容模板/ }).click();
+      await expect(dialog.getByRole('button', { name: /Saving template|正在保存模板/ })).toBeDisabled();
+      await expect(dialog).toBeVisible();
+      await expect(dialog.getByRole('button', { name: 'US Software Engineer (Resume)' })).toBeDisabled();
+      expect(await readActiveMarkdown(page)).toBe(original);
+    } finally {
+      await page.evaluate(() => window.dispatchEvent(new Event('pagevela-e2e:release-template-lock')));
+    }
+    await expect(dialog).toBeHidden();
+    // No polling or extra delay after automatic completion: the committed content
+    // must already be available, and the active profile must match its metadata.
+    const committed = await readActiveMarkdown(page);
+    expect(committed).toContain('# Alex Chen');
+    const saved = await page.evaluate(() => new Promise<unknown>((resolve, reject) => {
+      const request = indexedDB.open('resume-craft');
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => {
+        const db = request.result;
+        const tx = db.transaction('profiles', 'readonly');
+        const record = tx.objectStore('profiles').get(localStorage.getItem('resume-active-profile-id') || '');
+        tx.onerror = () => { db.close(); reject(tx.error); };
+        tx.oncomplete = () => { db.close(); resolve(record.result); };
+      };
+    }));
+    expect(saved).toMatchObject({
+      templateId: 'us_swe',
+      markdown: committed,
+      settings: { marketRegion: 'us', paperSize: 'letter', dateStyle: 'month-short' },
+    });
+    await page.reload();
+    const layout = await openLayout(page);
+    await expect(layout.getByRole('button', { name: 'US', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(layout.getByRole('button', { name: /US Letter/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(await readActiveMarkdown(page)).toBe(committed);
+  });
+
+  test('template save rejection keeps the dialog open and allows a durable retry', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'Controlled one-shot Web Lock failure.');
+    await page.goto('/?page=editor');
+    await expect.poll(() => readActiveMarkdown(page)).not.toBeNull();
+    const original = await readActiveMarkdown(page);
+
+    await page.getByRole('button', { name: /Browse resume templates|浏览与切换简历模板/ }).click();
+    const dialog = page.getByRole('dialog', { name: /Choose a content template|选择内容模板/ });
+    await dialog.getByRole('button', { name: 'US Software Engineer (Resume)' }).click();
+    await dialog.getByRole('button', { name: /Use content template|使用内容模板/ }).click();
+    const confirm = page.getByRole('dialog', { name: /Use this content template\?|使用这个内容模板？/ });
+    await expect(confirm).toBeVisible();
+
+    // Reject exactly the next production save-lock request, then restore
+    // the real browser implementation before retrying. No database is cleared.
+    await page.evaluate(() => {
+      const locks = navigator.locks;
+      const originalRequest = locks.request;
+      Object.defineProperty(locks, 'request', {
+        configurable: true,
+        value: (name: string, ...args: unknown[]) => {
+          if (name === 'resume-craft:indexeddb-write') {
+            Reflect.deleteProperty(locks, 'request');
+            return Promise.reject(new DOMException('Injected test write refusal', 'NotAllowedError'));
+          }
+          return Reflect.apply(originalRequest, locks, [name, ...args]);
+        },
+      });
+    });
+
+    try {
+      await confirm.getByRole('button', { name: /Use content template|使用内容模板/ }).click();
+      await expect(dialog.getByRole('alert')).toContainText('Local save could not be confirmed');
+      await expect(dialog).toBeVisible();
+      expect(await readActiveMarkdown(page)).toBe(original);
+      const retry = dialog.getByRole('button', { name: 'Retry local save' });
+      await expect(retry).toBeEnabled();
+      await retry.click();
+      await expect(dialog).toBeHidden();
+      const committed = await readActiveMarkdown(page);
+      expect(committed).toContain('# Alex Chen');
+      await page.reload();
+      const layout = await openLayout(page);
+      await expect(layout.getByRole('button', { name: 'US', exact: true })).toHaveAttribute('aria-pressed', 'true');
+      await expect(layout.getByRole('button', { name: /US Letter/ })).toHaveAttribute('aria-pressed', 'true');
+      expect(await readActiveMarkdown(page)).toBe(committed);
+    } finally {
+      await page.evaluate(() => { Reflect.deleteProperty(navigator.locks, 'request'); });
+    }
+  });
+
   test('US template synchronizes Letter market settings and survives reload', async ({ page }) => {
     await page.goto('/?page=editor');
     await applyTemplate(page, 'US Software Engineer (Resume)');
