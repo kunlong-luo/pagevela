@@ -65,3 +65,8 @@ GitHub 私有安全告警 [#298](https://github.com/kunlong-luo/pagevela/issues/
 G0 #356 / PR #357 final acceptance: protected merge `d737092073df104f29140d39b74aa0e26a240611`; [PR CI #47482360867](https://github.com/kunlong-luo/pagevela/actions/runs/47482360867), [main CI #47483989939](https://github.com/kunlong-luo/pagevela/actions/runs/47483989939) (8/8 jobs), [same-SHA Pages #47484946821](https://github.com/kunlong-luo/pagevela/actions/runs/47484946821), [final record](https://github.com/kunlong-luo/pagevela/issues/356#issuecomment-7434220574) all passed. 449 unit tests, 247 Chromium passed/1 skipped, four full cross-browser shards plus headed proof; 95 Markdown/462 local links. Release v2.8.5 unchanged (release workflow no-op); 88/100 unchanged. No local full runner or new hardware proof.
 
 [G1 #358](https://github.com/kunlong-luo/pagevela/issues/358) 基于该 SHA 获取完整未截断 Git tree（459 entries / 418 blobs），[唯一盘点清单](./engineering/FILE_INVENTORY.md) 仍为草案。未完成内容和引用审查、忽略规则执行、G1 PR CI/合并/Pages；不预写成功。
+
+
+## 2026-12-05：G1 初始草案 CI 与第二批审查
+
+[PR #359](https://github.com/kunlong-luo/pagevela/pull/359) 初始 HEAD `1843549e72b460dbc7fcf1aea35858dbb9dcfbf3` 的 [PR CI #47512466853](https://github.com/kunlong-luo/pagevela/actions/runs/47512466853) 完成 success：quality、Chromium、critical cross-browser、build-and-test；main-only shards 按 PR 条件 skipped。[Security Inventory #47512466859](https://github.com/kunlong-luo/pagevela/actions/runs/47512466859) success（仅报告）。此证据不替代完整 G1 引用审查或后续 HEAD CI。新增 16 个精确基线源码条目证据，累计 40/418；378 待审查。[唯一盘点](./engineering/FILE_INVENTORY.md) 增加远程只读证据采集方案（临时 CI 分支限定，运行结果尚待核实）。仍为 Draft，不合并、不发版，88/100 不变。
