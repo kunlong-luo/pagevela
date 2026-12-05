@@ -70,3 +70,8 @@ G0 #356 / PR #357 final acceptance: protected merge `d737092073df104f29140d39b74
 ## 2026-12-05：G1 初始草案 CI 与第二批审查
 
 [PR #359](https://github.com/kunlong-luo/pagevela/pull/359) 初始 HEAD `1843549e72b460dbc7fcf1aea35858dbb9dcfbf3` 的 [PR CI #47512466853](https://github.com/kunlong-luo/pagevela/actions/runs/47512466853) 完成 success：quality、Chromium、critical cross-browser、build-and-test；main-only shards 按 PR 条件 skipped。[Security Inventory #47512466859](https://github.com/kunlong-luo/pagevela/actions/runs/47512466859) success（仅报告）。此证据不替代完整 G1 引用审查或后续 HEAD CI。新增 16 个精确基线源码条目证据，累计 40/418；378 待审查。[唯一盘点](./engineering/FILE_INVENTORY.md) 增加远程只读证据采集方案（临时 CI 分支限定，运行结果尚待核实）。仍为 Draft，不合并、不发版，88/100 不变。
+
+
+## 2026-12-05：G1 全量远程扫描已执行，忽略规则修正待复验
+
+[PR #359](https://github.com/kunlong-luo/pagevela/pull/359) HEAD `114f6ad36f2c9c1865bb626497d1cf9864225a76` 的 [完整 PR CI #47515405782](https://github.com/kunlong-luo/pagevela/actions/runs/47515405782) success，quality、Chromium、critical cross-browser、required aggregate success；main-only shard skipped。实际 [quality 日志](https://github.com/kunlong-luo/pagevela/actions/runs/47515405782/job/145659711014) 96 Markdown/468 links、61 unit files；G1 collector 418 条日志与冻结 tree SHA 逐项匹配，412 text/6 binary，[JSON artifact #15930489614](https://github.com/kunlong-luo/pagevela/actions/runs/47515405782/artifacts/15930489614) 上传成功（未独立读取 ZIP）。1683 条词法候选边、1265 URL 记录不等于语义/外部验收。唯一 [清单](./engineering/FILE_INVENTORY.md) 418 行已录入词法证据，其中 56 行有针对性内容证据、362 行需语义复核。实际 post-quality diff 为 OG PNG 修改和两项 Python 缓存；增加 __pycache__/ 与 /artifacts/，最新 CI 复验待完成，不掩盖 OG 跟踪差异。无文件删除、移动、运行时/依赖/版本修改。88/100 不变；保持 Draft，不开启 G2。

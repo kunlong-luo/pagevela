@@ -129,9 +129,10 @@ def main():
         row["inbound"] = sorted(inbound[path])
         row["outbound"] = sorted(outbound[path])
     # Check actual generated paths after existing quality commands. Distinguish hypothetical paths.
-    examples = ["dist/index.html", "dist/sw.js", "node_modules/.pnpm", "coverage",
-                "playwright-report", "test-results", "blob-report", "artifacts/promotion/pagevela-demo.mp4",
-                "scripts/__pycache__", "scripts/tests/__pycache__", ".pytest_cache", ".venv",
+    examples = ["dist/index.html", "dist/sw.js", "node_modules/.pnpm", "coverage/index.html",
+                "playwright-report/index.html", "test-results/example/trace.zip", "blob-report/report.zip", "artifacts/promotion/pagevela-demo.mp4",
+                "scripts/__pycache__/verify_release_assets.cpython-314.pyc",
+                "scripts/tests/__pycache__/test_verify_release_assets.cpython-314.pyc", ".pytest_cache/v/cache/nodeids", ".venv/pyvenv.cfg",
                 "tsconfig.tsbuildinfo", ".env.example", "public/og-card.png"]
     probes = []
     for path in examples:
@@ -141,6 +142,15 @@ def main():
     status = git("status", "--porcelain=v1", "--untracked-files=all").decode().splitlines()
     tracked_diff = git("diff", "HEAD", "--name-status").decode().splitlines()
     candidate = tree("HEAD")
+    og_path = "public/og-card.png"
+    og_blobs = {"baseline": base[og_path]["sha"], "checkout": candidate[og_path]["sha"],
+                "generated": git("hash-object", og_path).decode().strip()}
+    actual_cache_paths = sorted(str(p) for p in pathlib.Path("scripts").rglob("*.pyc"))
+    for path in actual_cache_paths:
+        if not git("check-ignore", "-v", "--", path, ok=(0, 1)).strip():
+            raise ValueError(f"Actual Python cache not ignored: {path}")
+    if not git("check-ignore", "-v", "--", "artifacts/promotion/pagevela-demo.mp4", ok=(0, 1)).strip():
+        raise ValueError("Promotion artifact path not ignored")
     report = {"base": args.base, "pr_head": args.head, "checkout": git("rev-parse", "HEAD").decode().strip(),
               "base_files": len(base), "candidate_files": len(candidate),
               "deleted": sorted(base.keys() - candidate.keys()),
@@ -148,7 +158,7 @@ def main():
               "changed": sorted(p for p in base.keys() & candidate.keys() if base[p] != candidate[p]),
               "text_files": sum(r["text"] for r in rows.values()), "files": list(rows.values()),
               "status_after_quality": status, "tracked_diff_after_quality": tracked_diff,
-              "ignore_probes": probes, "limitations": "Lexical candidates only; no runtime reachability, external network/owner confirmation or hardware proof."}
+              "ignore_probes": probes, "actual_python_cache_paths": actual_cache_paths, "og_blobs": og_blobs, "limitations": "Lexical candidates only; no runtime reachability, external network/owner confirmation or hardware proof."}
     output = pathlib.Path(args.output)
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("G1_SUMMARY " + json.dumps({k: v for k, v in report.items() if k != "files"}, ensure_ascii=False))
