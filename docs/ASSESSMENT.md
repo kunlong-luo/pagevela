@@ -50,3 +50,6 @@
 [2026-11-22：76 分](./ASSESSMENT_20261122.md) · [2026-11-23：84 分](./ASSESSMENT_20261123.md) · [2026-11-24：86 分](./ASSESSMENT_20261124.md) · [2026-11-24：87 分](./ASSESSMENT_20261124_R2.md)。以上历史文件可保留失败流水及当时“待合并”的描述，**不是当前状态**。
 
 [项目状态](./PROJECT_STATUS.md) · [同 SHA 工程验收台账](./ENGINEERING_ACCEPTANCE_20261124.md) · [跨标签页冲突设计](./CROSS_TAB_CONFLICT_GUARD_20261124.md) · [档案 ID 唯一性](./PROFILE_ID_UNIQUENESS_20261124.md) · [文档目录](./README.md)
+
+
+> **G0 最终复评 / G1 启动：88/100（不变）。** G0 #356 / PR #357 final acceptance: protected merge `d737092073df104f29140d39b74aa0e26a240611`; [PR CI #47482360867](https://github.com/kunlong-luo/pagevela/actions/runs/47482360867), [main CI #47483989939](https://github.com/kunlong-luo/pagevela/actions/runs/47483989939) (8/8 jobs), [same-SHA Pages #47484946821](https://github.com/kunlong-luo/pagevela/actions/runs/47484946821), [final record](https://github.com/kunlong-luo/pagevela/issues/356#issuecomment-7434220574) all passed. 449 unit tests, 247 Chromium passed/1 skipped, four full cross-browser shards plus headed proof; 95 Markdown/462 local links. Release v2.8.5 unchanged (release workflow no-op); 88/100 unchanged. No local full runner or new hardware proof. G1 盘点尚未验收，不增分；[G1 #358](https://github.com/kunlong-luo/pagevela/issues/358)。

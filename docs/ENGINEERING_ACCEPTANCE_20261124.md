@@ -58,3 +58,10 @@
 GitHub 私有安全告警 [#298](https://github.com/kunlong-luo/pagevela/issues/298)、Android 系统打印和安装 PWA [#262](https://github.com/kunlong-luo/pagevela/issues/262)、全纸型/模板/语言 Auto Fit 组合 [#312](https://github.com/kunlong-luo/pagevela/issues/312)、旧版打开标签页与照片/档案元数据冲突恢复 [#282](https://github.com/kunlong-luo/pagevela/issues/282)。负责人已确认过 Android 微信整体验收，但不能扩展为这些分项通过。
 
 [状态](./PROJECT_STATUS.md) · [88 分工程复评](./ASSESSMENT.md) · [版本发布操作](../RELEASING.md) · [历史文档](./history/README.md)
+
+
+## 2026-12-05：G0 最终验收与 G1 盘点基线
+
+G0 #356 / PR #357 final acceptance: protected merge `d737092073df104f29140d39b74aa0e26a240611`; [PR CI #47482360867](https://github.com/kunlong-luo/pagevela/actions/runs/47482360867), [main CI #47483989939](https://github.com/kunlong-luo/pagevela/actions/runs/47483989939) (8/8 jobs), [same-SHA Pages #47484946821](https://github.com/kunlong-luo/pagevela/actions/runs/47484946821), [final record](https://github.com/kunlong-luo/pagevela/issues/356#issuecomment-7434220574) all passed. 449 unit tests, 247 Chromium passed/1 skipped, four full cross-browser shards plus headed proof; 95 Markdown/462 local links. Release v2.8.5 unchanged (release workflow no-op); 88/100 unchanged. No local full runner or new hardware proof.
+
+[G1 #358](https://github.com/kunlong-luo/pagevela/issues/358) 基于该 SHA 获取完整未截断 Git tree（459 entries / 418 blobs），[唯一盘点清单](./engineering/FILE_INVENTORY.md) 仍为草案。未完成内容和引用审查、忽略规则执行、G1 PR CI/合并/Pages；不预写成功。
