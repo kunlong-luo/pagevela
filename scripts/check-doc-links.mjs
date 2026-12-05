@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const entryPoints = [
-  'README.md', 'README.zh-CN.md', 'CHANGELOG.md', 'RELEASE_NOTES.md',
+  'AGENTS.md', 'README.md', 'README.zh-CN.md', 'CHANGELOG.md', 'RELEASE_NOTES.md',
   'RELEASING.md', 'CONTRIBUTING.md', 'PROMOTION.md',
   'SECURITY.md', 'SUPPORT.md', 'CODE_OF_CONDUCT.md',
 ];

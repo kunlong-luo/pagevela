@@ -12,9 +12,28 @@
 | [#337 清理全量本地数据](https://github.com/kunlong-luo/pagevela/pull/337) | **已上线：`bb347487`**。两处确认 UI 共用完整清理、等待写入队列、分阶段显示失败 | [清理专项测试](./FULL_LOCAL_DATA_RESET_20261125.md)；[main CI](https://github.com/kunlong-luo/pagevela/actions/runs/45591475788) + [Pages](https://github.com/kunlong-luo/pagevela/actions/runs/45593665011) success，跨来源数据不删；旧版其他标签页仍需先关闭 |
 | v2.8.4 归档完整性 | 归档独立校验及发布验收文档已统一，重复 PR #333 已关闭 | [归档工作流 #45559458817](https://github.com/kunlong-luo/pagevela/actions/runs/45559458817) success；统一 [发布验收报告](./V2_8_4_RELEASE_ACCEPTANCE_20261124.md)、[发布手册](../RELEASING.md) 和 [Release Notes](../RELEASE_NOTES.md)；不改动已发布附件 |
 
-**发版收敛：** #343、#344、#346 已完成同 SHA 生产验收；[PR #352](https://github.com/kunlong-luo/pagevela/pull/352) 模板持久化修复已通过完整 main CI/Pages，[v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5) 已正式发布。独立下载归档两次验证已通过；[Issue #351](https://github.com/kunlong-luo/pagevela/issues/351) 当前仅待 [PR #355](https://github.com/kunlong-luo/pagevela/pull/355) 文档最终 CI、合并和同 SHA Pages 验收；#345 已关闭但严格盲测无独立证据，#353/#354 不混入本任务。完成发布及文档门槛后再选择 P1/P2。状态以 [PROJECT_STATUS](./PROJECT_STATUS.md) 为准。
+**发版收敛：** #343、#344、#346 已完成同 SHA 生产验收；[PR #352](https://github.com/kunlong-luo/pagevela/pull/352) 模板持久化修复已通过完整 main CI/Pages，[v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5) 已正式发布。独立下载归档两次验证已通过；[Issue #351](https://github.com/kunlong-luo/pagevela/issues/351) 已关闭；[PR #355](https://github.com/kunlong-luo/pagevela/pull/355) 文档最终 CI、保护合并和同 SHA Pages 验收均完成；#345 已关闭但严格盲测无独立证据，#353/#354 不混入本任务。发布及文档门槛已完成，以下 G0–G7 为现行唯一工程顺序；P1/P2 保留为既有技术背景。状态以 [PROJECT_STATUS](./PROJECT_STATUS.md) 为准。
 
-## 下阶段 P1：性能与移动端真实体验
+## 现行工程治理顺序 G0–G7（2026-12-05）
+
+来源：[已批准规格](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7431918411)；上一任务 [final #351 acceptance](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7432176566)。[G0 #356](https://github.com/kunlong-luo/pagevela/issues/356) 是当前唯一治理任务，以下 G1–G7 为候选任务而非已经启动。每阶段内一个可独立验收的改动一个 Issue/分支/PR/会话；发现高优先级数据安全或发布故障时记录理由并先处理唯一阻塞。所有阶段适用 AGENTS 的精确 SHA 门禁；无本地 runner 时使用负责人批准的完整远程 CI，明确证据边界。目标 95+ 仅为方向，正式七维评分按已部署证据调整。
+
+| 阶段 | 边界与交付 | 专项验收 |
+| --- | --- | --- |
+| G0 工程规范 | AGENTS、唯一现行路线图、[目录规范](./engineering/DIRECTORY_POLICY.md)、双语入口、索引、状态、台账及 AGENTS 链接检查。仅文档与必要脚本 | 本地路径链接检查、确切 HEAD 完整 PR CI、正常保护合并、完整 main CI 与同 SHA Pages；无运行时/资产/版本变化 |
+| G1 文件盘点 | 精确 SHA 的 git tracked 清单、哈希、用途与引用证据、retain/optimize/merge/move/archive/delete/ignore/owner-confirm、目标与回滚。检查 .gitignore；仅小范围安全清理 | 静态/动态 import、public URL、构建/脚本/工作流/测试/文档、历史及外部引用核对；git check-ignore、干净构建后差异；不批准任何仅凭名称或重复字节的删除 |
+| G2 文档信息架构 | 当前契约、快照、历史、运营分类；单一事实归属、稳定入口；必要时兼容链接；核对 #282（已关闭）、#200/#115（开放）及其剩余风险 | 所有本地链接、受影响 anchor、双语 README、索引、脚本/测试路径、历史证据保留；不凭旧状态关闭 Issue；增强 anchor/外链审计单独分项 |
+| G3 组件与设计系统 | 先审 CustomSelect 键盘/overlay 交互；按域拆 Editor、Header、BasicInfoEditor、RawTextImportModal、BackupDraftModal、TemplateCenterModal、Preview；不引入第二套组件库 | 品牌 UI、tokens、focus、键盘/读屏/touch、双语言双主题桌面移动端；行为回归与渲染证据 |
+| G4 算法 | ATS C++/C# 边界源正则问题、大小写/别名去重与误报（先复现）；PDF textItemsToLines 最坏 O(N²) 审查、排序聚类及增量均值；Markdown 无损 round-trip；Auto Fit 24 步/4 停滞边界及恢复；PDF raster 全像素安全、内存及扫描代价 | 各自独立任务，边缘输入、正确性、复杂度、合成多栏、基准时耗/内存、内容保留；ATS 标明启发式，不以降低正确性换性能 |
+| G5 架构 | Store slices 与 command/use-case 渐进拆分；衡量全档案 read/clear/bulkPut 写放大，等价测试后才考虑增量事务；冲突恢复照片及完整元数据 | atomic snapshot、FIFO、迁移、IndexedDB compare/write、保存回执、旧标签兼容、失败恢复及完整数据回读；禁止一次性架构搬迁 |
+| G6 性能 | 先基线再优化：LCP/INP/CLS、输入/预览延迟、React render count、存储 P50/P95、PDF 1/2/3/5/8 页耗时内存、低端 Android/OEM/微信/PWA/系统打印 | 同环境同夹具 before/after；目标 LCP ≤2.5s、INP ≤200ms、CLS ≤0.1 需注明方法与设备；不破坏 hydration 防护与 lazy chunks；构建预算不能当真机数据 |
+| G7 工程质量 | scoped strict typing/any、Hooks lint、import boundary/cycle、coverage 基线、算法性质、依赖清单、#298 授权私有告警、#262/#312 真实设备/打印 | 针对回归、跨浏览器、实际运行质量门禁；区分真实设备、私有告警、包校验与 CI；正式 88/100 仅凭部署证据复评，先前主观 82.5/100 十二维审查非替代 |
+
+G1 候选（不预批准删除）：favicon.ico（核对实际 SVG）、maskable icon（重复内容仍须验证安全区用途）、OG SVG/PNG 源与生成关系、metadata.json/.env.example AI Studio 残留、未用 logo 候选、PROMOTION.md、Vite 重复依赖声明、陈旧 allowBuilds、no-native-select 测试重叠。G1 记录每项依据，不凭此清单直接删除。
+
+G6 构建参考 [quality log](https://github.com/kunlong-luo/pagevela/actions/runs/47304510548/job/144943997083)：welcome gzip 21.7/45 KiB、初始 JS 163/260、CSS 29.2/32、PWA precache raw 2197/2300、lazy PDF gzip 736.6 KiB；仅为当时构建数据。G0 完成记录及下一条 G1 命令必须存于 #356，待全部门槛通过后生成。
+
+## 下阶段 P1：性能与移动端真实体验（既有背景）
 
 1. **页签生命周期与保存耐久性（[#339](https://github.com/kunlong-luo/pagevela/pull/339) 已通过 main CI/Pages）：** [切后台提前写入专项说明](./BACKGROUND_SAVE_LIFECYCLE_20261125.md)。 检查 `pagehide`、`visibilitychange`、手机杀进程及离线断电：异步 IndexedDB 写入不能在页面终止后得到完成保证。先记录等待写入、失败/恢复与重载回读 E2E，考虑更早的写入触发和离开页面前的状态提示；不伪称「关闭即保证保存」。
 2. **长简历/弱设备 Quick PDF（#340/#341/#342 已上线验收）：** [#340 内存预算与分页缓冲复用](./QUICK_PDF_MEMORY_GUARD_20261125.md) 已通过 [CI #45619738725](https://github.com/kunlong-luo/pagevela/actions/runs/45619738725) / [Pages #45620379121](https://github.com/kunlong-luo/pagevela/actions/runs/45620379121)；[#341 尾页内容完整性](./PDF_TRAILING_CONTENT_INTEGRITY_20261125.md) 已通过 [CI #45622118977](https://github.com/kunlong-luo/pagevela/actions/runs/45622118977) / [Pages #45624338741](https://github.com/kunlong-luo/pagevela/actions/runs/45624338741)。目前 [#342 智能分页白色间隔全宽确认](./QUICK_PDF_SMART_SPLIT_INTEGRITY_20261126.md) 已通过 [完整 main CI](https://github.com/kunlong-luo/pagevela/actions/runs/45744581862) 与 [同 SHA Pages](https://github.com/kunlong-luo/pagevela/actions/runs/45745920845)（`d278f889`）。后续量化 A4/Letter、1/2/3/5/8 页的 Canvas 内存峰值、CPU、失败草稿保留与实际打印分页，严禁把静态预算视为 Android 真机实测性能改进。ATS 提交优先保留文字的浏览器打印。
@@ -22,7 +41,7 @@
 3. **Android 验收矩阵。** 按 [#262](https://github.com/kunlong-luo/pagevela/issues/262) 分别记录微信内置浏览器、Chrome、OEM、安装后 PWA 的 PDF 下载/打印、应用回前台和离线。负责人确认的微信整体成功继续保留，但不扩展到尚未测试的每个分项。
 4. **Auto Fit 收敛与打印。** 按 [#312](https://github.com/kunlong-luo/pagevela/issues/312) 在完整纸型/语言/内容组合中收集实际页面测量和打印结果，保留撤销与字号底线，不承诺任意文档可强制一页。
 
-## 下阶段 P2：架构与治理
+## 下阶段 P2：架构与治理（既有背景）
 
 - **拆分 Store、Editor 和 PDF 导出域：** 以真实输入延迟、预览更新时间和 chunk 体积数据先建基线，然后拆分，禁止一次性全局迁移触发数据损坏。
 - **旧版/多标签页数据协议：** 沿用 `resume-craft` IndexedDB、Web Lock 和 BroadcastChannel 兼容标识；处理仍存活的旧代码标签页、照片和完整档案元数据竞争，并能恢复冲突副本。
