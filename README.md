@@ -66,7 +66,7 @@ Check local document links with `pnpm run docs:check`. The documentation quality
 
 ## v2.8.5 release
 
-**Pagevela [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5) was published on 2026-12-04.** The full main CI, same-SHA Pages deployment and release gates passed. Independent post-publication archive verification is still pending; see [project status](docs/PROJECT_STATUS.md), [acceptance ledger](docs/ENGINEERING_ACCEPTANCE_20261124.md) and [Issue #351](https://github.com/kunlong-luo/pagevela/issues/351). Download from [Latest Release](https://github.com/kunlong-luo/pagevela/releases/latest).
+**Pagevela [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5) was published on 2026-12-04.** The full main CI, same-SHA Pages deployment and release gates passed. Independent post-publication archive verification passed twice on 2026-12-05; see [project status](docs/PROJECT_STATUS.md), [acceptance ledger](docs/ENGINEERING_ACCEPTANCE_20261124.md) and [Issue #351](https://github.com/kunlong-luo/pagevela/issues/351). Download from [Latest Release](https://github.com/kunlong-luo/pagevela/releases/latest).
 
 ## v2.8.4 release information
 

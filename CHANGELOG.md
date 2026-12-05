@@ -4,7 +4,7 @@
 
 ## [2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5) — 2026-12-04 (published)
 
-> Formal release, complete main CI and same-SHA Pages succeeded; independent downloaded archive verification is pending in [Issue #351](https://github.com/kunlong-luo/pagevela/issues/351). See [project status](./docs/PROJECT_STATUS.md).
+> Formal release, complete main CI and same-SHA Pages succeeded; independent downloaded archive verification [#47476863569](https://github.com/kunlong-luo/pagevela/actions/runs/47476863569) and [#47477811428](https://github.com/kunlong-luo/pagevela/actions/runs/47477811428) passed; documentation closeout is tracked in [Issue #351](https://github.com/kunlong-luo/pagevela/issues/351). See [project status](./docs/PROJECT_STATUS.md).
 
 - **Template persistence:** [PR #352](https://github.com/kunlong-luo/pagevela/pull/352) waits for the latest ordered IndexedDB profile commit before automatically dismissing the template center; adds controlled-lock and denial/retry regressions. Original US-template reload passed on Chromium, Firefox and WebKit.
 

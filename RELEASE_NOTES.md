@@ -1,8 +1,8 @@
 # Pagevela v2.8.5
 
-**Published / 已发布（2026-12-04）。** [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5) is a formal stable release. Independent post-publication archive verification remains pending.
+**Published / 已发布（2026-12-04）。** [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5) is a formal stable release. Independent post-publication archive verification passed twice on 2026-12-05.
 
-**中文名称：页帆 v2.8.5。** 正式发布已完成，发布后独立下载归档验收跟踪于 [Issue #351](https://github.com/kunlong-luo/pagevela/issues/351)；历史 v2.8.4 资产不修改。
+**中文名称：页帆 v2.8.5。** 正式发布已完成，发布后独立下载归档验收已通过，文档收尾跟踪于 [Issue #351](https://github.com/kunlong-luo/pagevela/issues/351)；历史 v2.8.4 资产不修改。
 
 ## Highlights / 更新重点
 
@@ -18,7 +18,7 @@
 
 Existing IndexedDB, Web Lock, BroadcastChannel and encrypted-share identifiers stay compatible. No new dependencies, native UI or data protocol changes in the version PR. 工作区 JSON 仍为明文；旧标签页、系统强杀、低端 Android 内存峰值、真实打印/OEM/PWA、私有安全告警与严格独立交接盲测未全部验收。自动化通过不等于实机认证；工程评分保持 88/100。
 
-Published source SHA: `fec802964686a3bd6be5837a2fef67bd1bb014aa`; [main CI #47304510548](https://github.com/kunlong-luo/pagevela/actions/runs/47304510548), [同 SHA Pages #47306280900](https://github.com/kunlong-luo/pagevela/actions/runs/47306280900), [Release #47306419904](https://github.com/kunlong-luo/pagevela/actions/runs/47306419904) success. The uploaded assets are `pagevela-2.8.5.zip`, `pagevela-2.8.5.tar.gz`, `SHA256SUMS.txt`. Prepublication package verification succeeded; independent download of the published bytes and its JSON report remain pending. See [project status](./docs/PROJECT_STATUS.md) and [Issue #351](https://github.com/kunlong-luo/pagevela/issues/351).
+Published source SHA: `fec802964686a3bd6be5837a2fef67bd1bb014aa`; [main CI #47304510548](https://github.com/kunlong-luo/pagevela/actions/runs/47304510548), [同 SHA Pages #47306280900](https://github.com/kunlong-luo/pagevela/actions/runs/47306280900), [Release #47306419904](https://github.com/kunlong-luo/pagevela/actions/runs/47306419904) success. The uploaded assets are `pagevela-2.8.5.zip`, `pagevela-2.8.5.tar.gz`, `SHA256SUMS.txt`. Prepublication package verification succeeded; independent published-byte verification [#47476863569](https://github.com/kunlong-luo/pagevela/actions/runs/47476863569) and [#47477811428](https://github.com/kunlong-luo/pagevela/actions/runs/47477811428) succeeded (50 identical files; 4,790,356 uncompressed bytes), and the second JSON report was downloaded and checked. See the engineering ledger for exact hashes. See [project status](./docs/PROJECT_STATUS.md) and [Issue #351](https://github.com/kunlong-luo/pagevela/issues/351).
 
 [发布指南](./RELEASING.md) · [项目状态](./docs/PROJECT_STATUS.md) · [工程验收](./docs/ENGINEERING_ACCEPTANCE_20261124.md) · [评分](./docs/ASSESSMENT.md)
 

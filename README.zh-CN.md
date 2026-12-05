@@ -66,7 +66,7 @@ docs/
 
 ## v2.8.5 正式发布
 
-**Pagevela [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5) 已于 2026-12-04 正式发布。** 完整 main CI、同 SHA Pages 和 Release 已成功；发布后独立下载归档验收仍待完成，见 [项目状态](docs/PROJECT_STATUS.md)、[工程验收台账](docs/ENGINEERING_ACCEPTANCE_20261124.md) 和 [Issue #351](https://github.com/kunlong-luo/pagevela/issues/351)。可用下载包见 [最新正式 Release](https://github.com/kunlong-luo/pagevela/releases/latest)。
+**Pagevela [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5) 已于 2026-12-04 正式发布。** 完整 main CI、同 SHA Pages 和 Release 已成功；2026-12-05 发布后独立下载归档验收两次通过，见 [项目状态](docs/PROJECT_STATUS.md)、[工程验收台账](docs/ENGINEERING_ACCEPTANCE_20261124.md) 和 [Issue #351](https://github.com/kunlong-luo/pagevela/issues/351)。可用下载包见 [最新正式 Release](https://github.com/kunlong-luo/pagevela/releases/latest)。
 
 ## v2.8.4 发布信息
 
