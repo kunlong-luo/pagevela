@@ -9,7 +9,9 @@
 
 > **2026-11-27 后续集成：** #344（[main CI #45809323743](https://github.com/kunlong-luo/pagevela/actions/runs/45809323743) / [Pages #45812963200](https://github.com/kunlong-luo/pagevela/actions/runs/45812963200)）和 #346（[main CI #45813838172](https://github.com/kunlong-luo/pagevela/actions/runs/45813838172) / [Pages #45815666191](https://github.com/kunlong-luo/pagevela/actions/runs/45815666191)）均已同 SHA 验收；当时已验证基线 `0f1abfa3529610fa051f5218268829340ad9a757`。#345 已关闭但严格全新会话盲测无独立证据。[Issue #349](https://github.com/kunlong-luo/pagevela/issues/349) 为版本准备；正式 Release 仍 v2.8.4。评分保持 88/100，详见 [PROJECT_STATUS](./PROJECT_STATUS.md)。
 
-> **2026-12-05 复评：88/100（不变）。** [PR #352](https://github.com/kunlong-luo/pagevela/pull/352) 模板持久化提交时序修复已上线，[main CI #47304510548](https://github.com/kunlong-luo/pagevela/actions/runs/47304510548)、[同 SHA Pages #47306280900](https://github.com/kunlong-luo/pagevela/actions/runs/47306280900)、[Release #47306419904](https://github.com/kunlong-luo/pagevela/actions/runs/47306419904) 均 success，正式 [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5) 已发布；当前已验证生产基线 `fec802964686a3bd6be5837a2fef67bd1bb014aa`。修复恢复原先预期的保存可靠性，不重复给已计分的数据可靠性增分；独立下载归档 [#47476863569](https://github.com/kunlong-luo/pagevela/actions/runs/47476863569) / [#47477811428](https://github.com/kunlong-luo/pagevela/actions/runs/47477811428) 已验收且 JSON 报告复核通过，不重复计分；实际 Android/系统打印与私有告警缺口仍在。详见 [项目状态](./PROJECT_STATUS.md) 和 [工程台账](./ENGINEERING_ACCEPTANCE_20261124.md)。
+> **2026-12-05 复评：88/100（不变）。** [PR #352](https://github.com/kunlong-luo/pagevela/pull/352) 模板持久化提交时序修复已上线，[main CI #47304510548](https://github.com/kunlong-luo/pagevela/actions/runs/47304510548)、[同 SHA Pages #47306280900](https://github.com/kunlong-luo/pagevela/actions/runs/47306280900)、[Release #47306419904](https://github.com/kunlong-luo/pagevela/actions/runs/47306419904) 均 success，正式 [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5) 已发布；当时已验证发布基线 `fec802964686a3bd6be5837a2fef67bd1bb014aa`。修复恢复原先预期的保存可靠性，不重复给已计分的数据可靠性增分；独立下载归档 [#47476863569](https://github.com/kunlong-luo/pagevela/actions/runs/47476863569) / [#47477811428](https://github.com/kunlong-luo/pagevela/actions/runs/47477811428) 已验收且 JSON 报告复核通过，不重复计分；实际 Android/系统打印与私有告警缺口仍在。详见 [项目状态](./PROJECT_STATUS.md) 和 [工程台账](./ENGINEERING_ACCEPTANCE_20261124.md)。
+
+> **2026-12-05 文档闭环及 G0 复评：88/100（不变）。** #351 最终完成，#355 的 `d6fbdbaeec8c4436659038ac2f7a93da61c6c635` · [PR CI #47478016454](https://github.com/kunlong-luo/pagevela/actions/runs/47478016454) · [main CI #47479638336](https://github.com/kunlong-luo/pagevela/actions/runs/47479638336) · [Pages #47480603358](https://github.com/kunlong-luo/pagevela/actions/runs/47480603358) 均成功；网站基线与已发布包分开。[G0 #356](https://github.com/kunlong-luo/pagevela/issues/356) 仅治理文档与链接检查，不预先给分，不声称真机/性能改善。正式七维评分与此前主观十二维 82.5/100 审查分开，95+ 是方向非承诺。G0 最终门槛和复评证据见 #356。
 
 ## 已独立验收的基线 / Proven baseline
 
@@ -37,7 +39,7 @@
 
 ## 仍须明确标记为未完成的风险
 
-- [#282](https://github.com/kunlong-luo/pagevela/issues/282)：旧版跨标签客户端、未保存照片/完整档案元信息、冲突草稿频繁累积、Store/导出域拆分；
+- [#282](https://github.com/kunlong-luo/pagevela/issues/282)（历史 Issue 已关闭；以下剩余风险单独核验）：旧版跨标签客户端、未保存照片/完整档案元信息、冲突草稿频繁累积、Store/导出域拆分；
 - [#312](https://github.com/kunlong-luo/pagevela/issues/312)：全纸型 × 中文/英文 × 模板/页数的组合、隐藏预览和实际打印分页；
 - [#262](https://github.com/kunlong-luo/pagevela/issues/262)：负责人确认过 Android 微信真实设备整体验收，**不等于**每条系统打印、PDF 下载/打开、OEM 浏览器、安装 PWA 单项验收；
 - [#298](https://github.com/kunlong-luo/pagevela/issues/298)：GitHub 私有安全告警待另行核对；registry audit 成功不能替代；
