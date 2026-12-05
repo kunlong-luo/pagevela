@@ -1,12 +1,13 @@
 # Pagevela v2.8.5
 
-**Release preparation / 待发布。** [Expected v2.8.5 release page / 预期发布地址](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5) is not publication evidence; use the live Release and acceptance records to confirm availability.
+**Published / 已发布（2026-12-04）。** [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5) is a formal stable release. Independent post-publication archive verification passed twice on 2026-12-05.
 
-**中文名称：页帆 v2.8.5。** This is the version PR's release preparation, not publication evidence. 正式发布、同 SHA CI/Pages、tag 与独立下载归档验收跟踪于 [Issue #349](https://github.com/kunlong-luo/pagevela/issues/349)；现有 v2.8.4 资产不修改。
+**中文名称：页帆 v2.8.5。** 正式发布已完成，发布后独立下载归档验收已通过，文档收尾跟踪于 [Issue #351](https://github.com/kunlong-luo/pagevela/issues/351)；历史 v2.8.4 资产不修改。
 
 ## Highlights / 更新重点
 
 - **Data integrity / 数据安全：** [#334](https://github.com/kunlong-luo/pagevela/pull/334) protects existing resume content during import and editor-mode changes; [#335](https://github.com/kunlong-luo/pagevela/pull/335) shows Saved only after the latest IndexedDB revision commits; [#336](https://github.com/kunlong-luo/pagevela/pull/336) and [#338](https://github.com/kunlong-luo/pagevela/pull/338) strengthen startup failure recovery. 防止静默覆盖、虚假保存成功与启动读取失败后的误操作。
+- **Template persistence / 模板保存：** [PR #352](https://github.com/kunlong-luo/pagevela/pull/352) waits for the ordered IndexedDB profile commit before automatic template-library dismissal, with pending/failure/retry and controlled-lock regressions. 模板正文及市场、纸型、日期设置在提交后再完成自动关闭。
 - **Recovery / 故障恢复：** [#337](https://github.com/kunlong-luo/pagevela/pull/337) coordinates complete local reset and reports partial failures; [#344](https://github.com/kunlong-luo/pagevela/pull/344) adds a bilingual read-only emergency text backup when clipboard access fails. 清理仅限 Pagevela 数据；纯文本不是完整工作区备份。
 - **Background save / 切后台保存：** [#339](https://github.com/kunlong-luo/pagevela/pull/339) starts queued writes when a tab becomes hidden, with pagehide fallback. 异步写入为尽力而为，不保证系统强杀后仍保存成功。
 - **Quick PDF / 导出保护：** [#340](https://github.com/kunlong-luo/pagevela/pull/340) bounds raster memory and reuses a page canvas; [#341](https://github.com/kunlong-luo/pagevela/pull/341) and [#342](https://github.com/kunlong-luo/pagevela/pull/342) scan full pixel bands to protect trailing and page-gap content. 超出预算时提示使用保留文字的打印方式，不静默降清晰度。
@@ -17,7 +18,7 @@
 
 Existing IndexedDB, Web Lock, BroadcastChannel and encrypted-share identifiers stay compatible. No new dependencies, native UI or data protocol changes in the version PR. 工作区 JSON 仍为明文；旧标签页、系统强杀、低端 Android 内存峰值、真实打印/OEM/PWA、私有安全告警与严格独立交接盲测未全部验收。自动化通过不等于实机认证；工程评分保持 88/100。
 
-Verified pre-release source baseline: `0f1abfa3529610fa051f5218268829340ad9a757` ([main CI #45813838172](https://github.com/kunlong-luo/pagevela/actions/runs/45813838172) / [Pages #45815666191](https://github.com/kunlong-luo/pagevela/actions/runs/45815666191), success). Expected new release assets: `pagevela-2.8.5.zip`, `pagevela-2.8.5.tar.gz`, `SHA256SUMS.txt`. Do not claim publication until the new version merge's own main CI, same-SHA Pages and GitHub Release complete; independently download and verify the published assets before closing [Issue #349](https://github.com/kunlong-luo/pagevela/issues/349).
+Published source SHA: `fec802964686a3bd6be5837a2fef67bd1bb014aa`; [main CI #47304510548](https://github.com/kunlong-luo/pagevela/actions/runs/47304510548), [同 SHA Pages #47306280900](https://github.com/kunlong-luo/pagevela/actions/runs/47306280900), [Release #47306419904](https://github.com/kunlong-luo/pagevela/actions/runs/47306419904) success. The uploaded assets are `pagevela-2.8.5.zip`, `pagevela-2.8.5.tar.gz`, `SHA256SUMS.txt`. Prepublication package verification succeeded; independent published-byte verification [#47476863569](https://github.com/kunlong-luo/pagevela/actions/runs/47476863569) and [#47477811428](https://github.com/kunlong-luo/pagevela/actions/runs/47477811428) succeeded (50 identical files; 4,790,356 uncompressed bytes), and the second JSON report was downloaded and checked. See the engineering ledger for exact hashes. See [project status](./docs/PROJECT_STATUS.md) and [Issue #351](https://github.com/kunlong-luo/pagevela/issues/351).
 
 [发布指南](./RELEASING.md) · [项目状态](./docs/PROJECT_STATUS.md) · [工程验收](./docs/ENGINEERING_ACCEPTANCE_20261124.md) · [评分](./docs/ASSESSMENT.md)
 

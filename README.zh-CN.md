@@ -64,9 +64,9 @@ docs/
 
 运行 `pnpm run docs:check` 检查本地文档链接，CI 的 quality 阶段也会执行。重复的 `README.en.md` 已移除，**英文统一使用 README.md**。
 
-## v2.8.5 发布准备
+## v2.8.5 正式发布
 
-当前源码版本为 **v2.8.5**。[计划发布页 v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5) 是预期发布地址，不代表已发布。验收见 [#349](https://github.com/kunlong-luo/pagevela/issues/349) 和 [项目状态](docs/PROJECT_STATUS.md)；可用下载包请查看 [最新正式 Release](https://github.com/kunlong-luo/pagevela/releases/latest)。
+**Pagevela [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5) 已于 2026-12-04 正式发布。** 完整 main CI、同 SHA Pages 和 Release 已成功；2026-12-05 发布后独立下载归档验收两次通过，见 [项目状态](docs/PROJECT_STATUS.md)、[工程验收台账](docs/ENGINEERING_ACCEPTANCE_20261124.md) 和 [Issue #351](https://github.com/kunlong-luo/pagevela/issues/351)。可用下载包见 [最新正式 Release](https://github.com/kunlong-luo/pagevela/releases/latest)。
 
 ## v2.8.4 发布信息
 

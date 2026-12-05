@@ -2,6 +2,8 @@
 
 > **2026-11-25：v2.8.4 发布包已独立验收。** [Verify Release Archives #45559458817](https://github.com/kunlong-luo/pagevela/actions/runs/45559458817) **success**：独立下载 v2.8.4 发布 ZIP/TAR.GZ/SHA256SUMS、重算 SHA-256、验证 ZIP CRC 与 TAR.GZ，核对 **49 个相同文件（4,771,193 未压缩字节）**；保存 JSON 报告 `published-archive-verification`（artifact `14997601035`）。 [PR #331](https://github.com/kunlong-luo/pagevela/pull/331) 合并为源码 `349d94f05749fcfa52b29ebd9ab2a9e19a44caaf`；该 SHA 新主分支 CI/Pages 属于**另一项验收**，不能从归档核验成功推断已经部署。
 
+> **2026-12-05：v2.8.5 发布包已独立验收（两次）。** [#47476863569](https://github.com/kunlong-luo/pagevela/actions/runs/47476863569) / [#47477811428](https://github.com/kunlong-luo/pagevela/actions/runs/47477811428) 均实际下载 v2.8.5 正式 ZIP、TAR.GZ、SHA256SUMS 并校验成功，50 个相同文件、4,790,356 未压缩字节；verifier 10/10 单测。第二次 [JSON 报告 artifact 15914134646](https://github.com/kunlong-luo/pagevela/actions/runs/47477811428/artifacts/15914134646) 已下载并核对报告 ZIP SHA256 与 CRC、JSON 中版本、文件数、字节数、两个归档哈希和五项 checks。长期证据详见 [工程验收台账](./ENGINEERING_ACCEPTANCE_20261124.md)。不改动历史附件或标签，不代表真机或第三方签名验收。
+
 ## 改进目的
 
 发布包已有 `pagevela-X.Y.Z.zip`、`pagevela-X.Y.Z.tar.gz` 与 `SHA256SUMS.txt`；原工作流在打包时写出校验和。此前只确认了平台附件与服务端摘要；2026-11-25 已从发布页实际下载字节、重新计算摘要并比较 ZIP/TAR 文件内容。这一步独立于 CI、Pages 和 GitHub Release 元数据。

@@ -2,9 +2,11 @@
 
 ## Unreleased
 
-## 2.8.5 — release candidate (2026-11-27)
+## [2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5) — 2026-12-04 (published)
 
-> Version preparation only; formal publication and independent archive verification remain pending under [Issue #349](https://github.com/kunlong-luo/pagevela/issues/349). The current published Release remains v2.8.4 until GitHub confirms otherwise.
+> Formal release, complete main CI and same-SHA Pages succeeded; independent downloaded archive verification [#47476863569](https://github.com/kunlong-luo/pagevela/actions/runs/47476863569) and [#47477811428](https://github.com/kunlong-luo/pagevela/actions/runs/47477811428) passed; documentation closeout is tracked in [Issue #351](https://github.com/kunlong-luo/pagevela/issues/351). See [project status](./docs/PROJECT_STATUS.md).
+
+- **Template persistence:** [PR #352](https://github.com/kunlong-luo/pagevela/pull/352) waits for the latest ordered IndexedDB profile commit before automatically dismissing the template center; adds controlled-lock and denial/retry regressions. Original US-template reload passed on Chromium, Firefox and WebKit.
 
 - **Repository-first development:** [#346](https://github.com/kunlong-luo/pagevela/pull/346) establishes AGENTS.md, one-task handoff and exact-SHA delivery gates; main CI and Pages passed. A strictly isolated fresh-session test is not documented.
 - **2026-11-26 onboarding replay:** [#343](https://github.com/kunlong-luo/pagevela/pull/343) verifies replay and bilingual text integrity on deployed main `5410202`; see [recovery contract](./docs/ONBOARDING_REPLAY_STARTUP_RECOVERY_20261125.md).
