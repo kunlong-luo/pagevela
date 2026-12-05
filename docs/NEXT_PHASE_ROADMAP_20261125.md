@@ -1,6 +1,6 @@
 # Pagevela 下一阶段工程路线图 / 2026-11-25
 
-> **以证据为准的候选计划，不表示所有事项已交付。** 当前正式版仍为 [v2.8.4](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.4)，工程评分 [88/100](./ASSESSMENT.md)。历史决策见 [2026-11-24 原始路线图](./PRODUCT_OPTIMIZATION_ROADMAP_20261124.md)；当前仓库 SHA/流水以 [PROJECT_STATUS](./PROJECT_STATUS.md) 为准。
+> **以证据为准的候选计划，不表示所有事项已交付。** 当前正式版为 [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5)（独立归档下载验收待完成），工程评分 [88/100](./ASSESSMENT.md)。历史决策见 [2026-11-24 原始路线图](./PRODUCT_OPTIMIZATION_ROADMAP_20261124.md)；当前仓库 SHA/流水以 [PROJECT_STATUS](./PROJECT_STATUS.md) 为准。
 
 ## 本阶段 P0：先完成真实数据安全闭环
 
@@ -12,7 +12,7 @@
 | [#337 清理全量本地数据](https://github.com/kunlong-luo/pagevela/pull/337) | **已上线：`bb347487`**。两处确认 UI 共用完整清理、等待写入队列、分阶段显示失败 | [清理专项测试](./FULL_LOCAL_DATA_RESET_20261125.md)；[main CI](https://github.com/kunlong-luo/pagevela/actions/runs/45591475788) + [Pages](https://github.com/kunlong-luo/pagevela/actions/runs/45593665011) success，跨来源数据不删；旧版其他标签页仍需先关闭 |
 | v2.8.4 归档完整性 | 归档独立校验及发布验收文档已统一，重复 PR #333 已关闭 | [归档工作流 #45559458817](https://github.com/kunlong-luo/pagevela/actions/runs/45559458817) success；统一 [发布验收报告](./V2_8_4_RELEASE_ACCEPTANCE_20261124.md)、[发布手册](../RELEASING.md) 和 [Release Notes](../RELEASE_NOTES.md)；不改动已发布附件 |
 
-**发版前收敛：** #343、#344、#346 已完成同 SHA 生产验收；当前 [Issue #349](https://github.com/kunlong-luo/pagevela/issues/349) 准备 v2.8.5 稳定版，版本 PR、完整 main CI、同 SHA Pages、tag 与独立下载归档仍须验收。#345 已关闭，严格盲测无独立证据；#347/#348 不混入版本 PR。状态以 [PROJECT_STATUS](./PROJECT_STATUS.md) 为准。
+**发版收敛：** #343、#344、#346 已完成同 SHA 生产验收；[PR #352](https://github.com/kunlong-luo/pagevela/pull/352) 模板持久化修复已通过完整 main CI/Pages，[v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5) 已正式发布。当前唯一未完发布门槛是 [Issue #351](https://github.com/kunlong-luo/pagevela/issues/351) 的独立下载归档验证；#345 已关闭但严格盲测无独立证据，#353/#354 不混入本任务。完成发布及文档门槛后再选择 P1/P2。状态以 [PROJECT_STATUS](./PROJECT_STATUS.md) 为准。
 
 ## 下阶段 P1：性能与移动端真实体验
 
