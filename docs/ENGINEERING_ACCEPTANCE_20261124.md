@@ -58,3 +58,20 @@
 GitHub 私有安全告警 [#298](https://github.com/kunlong-luo/pagevela/issues/298)、Android 系统打印和安装 PWA [#262](https://github.com/kunlong-luo/pagevela/issues/262)、全纸型/模板/语言 Auto Fit 组合 [#312](https://github.com/kunlong-luo/pagevela/issues/312)、旧版打开标签页与照片/档案元数据冲突恢复 [#282](https://github.com/kunlong-luo/pagevela/issues/282)。负责人已确认过 Android 微信整体验收，但不能扩展为这些分项通过。
 
 [状态](./PROJECT_STATUS.md) · [88 分工程复评](./ASSESSMENT.md) · [版本发布操作](../RELEASING.md) · [历史文档](./history/README.md)
+
+
+## 2026-12-05：G0 最终验收与 G1 盘点基线
+
+G0 #356 / PR #357 final acceptance: protected merge `d737092073df104f29140d39b74aa0e26a240611`; [PR CI #47482360867](https://github.com/kunlong-luo/pagevela/actions/runs/47482360867), [main CI #47483989939](https://github.com/kunlong-luo/pagevela/actions/runs/47483989939) (8/8 jobs), [same-SHA Pages #47484946821](https://github.com/kunlong-luo/pagevela/actions/runs/47484946821), [final record](https://github.com/kunlong-luo/pagevela/issues/356#issuecomment-7434220574) all passed. 449 unit tests, 247 Chromium passed/1 skipped, four full cross-browser shards plus headed proof; 95 Markdown/462 local links. Release v2.8.5 unchanged (release workflow no-op); 88/100 unchanged. No local full runner or new hardware proof.
+
+[G1 #358](https://github.com/kunlong-luo/pagevela/issues/358) 基于该 SHA 获取完整未截断 Git tree（459 entries / 418 blobs），[唯一盘点清单](./engineering/FILE_INVENTORY.md) 仍为草案。未完成内容和引用审查、忽略规则执行、G1 PR CI/合并/Pages；不预写成功。
+
+
+## 2026-12-05：G1 初始草案 CI 与第二批审查
+
+[PR #359](https://github.com/kunlong-luo/pagevela/pull/359) 初始 HEAD `1843549e72b460dbc7fcf1aea35858dbb9dcfbf3` 的 [PR CI #47512466853](https://github.com/kunlong-luo/pagevela/actions/runs/47512466853) 完成 success：quality、Chromium、critical cross-browser、build-and-test；main-only shards 按 PR 条件 skipped。[Security Inventory #47512466859](https://github.com/kunlong-luo/pagevela/actions/runs/47512466859) success（仅报告）。此证据不替代完整 G1 引用审查或后续 HEAD CI。新增 16 个精确基线源码条目证据，累计 40/418；378 待审查。[唯一盘点](./engineering/FILE_INVENTORY.md) 增加远程只读证据采集方案（临时 CI 分支限定，运行结果尚待核实）。仍为 Draft，不合并、不发版，88/100 不变。
+
+
+## 2026-12-05：G1 全量远程扫描已执行，忽略规则修正待复验
+
+[PR #359](https://github.com/kunlong-luo/pagevela/pull/359) HEAD `114f6ad36f2c9c1865bb626497d1cf9864225a76` 的 [完整 PR CI #47515405782](https://github.com/kunlong-luo/pagevela/actions/runs/47515405782) success，quality、Chromium、critical cross-browser、required aggregate success；main-only shard skipped。实际 [quality 日志](https://github.com/kunlong-luo/pagevela/actions/runs/47515405782/job/145659711014) 96 Markdown/468 links、61 unit files；G1 collector 418 条日志与冻结 tree SHA 逐项匹配，412 text/6 binary，[JSON artifact #15930489614](https://github.com/kunlong-luo/pagevela/actions/runs/47515405782/artifacts/15930489614) 上传成功（未独立读取 ZIP）。1683 条词法候选边、1265 URL 记录不等于语义/外部验收。唯一 [清单](./engineering/FILE_INVENTORY.md) 418 行已录入词法证据，其中 56 行有针对性内容证据、362 行需语义复核。实际 post-quality diff 为 OG PNG 修改和两项 Python 缓存；增加 __pycache__/ 与 /artifacts/，最新 CI 复验待完成，不掩盖 OG 跟踪差异。无文件删除、移动、运行时/依赖/版本修改。88/100 不变；保持 Draft，不开启 G2。
