@@ -80,3 +80,12 @@ G0 #356 / PR #357 final acceptance: protected merge `d737092073df104f29140d39b74
 ## 2026-12-06：G1 忽略规则闭环、核心领域文件审查及 OG 诊断
 
 精确 HEAD `8f98348bd91feaa5f951e77f167394a35085c4e3` [完整 PR CI #47518729585](https://github.com/kunlong-luo/pagevela/actions/runs/47518729585) success；[quality #145670029991](https://github.com/kunlong-luo/pagevela/actions/runs/47518729585/job/145670029991) 449 单测/61 文件、96 Markdown/469 links、418 条冻结记录。两个实际 pyc 忽略通过，promotion 路径 probe 匹配，工作区无 untracked；唯一 tracked diff public/og-card.png，原 blob `cca9ea4c569a84950c2a61fe7ba9b5a3df982db8`、生成 `c973849ae029162616dfc3a11dca978a4db71f1a`，非 clean tracked diff。main 同 SHA [定时 CI #47517804608](https://github.com/kunlong-luo/pagevela/actions/runs/47517804608) success，Pages/Release skipped；此前 push 部署证据仍有效。新增 35 个精确基线源码用途/风险/调用证据，91 targeted、327 lexical-only；CSS retain 修正。新增候选分支 OG 重复生成、像素、分发副本及环境诊断，尚无执行结果；无资产/运行时代码修改。见 [唯一清单](./engineering/FILE_INVENTORY.md)。88/100 不变，仍 Draft，不发版、不启动 G2。
+
+
+## 2026-12-06：G1 配置/文档语义审查、OG 视觉证据交接与内容修正
+
+精确 HEAD `58c44c2e7815e56ba205c48ad9cb9be0dec3ceab` 的 [完整 PR CI #47598970668](https://github.com/kunlong-luo/pagevela/actions/runs/47598970668) success，quality、Chromium、critical Firefox/WebKit 和 build-and-test 均成功，main-only shards 按 PR 条件 skipped；Quality #145922540648：449 单测/61 文件、96 Markdown/470 links、418 冻结行。main `d737092073df104f29140d39b74aa0e26a240611` 不变；main CI #47517804608 success、同 SHA Pages #47484946821 success；Release v2.8.5 不变。
+
+OG 诊断：Node 24.22.3/Linux x64/@napi-rs/canvas 1.1.0；生成、dist 与两次重渲染 SHA256 均为 `1981f496e5c89fc04896a5689996d9fd00430c72c9abbbe988f297bb0e665864`，重复渲染和 dist 比较均 0 changed pixels；旧 PNG SHA256 `1409fc4ad3a7fb06a675a38ddb12a9f1f46d5418433fc0fd0bc0bd9138d6bafa`，与生成图 148815/756000 像素不同。Git 历史确认 PNG 于 2026-10-11 最后更新，SVG 2026-10-15 改为 Pagevela。旧图视觉检查尚未完成。原 artifact #15965668756 只有 JSON，因此本提交在 scoped CI evidence artifact 中增加生成 SVG/PNG 副本；新 run 尚待验收。
+
+新增 36 个精确基线配置、工作流、根级文档与技术文档语义审查；累计 127/418 targeted、291 lexical-only。README 双语和 docs 索引已核对，原有入口正确无需改动。修复 SUPPORT.md 过时品牌/站点说明；RELEASING.md 最新正式版本改为 v2.8.5，并把 v2.8.4 验收明确标为历史；INDEXEDDB 保存回执文档补充 PR #335 合并和 v2.8.5 交付证据。唯一清单、项目状态同步；不改运行时/依赖/资产/版本，不删移文件。88/100 不变，PR 仍 Draft，G1 未完成，不启动 G2。

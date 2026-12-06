@@ -1,11 +1,11 @@
 # Releasing Pagevela / 版本发布流程
 
-> **2026-11-24 v2.8.4 已正式发布：** [v2.8.4](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.4) tag 指向 `ea2a65b`，新版本[main CI](https://github.com/kunlong-luo/pagevela/actions/runs/45387428722) → [同 SHA Pages](https://github.com/kunlong-luo/pagevela/actions/runs/45388989138) → [Release](https://github.com/kunlong-luo/pagevela/actions/runs/45389125140) 全成功。附件已由 [Verify Release Archives #45559458817](https://github.com/kunlong-luo/pagevela/actions/runs/45559458817) **独立下载并完成 SHA256、ZIP/TAR 完整性与 49 文件一致性验收**，详见 [验收报告](docs/V2_8_4_RELEASE_ACCEPTANCE_20261124.md)。
+> **Latest formal release / 最新正式版本（2026-12-04）：** [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5) was published from source SHA `fec802964686a3bd6be5837a2fef67bd1bb014aa`; the subsequent protected main baseline `d737092073df104f29140d39b74aa0e26a240611` passed [full main CI #47483989939](https://github.com/kunlong-luo/pagevela/actions/runs/47483989939) and [same-SHA Pages #47484946821](https://github.com/kunlong-luo/pagevela/actions/runs/47484946821). Release workflow [#47485027045](https://github.com/kunlong-luo/pagevela/actions/runs/47485027045) completed; independent downloaded archive verification passed twice ([#47476863569](https://github.com/kunlong-luo/pagevela/actions/runs/47476863569), [#47477811428](https://github.com/kunlong-luo/pagevela/actions/runs/47477811428)). v2.8.4 acceptance below is historical and unchanged. For current live state, use [PROJECT_STATUS](docs/PROJECT_STATUS.md).
 
 
 > **现行流程（2026-11-23）**：由 [PR #304](https://github.com/kunlong-luo/pagevela/pull/304) 合并引入的 `CI → Deploy Pages → Release` 门禁。此文是当前操作指南，而不是自动状态面板。发版前请核对 [最新项目状态](docs/PROJECT_STATUS.md) 和 [实际 Actions](https://github.com/kunlong-luo/pagevela/actions)。
 >
-> **2026-11-25 最新验收：** [发布包独立核验](docs/RELEASE_ARCHIVE_INTEGRITY_20261125.md) 已由 [Verify Release Archives #45559458817](https://github.com/kunlong-luo/pagevela/actions/runs/45559458817) 成功完成。后续版本仍须各自独立验收；原 v2.8.4 文件和 tag 不变。
+> **2026-11-25 historical v2.8.4 archive verification:** [发布包独立核验](docs/RELEASE_ARCHIVE_INTEGRITY_20261125.md) was completed by [Verify Release Archives #45559458817](https://github.com/kunlong-luo/pagevela/actions/runs/45559458817). This dated note applies to v2.8.4 only; v2.8.5 has its own independent verification linked above. Never overwrite historical release assets.
 
 ## 版本与交付对象
 

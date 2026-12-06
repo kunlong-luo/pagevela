@@ -1,6 +1,6 @@
 # Pagevela 项目状态 / Project status
 
-> **核验日期：2026-12-05（正式发布、独立归档及 #355 文档合并门槛均已验收；G0 已完成；G1 审查中）。** 当前已验证网站基线为 `d737092073df104f29140d39b74aa0e26a240611`，发布包源代码仍为 `fec802964686a3bd6be5837a2fef67bd1bb014aa`，正式 Release 为 [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5)（2026-12-04 09:26:28 UTC）。此处是精确 SHA 快照，不是实时 Actions 控制台；后续 main 的代码不会进入历史 ZIP/TAR。
+> **核验日期：2026-12-06（正式发布、独立归档及 #355 文档合并门槛均已验收；G0 已完成；G1 审查中）。** 当前已验证网站基线为 `d737092073df104f29140d39b74aa0e26a240611`，发布包源代码仍为 `fec802964686a3bd6be5837a2fef67bd1bb014aa`，正式 Release 为 [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5)（2026-12-04 09:26:28 UTC）。此处是精确 SHA 快照，不是实时 Actions 控制台；后续 main 的代码不会进入历史 ZIP/TAR。
 
 ## 已完成的同 SHA 生产验收
 
@@ -34,7 +34,7 @@
 
 G0 #356 / PR #357 final acceptance: protected merge `d737092073df104f29140d39b74aa0e26a240611`; [PR CI #47482360867](https://github.com/kunlong-luo/pagevela/actions/runs/47482360867), [main CI #47483989939](https://github.com/kunlong-luo/pagevela/actions/runs/47483989939) (8/8 jobs), [same-SHA Pages #47484946821](https://github.com/kunlong-luo/pagevela/actions/runs/47484946821), [final record](https://github.com/kunlong-luo/pagevela/issues/356#issuecomment-7434220574) all passed. 449 unit tests, 247 Chromium passed/1 skipped, four full cross-browser shards plus headed proof; 95 Markdown/462 local links. Release v2.8.5 unchanged (release workflow no-op); 88/100 unchanged. No local full runner or new hardware proof.
 
-当前唯一治理任务 [G1 #358](https://github.com/kunlong-luo/pagevela/issues/358)，分支 `docs/g1-file-inventory-358`，基础 SHA `d737092073df104f29140d39b74aa0e26a240611`。[唯一文件清单](./engineering/FILE_INVENTORY.md) 审查未完成；[Draft PR #359](https://github.com/kunlong-luo/pagevela/pull/359) 初始 HEAD `1843549e72b460dbc7fcf1aea35858dbb9dcfbf3` 的 [完整 PR CI](https://github.com/kunlong-luo/pagevela/actions/runs/47512466853) 已通过；上一轮 [完整 PR CI #47518729585](https://github.com/kunlong-luo/pagevela/actions/runs/47518729585) 已通过，449 单测，实际 Python 缓存忽略已修复；构建后唯一差异为跟踪的 OG PNG。418/418 词法证据，91 行有针对性内容证据，327 行待语义复核。本轮修正 CSS 分类并新增 OG 同环境重复渲染/像素对照证据采集，最新结果待核对。不得合并或启动 G2。#353/#354 不混入；#345 严格无历史上下文盲测仍无独立证据。
+当前唯一治理任务 [G1 #358](https://github.com/kunlong-luo/pagevela/issues/358)，分支 `docs/g1-file-inventory-358`，基线 `d737092073df104f29140d39b74aa0e26a240611`。[唯一文件清单](./engineering/FILE_INVENTORY.md) 仍在审查；[Draft PR #359](https://github.com/kunlong-luo/pagevela/pull/359) HEAD `58c44c2e7815e56ba205c48ad9cb9be0dec3ceab` 的 [完整 PR CI #47598970668](https://github.com/kunlong-luo/pagevela/actions/runs/47598970668) 已通过（quality、Chromium、critical cross-browser、build-and-test；main-only shard 按 PR 规则 skipped）。Quality job #145922540648 记录 449 单测、96 Markdown/470 本地链接、418 条冻结清单。全部 418 行有词法证据，127 行有针对性内容审查，291 行待语义复核；初步分类 retain 406 / owner-confirm 6 / optimize 4 / archive 1 / merge 1，0 删除、0 移动。实际 Python 缓存忽略已验证；OG PNG 同环境重复生成与 dist 副本像素一致，但仓库快照与生成图有 148,815/756,000 像素差异，已确认快照早于 2026-10-15 品牌迁移；生成图视觉核验仍待 artifact。当前工作流新增上传 SVG/PNG 供视觉检查，尚待新 CI 执行。不得合并或启动 G2。#353/#354 不混入；#345 严格无历史上下文盲测仍无独立证据。
 
 ## 工程评分与交付规则
 

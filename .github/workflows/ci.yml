@@ -81,14 +81,17 @@ jobs:
           G1_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           git fetch --no-tags --depth=1 origin "$G1_BASE"
-          python3 scripts/audit-file-inventory.py --base "$G1_BASE" --head "$G1_HEAD" --output "$RUNNER_TEMP/pagevela-g1-evidence.json"
+          mkdir -p "$RUNNER_TEMP/pagevela-g1-evidence"
+          python3 scripts/audit-file-inventory.py --base "$G1_BASE" --head "$G1_HEAD" --output "$RUNNER_TEMP/pagevela-g1-evidence/report.json"
+          cp public/og-card.svg "$RUNNER_TEMP/pagevela-g1-evidence/og-card.svg"
+          cp public/og-card.png "$RUNNER_TEMP/pagevela-g1-evidence/og-card.png"
 
-      - name: Upload G1 evidence report
+      - name: Upload G1 evidence and generated OG assets
         if: github.event_name == 'pull_request' && github.head_ref == 'docs/g1-file-inventory-358'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pagevela-g1-evidence
-          path: ${{ runner.temp }}/pagevela-g1-evidence.json
+          path: ${{ runner.temp }}/pagevela-g1-evidence/
           if-no-files-found: error
           retention-days: 30
 

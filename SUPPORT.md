@@ -2,7 +2,7 @@
 
 Pagevela is maintained as a free and open-source project.
 
-> **Brand transition:** Pagevela is the globally selected product name; the existing v2.6.0 production site and repository URLs have not been migrated.
+> **Current brand and URLs:** Pagevela is the public product name. The official site is [Pagevela](https://kunlong-luo.github.io/pagevela/) and the repository is [kunlong-luo/pagevela](https://github.com/kunlong-luo/pagevela). The former `/resume-craft/` Pages URL is not supported or redirected; update old links. Historical release assets and local IndexedDB/cross-tab compatibility identifiers remain unchanged.
 
 Before asking for help:
 
