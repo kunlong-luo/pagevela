@@ -16,7 +16,7 @@
 
 ## 现行工程治理顺序 G0–G7（2026-12-05）
 
-来源：[已批准规格](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7431918411)；上一任务 [final #351 acceptance](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7432176566)。[G0 #356](https://github.com/kunlong-luo/pagevela/issues/356#issuecomment-7434220574) 已完成；[G1 #358](https://github.com/kunlong-luo/pagevela/issues/358) 是当前唯一治理任务，[文件清单](./engineering/FILE_INVENTORY.md) 审查中；G2–G7 未启动。每阶段内一个可独立验收的改动一个 Issue/分支/PR/会话；发现高优先级数据安全或发布故障时记录理由并先处理唯一阻塞。所有阶段适用 AGENTS 的精确 SHA 门禁；无本地 runner 时使用负责人批准的完整远程 CI，明确证据边界。目标 95+ 仅为方向，正式七维评分按已部署证据调整。
+来源：[已批准规格](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7431918411)；上一任务 [final #351 acceptance](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7432176566)。[G0 #356](https://github.com/kunlong-luo/pagevela/issues/356#issuecomment-7434220574) 已完成；[G1 #358](https://github.com/kunlong-luo/pagevela/issues/358) 是当前唯一治理任务，[文件清单](./engineering/FILE_INVENTORY.md) 已完成第一轮内容及决策核对，最终精确 SHA 验收中；G2–G7 未启动。每阶段内一个可独立验收的改动一个 Issue/分支/PR/会话；发现高优先级数据安全或发布故障时记录理由并先处理唯一阻塞。所有阶段适用 AGENTS 的精确 SHA 门禁；无本地 runner 时使用负责人批准的完整远程 CI，明确证据边界。目标 95+ 仅为方向，正式七维评分按已部署证据调整。
 
 | 阶段 | 边界与交付 | 专项验收 |
 | --- | --- | --- |

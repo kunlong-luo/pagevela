@@ -73,27 +73,14 @@ jobs:
       - name: Enforce performance budget
         run: pnpm run perf:budget
 
-      # Scoped G1 evidence only; does not replace any existing quality/browser gate.
-      - name: Collect G1 frozen inventory and post-build evidence
-        if: github.event_name == 'pull_request' && github.head_ref == 'docs/g1-file-inventory-358'
-        env:
-          G1_BASE: d737092073df104f29140d39b74aa0e26a240611
-          G1_HEAD: ${{ github.event.pull_request.head.sha }}
+      - name: Verify clean worktree after quality checks
         run: |
-          git fetch --no-tags --depth=1 origin "$G1_BASE"
-          mkdir -p "$RUNNER_TEMP/pagevela-g1-evidence"
-          python3 scripts/audit-file-inventory.py --base "$G1_BASE" --head "$G1_HEAD" --output "$RUNNER_TEMP/pagevela-g1-evidence/report.json"
-          cp public/og-card.svg "$RUNNER_TEMP/pagevela-g1-evidence/og-card.svg"
-          cp public/og-card.png "$RUNNER_TEMP/pagevela-g1-evidence/og-card.png"
-
-      - name: Upload G1 evidence and generated OG assets
-        if: github.event_name == 'pull_request' && github.head_ref == 'docs/g1-file-inventory-358'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: pagevela-g1-evidence
-          path: ${{ runner.temp }}/pagevela-g1-evidence/
-          if-no-files-found: error
-          retention-days: 30
+          status=$(git status --porcelain=v1 --untracked-files=all)
+          if [ -n "$status" ]; then
+            printf '%s\n' "$status"
+            echo '::error::Quality checks produced tracked or unignored files; investigate generated outputs.'
+            exit 1
+          fi
 
   e2e-chromium:
     name: e2e-chromium
