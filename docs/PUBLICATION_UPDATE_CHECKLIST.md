@@ -1,6 +1,6 @@
 # Pagevela public listings and media update checklist
 
-> **Latest published version v2.8.2 (2026-10-25):** [Release notes](../RELEASE_NOTES.md) · [v2.8.2 GitHub Release](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.2) · [older v2.8.0 bilingual publication kit](./V2_8_0_RELEASE_KIT.md) (historical kit, not proof of current promotion). External social/listing edits and media uploads require manual review. Updating repository text does **not** update Product Hunt, YouTube, DEV, PWAs.app or other sites.
+> **Current release:** see [project status](./PROJECT_STATUS.md) and [Release notes](../RELEASE_NOTES.md). **Historical v2.8.2 (2026-10-25):** [GitHub Release](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.2) · [older v2.8.0 bilingual publication kit](./V2_8_0_RELEASE_KIT.md) (historical kit, not proof of current promotion). External social/listing edits and media uploads require manual review. Updating repository text does **not** update Product Hunt, YouTube, DEV, PWAs.app or other sites.
 
 > **Platform-by-platform ready-to-copy pack:** [中外媒体逐个平台修改包](./channel-refresh/README.md) · [进度表 CSV](./channel-refresh/TRACKER.csv) · [截图与封面要求](./channel-refresh/ASSETS.md). This is a source repository preparation, not external publication.
 

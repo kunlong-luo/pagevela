@@ -4,7 +4,7 @@
 
 This is a repeatable Playwright browser capture of the **real application UI**, seeded only with fictional sample Markdown. It does not use AI-generated fake screenshots, personal resume files, a paid account, or visitor analytics.
 
-**Current-brand media (2026-10-16):** Pagevela is live at https://kunlong-luo.github.io/pagevela/. Capture real UI and marketing screenshots from current `main` (or an explicitly reviewed experiment), not the retired `/pagevela/` website. Old `pagevela-*` artifact filenames are workflow compatibility details, **not visible public branding**. The display wordmark is **页帆** when the interface is Chinese and **Pagevela** when English; the product repository remains `kunlong-luo/pagevela`. Validate URLs, layout and Pagevela wordmark in actual rendered images before posting; no screenshot or video is automatically published.
+**Current-brand media (2026-10-16):** Pagevela is live at https://kunlong-luo.github.io/pagevela/. Capture real UI and marketing screenshots from current `main` (or an explicitly reviewed experiment), not the retired `/resume-craft/` website. Current `pagevela-*` artifact filenames identify Pagevela media; historical release filenames remain unchanged. The display wordmark is **页帆** when the interface is Chinese and **Pagevela** when English; the product repository remains `kunlong-luo/pagevela`. Validate URLs, layout and Pagevela wordmark in actual rendered images before posting; no screenshot or video is automatically published.
 
 ## Downloadable files
 

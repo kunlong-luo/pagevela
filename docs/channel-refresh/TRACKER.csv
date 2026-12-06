@@ -1,7 +1,7 @@
 "id","platform","status","known_public_url","account_verified","posted_by_owner","existing_post_url","action","draft_file","progress","last_checked","notes"
 "01-dev-community","DEV Community 技术文章","public_page_found","https://dev.to/spark-prairie/building-a-local-first-markdown-cv-editor-what-i-learned-a98","unknown","unknown","","edit_existing_or_skip","platforms/01-dev-community.md","not_started","","请先核实发布归属；无原帖则跳过"
 "02-pwas-app","PWAs.app 应用目录","public_page_found","https://pwas.app/apps/resume-craft","unknown","unknown","","edit_existing_or_skip","platforms/02-pwas-app.md","not_started","","请先核实发布归属；无原帖则跳过"
-"03-github-release","GitHub 最新 Release v2.6.0","public_page_found","https://github.com/kunlong-luo/pagevela/releases/tag/v2.6.0","unknown","unknown","","edit_existing_or_skip","platforms/03-github-release.md","not_started","","请先核实发布归属；无原帖则跳过"
+"03-github-release","GitHub 历史 Release v2.6.0","public_page_found","https://github.com/kunlong-luo/pagevela/releases/tag/v2.6.0","unknown","unknown","","edit_existing_or_skip","platforms/03-github-release.md","not_started","","请先核实发布归属；无原帖则跳过"
 "04-product-hunt","Product Hunt","unverified","","unknown","unknown","","edit_existing_or_skip","platforms/04-product-hunt.md","not_started","","请先核实发布归属；无原帖则跳过"
 "05-reddit","Reddit / r/SideProject 等","unverified","","unknown","unknown","","edit_existing_or_skip","platforms/05-reddit.md","not_started","","请先核实发布归属；无原帖则跳过"
 "06-hacker-news","Hacker News / Show HN","unverified","","unknown","unknown","","edit_existing_or_skip","platforms/06-hacker-news.md","not_started","","请先核实发布归属；无原帖则跳过"

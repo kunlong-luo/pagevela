@@ -1,6 +1,6 @@
 # IndexedDB 启动读取失败保护 · 2026-11-25
 
-> **候选 PR，未合并/未上线。** 本文描述已提交的防数据误展示逻辑；Android 私密模式、OEM 浏览器及关闭/恢复测试仍待独立验收。正式版本继续为 v2.8.4，不因为此候选修改工程 88/100 分。
+> **已合并并完成同 SHA 自动化生产验收（保留 2026-11-25 原始故障与候选过程）。** [#336](https://github.com/kunlong-luo/pagevela/pull/336) 合并为 `d182c911496b86ce44ffb85a0f243038412d56d4`，原 main CI 的 WebKit 失败由 [#338](https://github.com/kunlong-luo/pagevela/pull/338) 修复；合并 SHA `0fea9fc9ac122b7282d6e00302846763783d0f55` 的 [完整 main CI #45584515860](https://github.com/kunlong-luo/pagevela/actions/runs/45584515860) 与 [同 SHA Pages #45586651728](https://github.com/kunlong-luo/pagevela/actions/runs/45586651728) 成功。Android 私密模式、OEM 浏览器及关闭/恢复仍需独立实机证据。当前版本与评分见 [项目状态](./PROJECT_STATUS.md)。
 
 ## 问题
 
@@ -22,7 +22,7 @@
 
 ## 后续
 
-- 运行时错误页的「重置本地数据」目前仅清除 localStorage，未清除 IndexedDB；应与帮助中心的两层清理使用同一事务边界和显式失败提醒（**本 PR 不做破坏性数据操作**）。
+- 历史待办：当时运行时错误页仅清除 localStorage。随后 [#337](https://github.com/kunlong-luo/pagevela/pull/337) 完成统一清理及停止写入，合并 SHA `bb3474873adef114147b3214905d1e07b5d32f4b` 的 [完整 CI #45591475788](https://github.com/kunlong-luo/pagevela/actions/runs/45591475788) 和 [Pages #45593665011](https://github.com/kunlong-luo/pagevela/actions/runs/45593665011) 成功。IndexedDB 与 localStorage 并非单一原子事务，仍须保留显式失败提醒。
 - `pagehide` 的异步 `flush` 无法保证极快关页时提交成功；需要单独的关闭/重新打开耐久性验收。
 - 全量工作区恢复、Android 系统打印与 PDF 低内存的证据仍是独立事项。
 
@@ -35,4 +35,4 @@ After #336 merged as main `d182c91`, [main CI #45570785806](https://github.com/k
 
 The follow-up changes **only the browser test**: it replaces `IDBFactory.open` with a deterministic `SecurityError`, then directly verifies that an IndexedDB open attempt is denied before asserting the protected startup screen. This retains the same production guard, data protection and failure copy; it does **not** skip WebKit or weaken the expected UI.
 
-The fix requires its own successful PR CI, followed by new main same-SHA CI and Pages before the WebKit/production acceptance gate can be closed. Do not mark the previous failed main run as passed.
+The follow-up gate was subsequently closed by the verified #338 main CI and same-SHA Pages linked above. Do not mark the previous failed main run as passed.
