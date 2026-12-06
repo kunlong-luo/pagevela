@@ -86,6 +86,11 @@ jobs:
           cp public/og-card.svg "$RUNNER_TEMP/pagevela-g1-evidence/og-card.svg"
           cp public/og-card.png "$RUNNER_TEMP/pagevela-g1-evidence/og-card.png"
 
+      - name: Emit verified public OG bytes for G1 snapshot transfer
+        if: github.event_name == 'pull_request' && github.head_ref == 'docs/g1-file-inventory-358'
+        run: |
+          python3 -c 'import base64,pathlib; b=base64.b64encode(pathlib.Path("public/og-card.png").read_bytes()).decode(); [print("G1_OG_BASE64 "+str(i//4096)+" "+b[i:i+4096]) for i in range(0,len(b),4096)]'
+
       - name: Upload G1 evidence and generated OG assets
         if: github.event_name == 'pull_request' && github.head_ref == 'docs/g1-file-inventory-358'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
