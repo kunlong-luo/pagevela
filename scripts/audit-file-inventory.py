@@ -151,6 +151,65 @@ def main():
             raise ValueError(f"Actual Python cache not ignored: {path}")
     if not git("check-ignore", "-v", "--", "artifacts/promotion/pagevela-demo.mp4", ok=(0, 1)).strip():
         raise ValueError("Promotion artifact path not ignored")
+    # G1 diagnostic only: do not reset or ignore tracked publication drift.
+    # The normal build already writes public/og-card.png; re-render in that same
+    # runner and compare the actual distributed file and decoded pixels.
+    og_diagnostic_js = r"""
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { createCanvas, loadImage } from '@napi-rs/canvas';
+const path = 'public/og-card.png';
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+const base = execFileSync('git', ['show', process.argv[1] + ':' + path]);
+const built = readFileSync(path);
+const dist = readFileSync('dist/og-card.png');
+function render() {
+  execFileSync(process.execPath, ['scripts/generate-og-card.mjs'], {stdio: 'pipe'});
+  return readFileSync(path);
+}
+async function pixels(bytes) {
+  const image = await loadImage(bytes);
+  const canvas = createCanvas(image.width, image.height);
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(image, 0, 0);
+  return {width: image.width, height: image.height, data: ctx.getImageData(0, 0, image.width, image.height).data};
+}
+async function compare(a, b) {
+  const x = await pixels(a), y = await pixels(b);
+  if (x.width !== y.width || x.height !== y.height) return {same_dimensions:false};
+  let changed = 0, maxDelta = 0;
+  for (let i = 0; i < x.data.length; i += 4) {
+    let delta = 0;
+    for (let c = 0; c < 4; c++) delta = Math.max(delta, Math.abs(x.data[i+c] - y.data[i+c]));
+    if (delta) changed++;
+    maxDelta = Math.max(maxDelta, delta);
+  }
+  return {same_dimensions:true, width:x.width, height:x.height, changed_pixels:changed, total_pixels:x.width*x.height, max_channel_delta:maxDelta};
+}
+const first = render(), second = render();
+const fonts = {};
+for (const family of ['Inter','Arial','sans-serif','monospace']) {
+  try { fonts[family] = execFileSync('fc-match', ['-f', '%{family} | %{style}\n',family], {encoding:'utf8'}).trim(); }
+  catch { fonts[family] = null; }
+}
+console.log(JSON.stringify({
+  node:process.version, platform:process.platform, arch:process.arch,
+  renderer:JSON.parse(readFileSync('node_modules/@napi-rs/canvas/package.json','utf8')).version,
+  fontconfig_matches:fonts,
+  source_sha256:hash(readFileSync('public/og-card.svg')),
+  hashes:{baseline:hash(base), post_build:hash(built), dist:hash(dist), first:hash(first), second:hash(second)},
+  baseline_vs_generated:await compare(base,built),
+  repeated_render:await compare(first,second),
+  dist_vs_post_build:await compare(dist,built)
+}));
+"""
+    og_diagnostic = json.loads(subprocess.check_output(
+        ["node", "--input-type=module", "-e", og_diagnostic_js, args.base], text=True))
+    if og_diagnostic["hashes"]["post_build"] != og_diagnostic["hashes"]["dist"]:
+        raise ValueError("Distributed OG image differs from post-build public image")
+    status = git("status", "--porcelain=v1", "--untracked-files=all").decode().splitlines()
+    tracked_diff = git("diff", "HEAD", "--name-status").decode().splitlines()
     report = {"base": args.base, "pr_head": args.head, "checkout": git("rev-parse", "HEAD").decode().strip(),
               "base_files": len(base), "candidate_files": len(candidate),
               "deleted": sorted(base.keys() - candidate.keys()),
@@ -158,7 +217,7 @@ def main():
               "changed": sorted(p for p in base.keys() & candidate.keys() if base[p] != candidate[p]),
               "text_files": sum(r["text"] for r in rows.values()), "files": list(rows.values()),
               "status_after_quality": status, "tracked_diff_after_quality": tracked_diff,
-              "ignore_probes": probes, "actual_python_cache_paths": actual_cache_paths, "og_blobs": og_blobs, "limitations": "Lexical candidates only; no runtime reachability, external network/owner confirmation or hardware proof."}
+              "ignore_probes": probes, "actual_python_cache_paths": actual_cache_paths, "og_blobs": og_blobs, "og_diagnostic": og_diagnostic, "limitations": "Lexical candidates only; no runtime reachability, external network/owner confirmation or hardware proof."}
     output = pathlib.Path(args.output)
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("G1_SUMMARY " + json.dumps({k: v for k, v in report.items() if k != "files"}, ensure_ascii=False))
