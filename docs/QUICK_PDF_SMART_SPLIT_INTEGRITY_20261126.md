@@ -1,5 +1,7 @@
 # Quick PDF 智能分页边界内容完整性 / 2026-11-26
 
+> **阅读边界 / Reading scope:** 下文 v2.8.4 为编写时的历史发布包。当前正式版本、部署与未覆盖真机风险见 [项目状态](./PROJECT_STATUS.md)。
+
 > **[PR #342](https://github.com/kunlong-luo/pagevela/pull/342) 已上线验收：** [完整 PR CI #45742326058](https://github.com/kunlong-luo/pagevela/actions/runs/45742326058) 成功，合并为 `d278f8894534c7599da9060777222d942f64d041`；[完整 main CI](https://github.com/kunlong-luo/pagevela/actions/runs/45744581862) 和 [同 SHA Pages](https://github.com/kunlong-luo/pagevela/actions/runs/45745920845) 均 success。正式下载版本仍为 v2.8.4，真实 Android 性能和系统打印未单独验收。
 
 ## 真实风险和影响范围

@@ -1,5 +1,7 @@
 # Pagevela 跨标签页主动保存冲突防护 / Active-snapshot conflict guard
 
+> **阅读边界 / Reading scope:** 本文保留 2026-11-24 冲突防护设计与评分证据；下文正式包版本及待验收表述属于历史快照。当前评分、部署及剩余风险以 [ASSESSMENT](./ASSESSMENT.md) 和 [PROJECT_STATUS](./PROJECT_STATUS.md) 为准。
+
 > **2026-11-24 已部署验收：** [#323](https://github.com/kunlong-luo/pagevela/pull/323) 合并为 `da3b68b`；[主分支 CI #45370012956](https://github.com/kunlong-luo/pagevela/actions/runs/45370012956) + [同 SHA Pages #45372036914](https://github.com/kunlong-luo/pagevela/actions/runs/45372036914) 成功，随后 [main `a8ec3ae` CI](https://github.com/kunlong-luo/pagevela/actions/runs/45372820105) + [Pages](https://github.com/kunlong-luo/pagevela/actions/runs/45374647806) 再次覆盖。现行[工程评分 88/100](./ASSESSMENT.md) 的数据可靠性从 13 → 14/15。旧版标签页、照片/完整元信息和多设备同步仍未覆盖，正式下载包仍为 v2.8.3。
 
 ## 之前的实际风险

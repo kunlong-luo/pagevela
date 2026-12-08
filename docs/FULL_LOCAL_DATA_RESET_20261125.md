@@ -1,5 +1,7 @@
 # Pagevela 本地数据完整清理与错误恢复 / 2026-11-25
 
+> **阅读边界 / Reading scope:** 本文保留 2026-11-25 清理及后续恢复改进的原始技术记录；下文正式版本为编写时的历史边界。当前状态见 [PROJECT_STATUS](./PROJECT_STATUS.md)，不把自动化回归扩展为真实设备验证。
+
 > **已上线验收：[#337](https://github.com/kunlong-luo/pagevela/pull/337) 合并为 `bb347487`，通过 [完整 CI #45591475788](https://github.com/kunlong-luo/pagevela/actions/runs/45591475788) 和 [同 SHA Pages #45593665011](https://github.com/kunlong-luo/pagevela/actions/runs/45593665011)。** 正式 Release 仍为 v2.8.4；原 88/100 工程评分不因本文件提高。实际验证依照 [PROJECT_STATUS](./PROJECT_STATUS.md)。
 
 ## 问题与根因
