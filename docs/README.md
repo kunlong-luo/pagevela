@@ -75,4 +75,4 @@ docs/
 - **保留长期协议：** 原有 IndexedDB、加密分享 AAD、Web Lock 和 BroadcastChannel 是历史兼容标识，不是公用品牌文案；禁止全局搜索替换。
 - **旧页面决策：** 用户已经选择**不维护或部署**旧 `/resume-craft/` Pages 跳转，因此移除未启用的独立跳转试验包及其测试；历史决策仍留在 Git/Issue 记录中。
 - **不混入站外发布：** [平台宣传包](./channel-refresh/README.md) 和素材登记是人工执行材料，不代表 YouTube、Product Hunt 等平台已经自动改完。
-- **本地链接检查：** `pnpm run docs:check` 会检查 AGENTS/README/文档/发布资料中本地 Markdown 链接指向存在的仓库文件，质量 CI 同步运行。外部 URL、历史商标、真机测试仍需人工或单独验收。
+- **本地链接检查：** `pnpm run docs:check` 会检查 AGENTS/README/文档/发布资料中本地 Markdown 链接指向存在的仓库文件，质量 CI 同步运行。此脚本不验证 URL fragment/渲染锚点、外部 URL 或 fenced examples；受影响的锚点和脚本引用需额外核对。历史商标、外部账号和真机测试需独立验收。
