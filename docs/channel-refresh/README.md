@@ -1,10 +1,12 @@
 # Pagevela 中外媒体内容逐个平台修改包（2026-10-16）
 
-> **历史准备稿 / Historical working pack:** 本页及其子目录记录 2026-10 的媒体渠道准备，不代表 2026-11 所有站外帖子已更新。最新发布/验收状态查看 [项目状态快照](../PROJECT_STATUS.md)，文档分类查看 [索引](../README.md)。
+> **历史准备稿 / Historical working pack:** 本页及其子目录记录 2026-10 的媒体渠道准备，不代表任何站外帖子已更新或本次重新核验过账号。最新发布/验收状态查看 [项目状态快照](../PROJECT_STATUS.md)，文档分类查看 [索引](../README.md)。
 
 **这是一套“修改已经发布的内容”的草稿库，不是批量自动发帖工具。** 先找回你在各平台的旧内容，在原文章/帖子的可编辑位置修改，尽量保留原来的文章链接、评论与发布时间。不能确认是你的文章/帖子时，先核实账号所有权。
 
 ## 已发现的公开内容（不等于证实发布账号归你所有）
+
+以下为 2026-10 的发现记录，不是重新扫描结果；当前外部执行状态只在 [TRACKER.csv](./TRACKER.csv) 经账号所有者验证后登记。
 
 1. [DEV Community 技术文章](./platforms/01-dev-community.md)：https://dev.to/spark-prairie/building-a-local-first-markdown-cv-editor-what-i-learned-a98 ，文末仍指向旧 Pages URL。
 2. [PWAs.app 的旧 PWA 收录](./platforms/02-pwas-app.md)：https://pwas.app/apps/resume-craft ，仍使用旧应用名、旧 start URL 和旧预览。这是独立目录的扫描记录，不保证你有修改权限。
@@ -52,16 +54,18 @@
 | 官方网站 | https://kunlong-luo.github.io/pagevela/ |
 | GitHub 仓库 | https://github.com/kunlong-luo/pagevela |
 | 旧项目站点 | `https://kunlong-luo.github.io/resume-craft/`（不维护，也不做跳转；不要再作为 CTA） |
-| 最新历史正式 Release | [v2.6.0](https://github.com/kunlong-luo/pagevela/releases/tag/v2.6.0)，**原名发布的历史版本** |
+| 原名发布的历史 Release | [v2.6.0](https://github.com/kunlong-luo/pagevela/releases/tag/v2.6.0)，**原名发布的历史版本** |
 | 功能 | Markdown/表单双模式编辑、A4/US Letter 实时预览、ATS 导向排版提示、PDF 导出 |
 | 隐私 | 普通编辑不需要账号；简历草稿主要在浏览器本地，跨浏览器没有自动同步；完整工作区 JSON 备份**未经加密** |
+
+统一宣传口径以 [FACTS.md](./FACTS.md) 为准；实际正式版本查询 [项目状态](../PROJECT_STATUS.md) 与 [GitHub Latest Release](https://github.com/kunlong-luo/pagevela/releases/latest)，不以历史草稿为准。
 
 **不做的事：** 不批量替换历史下载包/校验值；不承诺一定能通过 ATS、不宣称所有功能完全离线、不说已有数据会自动跨设备同步、不虚构播放量/用户数、不把生成示意图说成真产品截图、不自动向第三方平台发帖。
 
 ## 修改顺序
 
 1. 打开 [TRACKER.csv](./TRACKER.csv)，先把自己确实发布过的条目填上实际帖子 URL 和账号归属。
-2. 优先改 DEV 文末失效 Demo、PWAs.app 官方安装链接、个人主页/置顶贴/简介；最新 Release 只需附加更名通知。
+2. 优先改 DEV 文末失效 Demo、PWAs.app 官方安装链接、个人主页/置顶贴/简介；历史 v2.6.0 Release 的更名通知仅是待审核草稿，不修改已发布附件、tag 或校验值，也不要求编辑当前正式 Release。
 3. 一个一个打开 `platforms/` 中的对应文件，复制正文到原平台的编辑界面；依其字符、链接和审核规则精简。
 4. 看 [ASSETS.md](./ASSETS.md) 挑选或重新抓取必要的**真实 UI**截图，新的可再生成素材统一为 `pagevela-*`；历史已发布内容保留原始记录，勿因改名伪造旧版素材。
 5. 保存后在浏览器打开公开页验证 URL，再把 `TRACKER.csv` 的状态改成 `done` 并填 `last_checked`（此包不会自动读取你的第三方账号）。

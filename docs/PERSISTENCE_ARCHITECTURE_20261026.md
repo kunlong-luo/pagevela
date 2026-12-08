@@ -1,5 +1,7 @@
 # Pagevela persistence architecture / 2026-10-26
 
+> Current contract: preserve FIFO, durable revision acknowledgements, transactional compare/write, recovery and legacy compatibility identifiers. Dated implementation checkpoints below preserve their original evidence and pending states. The final template-commit fix #352 subsequently shipped in v2.8.5; [final #351 acceptance](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7432176566) and [engineering ledger](./ENGINEERING_ACCEPTANCE_20261124.md) supersede earlier candidate-only wording. Current deployment and remaining risks: [PROJECT_STATUS](./PROJECT_STATUS.md). No new local/hardware verification is implied.
+
 ## Problem and change
 
 Editor shortcuts previously called `resumeRepository.saveSnapshot` directly while the debounced autosave coordinator used its own serialized write queue and Web Locks. These two paths could race and commit an older snapshot after a newer one.

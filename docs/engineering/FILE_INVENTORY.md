@@ -1,6 +1,6 @@
 # G1 tracked-file inventory / 文件盘点与引用关系审查
 
-**DRAFT / 审查未完成，不是删除或迁移许可。** [G1 Issue #358](https://github.com/kunlong-luo/pagevela/issues/358); [G0 final acceptance](https://github.com/kunlong-luo/pagevela/issues/356#issuecomment-7434220574); [directory policy](./DIRECTORY_POLICY.md).
+**ACCEPTED / G1 已完成验收（冻结基线，不是删除或迁移许可）。** [G1 Issue #358](https://github.com/kunlong-luo/pagevela/issues/358); [G0 final acceptance](https://github.com/kunlong-luo/pagevela/issues/356#issuecomment-7434220574); [directory policy](./DIRECTORY_POLICY.md).
 
 ## Baseline and limitations
 
@@ -522,4 +522,4 @@ Remove temporary branch-specific scripts/audit-file-inventory.py and restore .gi
 
 ## Remaining work
 
-418/418 content and normalized decision records complete; known dynamic/build/test/public contracts and focused history reconciled, six uncertain paths retained. Temporary branch-only tooling removed; general clean-worktree guard pending exact-head full CI. Verify final tree and complete full PR CI, normal protected merge, exact merged main CI, same-SHA Pages and final reassessment; no G2/release until G1 closes. External account ownership, hardware and cross-platform equality remain unverified, not claimed as complete.
+418/418 content and normalized decision records complete; known dynamic/build/test/public contracts and focused history reconciled, six uncertain paths retained. [G1 final acceptance](https://github.com/kunlong-luo/pagevela/issues/358#issuecomment-7505089090): protected merge `e2507b231089bc347cf23b35057920f02fff324a`; [PR CI #47633722956](https://github.com/kunlong-luo/pagevela/actions/runs/47633722956), [main CI #47971951030](https://github.com/kunlong-luo/pagevela/actions/runs/47971951030) (8/8), [same-SHA Pages #47973845514](https://github.com/kunlong-luo/pagevela/actions/runs/47973845514) build/deploy success. Release v2.8.5 unchanged; [Release workflow #47973974634](https://github.com/kunlong-luo/pagevela/actions/runs/47973974634) no-op. Independent verification matched all 418 frozen rows to exact path/blob SHA/mode/size; merged tree 419 blobs, no baseline paths removed or relocated. Permanent clean-worktree guard passed. Score 88/100 unchanged. External account ownership, hardware and cross-platform equality remain unverified; deferred dispositions require separately scoped proof and owner confirmation where applicable. This register remains a historical frozen baseline, not a live inventory of G2.

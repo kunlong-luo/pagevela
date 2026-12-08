@@ -1,5 +1,7 @@
 # Pagevela 多档案主键唯一性 / Resume profile ID uniqueness
 
+> **阅读边界 / Reading scope:** 下文版本及评分属于 2026-11-24 的验收快照。当前正式版本见 [项目状态](./PROJECT_STATUS.md)，不重复计分。
+
 > **2026-11-24 已验收上线：** [#325](https://github.com/kunlong-luo/pagevela/pull/325) 合并为 `a8ec3ae`，[完整 main CI #45372820105](https://github.com/kunlong-luo/pagevela/actions/runs/45372820105) 和 [Pages #45374647806](https://github.com/kunlong-luo/pagevela/actions/runs/45374647806) success。当前 [88 分评分](./ASSESSMENT.md) 已在数据可靠性维度考虑本项，不重复加分。正式包仍为 v2.8.3。
 
 ## 发现 / Root cause

@@ -1,5 +1,7 @@
 # Auto Fit layout restore / 自动适配前排版恢复
 
+> **阅读边界 / Reading scope:** Dated design and acceptance record: the pending exact-SHA checks below refer to their original observation. Deployed feature evidence and residual print/layout risk are tracked in [engineering ledger](./ENGINEERING_ACCEPTANCE_20261124.md), [assessment](./ASSESSMENT.md) and [project status](./PROJECT_STATUS.md). Do not infer that an originally pending run passed from a later deployment.
+
 > **2026-11-24 merged into main `db8919f` — independent production deployment acceptance pending, NOT a new stable release.** This is an independent change for [issue #312](https://github.com/kunlong-luo/pagevela/issues/312), separate from the merged CI gate repair #317 and the documentation-only PR #318.
 
 ### 2026-11-24 已验证主分支交付 / Verified main delivery

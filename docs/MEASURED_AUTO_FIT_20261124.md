@@ -1,5 +1,7 @@
 # Measured Auto Fit / 目标页数智能适配
 
+> **阅读边界 / Reading scope:** 历史技术与验收记录：下文保留 2026-11-24 的合并、失败及待验收快照；现行状态以 [PROJECT_STATUS](./PROJECT_STATUS.md) 与 [工程台账](./ENGINEERING_ACCEPTANCE_20261124.md) 为准。#312 真实打印分页等剩余风险不得由历史浏览器验收替代。
+
 > **2026-11-24 最新部署验收：** #316 的测量式 1/2/3 页适配以及 #317 的 CI 防跳过修复已在 `main` `202bcea` 取得 [完整 main CI](https://github.com/kunlong-luo/pagevela/actions/runs/45324490754) 与 [同 SHA Pages](https://github.com/kunlong-luo/pagevela/actions/runs/45326859873) **success**。[#319](https://github.com/kunlong-luo/pagevela/pull/319) 的一键恢复已合并至 `main` `db8919f`，但新主分支同 SHA CI/Pages 仍待独立验收；[#312](https://github.com/kunlong-luo/pagevela/issues/312) 仍开放。**v2.8.3 正式压缩包不包含这些后续变更**；浏览器测量结果不等同实际系统打印分页保证。
 
 ### 2026-11-24 已验证主分支交付 / Verified main delivery
