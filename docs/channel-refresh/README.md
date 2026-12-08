@@ -16,7 +16,7 @@
 
 - [ ] [DEV Community 技术文章](./platforms/01-dev-community.md) — 已发现公开页面；作者账号归属待确认
 - [ ] [PWAs.app 应用目录](./platforms/02-pwas-app.md) — 已发现第三方收录；账号/编辑权限未确认
-- [ ] [GitHub 最新 Release v2.6.0](./platforms/03-github-release.md) — 已确认在当前项目中正式发布；可通过 GitHub 页面手动编辑
+- [ ] [GitHub 历史 Release v2.6.0](./platforms/03-github-release.md) — 已确认在当前项目中正式发布；可通过 GitHub 页面手动编辑
 - [ ] [Product Hunt](./platforms/04-product-hunt.md) — 未查到可确认的本项目正式产品页；仅有旧 ref=producthunt 来源参数
 - [ ] [Reddit / r/SideProject 等](./platforms/05-reddit.md) — 未核实发布过的帖子或关联 Reddit 账号
 - [ ] [Hacker News / Show HN](./platforms/06-hacker-news.md) — 未核实具体 HN 投稿

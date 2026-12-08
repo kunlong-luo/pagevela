@@ -73,6 +73,15 @@ jobs:
       - name: Enforce performance budget
         run: pnpm run perf:budget
 
+      - name: Verify clean worktree after quality checks
+        run: |
+          status=$(git status --porcelain=v1 --untracked-files=all)
+          if [ -n "$status" ]; then
+            printf '%s\n' "$status"
+            echo '::error::Quality checks produced tracked or unignored files; investigate generated outputs.'
+            exit 1
+          fi
+
   e2e-chromium:
     name: e2e-chromium
     needs: quality

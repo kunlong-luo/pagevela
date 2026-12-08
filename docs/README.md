@@ -10,6 +10,7 @@
 | 产品介绍、功能、运行命令 | [English README](../README.md) · [中文 README](../README.zh-CN.md) |
 | 最新 main、部署、开放风险 | [PROJECT_STATUS.md](./PROJECT_STATUS.md) |
 | 现行唯一工程路线图（G0–G7） | [NEXT_PHASE_ROADMAP_20261125.md](./NEXT_PHASE_ROADMAP_20261125.md) |
+| G1 精确基线文件清单（最终验收中） | [FILE_INVENTORY.md](./engineering/FILE_INVENTORY.md) |
 | 目录组织、文件分类与生命周期 | [DIRECTORY_POLICY.md](./engineering/DIRECTORY_POLICY.md) |
 | 七维度工程评分与扣分证据 | [ASSESSMENT.md](./ASSESSMENT.md) |
 | CI / Pages / Release 按 SHA 验收台账 | [ENGINEERING_ACCEPTANCE_20261124.md](./ENGINEERING_ACCEPTANCE_20261124.md) |

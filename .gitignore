@@ -17,3 +17,7 @@ blob-report/
 
 # Google AI Studio generated planning artifacts (at any depth)
 .aistudio/
+
+# Generated promotion media and Python verifier bytecode (G1 audit)
+/artifacts/
+__pycache__/
