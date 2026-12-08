@@ -221,8 +221,9 @@ cd pagevela
 ```
 
 ### 2. 安装依赖
+使用 `.node-version` 与 `package.json` 固定的 Node 和 pnpm 版本（见 [贡献指南](CONTRIBUTING.md)）。
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 ```
 
 ### 3. 启动开发服务器
@@ -239,10 +240,14 @@ pnpm dev
 | `pnpm build` | 构建生产环境产物（dist 目录） |
 | `pnpm lint` | 执行 ESLint 代码规范检查 |
 | `pnpm typecheck` | 执行 TypeScript 全量静态类型检查 |
+| `pnpm typecheck:critical` | 检查关键模块严格类型边界 |
 | `pnpm perf:budget` | 检查构建体积预算（需要先执行 `pnpm build`） |
 | `pnpm test` | 执行 Vitest 自动化单元测试 |
 | `pnpm preview` | 预览本地生产打包结果 |
 | `pnpm check:stable-deps` | 检查直接依赖是否全部为稳定版本 |
+| `pnpm i18n:audit` | 审查双语 UI 文案 |
+| `pnpm docs:check` | 检查文档本地文件链接 |
+| `pnpm e2e` | 执行 Playwright 浏览器测试 |
 
 ---
 
@@ -306,7 +311,7 @@ Pagevela 采用本地优先架构，但“本地优先”不等于“所有数�
 - [安全策略](SECURITY.md) — 漏洞请通过私密渠道报告，不要公开提交敏感细节
 - [支持说明](SUPPORT.md) — Bug、功能建议和使用问题的处理方式
 
-提交 Pull Request 前，请确保 `pnpm typecheck`、`pnpm lint`、`pnpm test`、`pnpm build` 和 `pnpm perf:budget` 均通过。
+提交 Pull Request 前，遵循 [AGENTS.md](AGENTS.md) 中的完整验证命令与精确 SHA 的 CI/Pages 门禁。
 
 ---
 

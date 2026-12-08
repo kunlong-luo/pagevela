@@ -1,10 +1,10 @@
 # 图片、视频与各平台规格（只做必要替换）
 
 现有可直接复用的**Pagevela 品牌素材**：
-- `../../public/og-card.svg` / `../../public/og-card.png`：1200×630 社交分享封面；SVG 的文字已经是 Pagevela，PNG 已作为网页 OG 图在新网站提供。
-- `../../.github/assets/readme-banner.svg`：已是 Pagevela 字样，用于 README、文章页首，注意平台自身的图片裁剪。
-- `../../public/icon.svg` 和 PWA PNG 图标：无需仅因仓库旧文件名重新生成。
-- **真实产品截图/视频**：并不是仓库中现成的已审核产品图。需要打开 [Capture Real Promotion Media](https://github.com/kunlong-luo/pagevela/actions/workflows/capture-promotion-media.yml) → `Run workflow` → 选择 `main`，通过后下载 `pagevela-promotion-media` Artifacts 并**人工审查**。文件包名字是历史兼容名，不是图片上的展示品牌。
+- [OG SVG](../../public/og-card.svg) / [OG PNG](../../public/og-card.png)：1200×630 社交分享封面；SVG 的文字已经是 Pagevela，PNG 已作为网页 OG 图在新网站提供。
+- [README banner](../../.github/assets/readme-banner.svg)：已是 Pagevela 字样，用于 README、文章页首，注意平台自身的图片裁剪。
+- [icon.svg](../../public/icon.svg) 和 PWA PNG 图标：无需仅因仓库旧文件名重新生成。
+- **真实产品截图/视频**：并不是仓库中现成的已审核产品图。需要打开 [Capture Real Promotion Media](https://github.com/kunlong-luo/pagevela/actions/workflows/capture-promotion-media.yml) → `Run workflow` → 选择 `main`，通过后下载 `pagevela-promotion-media` Artifacts 并**人工审查**。该 artifact 名是当前工作流输出名，不代表真实截图已经重新生成或审核。
 
 | 用途 | 建议比例/尺寸 | 图片内容（只用当前真实界面） |
 |---|---|---|
@@ -16,7 +16,7 @@
 | B站/YouTube/HN/Reddit | 16:9 或依原帖 | 新封面＋实际录屏，旧录像可说明“更名前录制” |
 | 其他图文动态 | 根据平台 | 首选 Pagevela OG 封面；旧图没有问题就保留 |
 
-统一图片说明（可复制）：
+统一真实截图说明（仅适用于经审核的实机/浏览器捕获，不适用于品牌插画或 OG 封面）：
 > 图示为 Pagevela 真实浏览器界面，使用虚构的示例简历，不包含任何用户个人数据。功能演示不保证第三方 ATS 系统的评分结果。
 
 核对：可见文字/链接是否已经是 Pagevela + `/pagevela/`；手机裁切与清晰度；非授权照片和邮箱是否被替换；动图字幕是否对齐；不同语言界面是否与文案匹配。**不要把旧 URL 加在新封面里当官网。**

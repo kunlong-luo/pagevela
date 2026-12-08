@@ -220,8 +220,9 @@ cd pagevela
 ```
 
 ### 2. Install Dependencies
+Use the Node and pnpm versions pinned in `.node-version` and `package.json` (see [Contributing](CONTRIBUTING.md)).
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 ```
 
 ### 3. Run Development Server
@@ -236,10 +237,16 @@ Open `http://localhost:3000` in your browser to start editing.
 | :--- | :--- |
 | `pnpm dev` | Start Vite dev server on port 3000 |
 | `pnpm build` | Build production assets into `dist/` |
-| `pnpm lint` | Run TypeScript static type checker |
+| `pnpm lint` | Run ESLint | 
+| `pnpm typecheck` | Run full TypeScript static type checking |
+| `pnpm typecheck:critical` | Check strict critical boundaries |
+| `pnpm perf:budget` | Check build size budgets (run `pnpm build` first) |
 | `pnpm test` | Run Vitest unit test suite |
 | `pnpm preview` | Preview production build locally |
 | `pnpm check:stable-deps` | Reject direct dependency pre-releases |
+| `pnpm i18n:audit` | Audit bilingual UI labels |
+| `pnpm docs:check` | Check local documentation file links |
+| `pnpm e2e` | Run Playwright browser tests |
 
 ---
 
@@ -284,7 +291,7 @@ Bug reports, feature ideas, and code contributions are welcome. Before contribut
 - [Security Policy](SECURITY.md) — report vulnerabilities privately; do not publish sensitive details
 - [Support](SUPPORT.md) — where to ask for help or report problems
 
-Before opening a pull request, make sure `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`, and `pnpm perf:budget` all pass.
+Before opening a pull request, follow the full validation commands and exact-SHA CI/Pages gates in [AGENTS.md](AGENTS.md).
 
 ---
 
