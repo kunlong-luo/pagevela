@@ -1,10 +1,10 @@
 # Pagevela 项目状态 / Project status
 
-> **核验日期：2026-12-08 UTC（G0、G1 已验收；G2 进行中）。** 当前已验证网站基线为 `e2507b231089bc347cf23b35057920f02fff324a`，发布包源代码仍为 `fec802964686a3bd6be5837a2fef67bd1bb014aa`，正式 Release 为 [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5)（2026-12-04 09:26:28 UTC）。此处是精确 SHA 快照，不是实时 Actions 控制台；后续 main 的代码不会进入历史 ZIP/TAR。
+> **核验日期：2026-12-11 UTC（G0、G1、G2 已验收；G3.1 进行中）。** 当前已验证网站基线为 `d0e91faa7b614af5dd978e2a1eca4ef6861afeab`，发布包源代码仍为 `fec802964686a3bd6be5837a2fef67bd1bb014aa`，正式 Release 为 [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5)（2026-12-04 09:26:28 UTC）。此处是精确 SHA 快照，不是实时 Actions 控制台；后续 main 的代码不会进入历史 ZIP/TAR。
 
 ## 已完成的同 SHA 生产验收
 
-最新已验收生产基线：G1 [PR #359](https://github.com/kunlong-luo/pagevela/pull/359)，[main CI #47971951030](https://github.com/kunlong-luo/pagevela/actions/runs/47971951030) 与 [Pages #47973845514](https://github.com/kunlong-luo/pagevela/actions/runs/47973845514) 对应页首 SHA，均成功。前序 #334–#357 的历史逐 SHA 证据保存在 [工程验收台账](./ENGINEERING_ACCEPTANCE_20261124.md)，不在本状态页重复维护。
+最新已验收生产基线：G2 [PR #364](https://github.com/kunlong-luo/pagevela/pull/364)，[main CI #48030266309](https://github.com/kunlong-luo/pagevela/actions/runs/48030266309) 与 [Pages #48032498647](https://github.com/kunlong-luo/pagevela/actions/runs/48032498647) 对应页首 SHA，均成功。历史逐 SHA 证据见 [工程验收台账](./ENGINEERING_ACCEPTANCE_20261124.md)。
 
 ## 正式发行与未完门槛
 
@@ -24,7 +24,9 @@ G0 #356 / PR #357 final acceptance: protected merge `d737092073df104f29140d39b74
 
 G1 #358 已完成关闭，[G1 final acceptance](https://github.com/kunlong-luo/pagevela/issues/358#issuecomment-7505089090): protected merge `e2507b231089bc347cf23b35057920f02fff324a`; [PR CI #47633722956](https://github.com/kunlong-luo/pagevela/actions/runs/47633722956), [main CI #47971951030](https://github.com/kunlong-luo/pagevela/actions/runs/47971951030) (8/8), [same-SHA Pages #47973845514](https://github.com/kunlong-luo/pagevela/actions/runs/47973845514) build/deploy success. Release v2.8.5 unchanged; [Release workflow #47973974634](https://github.com/kunlong-luo/pagevela/actions/runs/47973974634) no-op. 418/418 冻结基线记录已独立核对（419 个合并后 tracked blobs；无基线路径删除或移动）；详见 [文件清单](./engineering/FILE_INVENTORY.md) 和 [工程台账](./ENGINEERING_ACCEPTANCE_20261124.md)。
 
-当前唯一治理任务 [G2 #363](https://github.com/kunlong-luo/pagevela/issues/363)，分支 `docs/g2-information-architecture-363`，基线 `e2507b231089bc347cf23b35057920f02fff324a`。先同步 G1 证据，再完成文档职责、内容、引用、版本/术语与兼容入口审查；候选及生产验收尚未完成。#282 历史已关闭；#200 照片功能与 #115 旧版本真实使用/分发验收仍开放，不依据旧描述关闭。依赖 PR #353/#354/#360/#361/#362 独立；不发布新版本，不启动 G3。下一步见 #363 的实时交接。
+G2 已完成关闭，[G2 final acceptance](https://github.com/kunlong-luo/pagevela/issues/363#issuecomment-7515882323): protected squash [#364](https://github.com/kunlong-luo/pagevela/pull/364), candidate `60b92c2343768f0eafc6fe3c57cd1e6b560ac72c`, main `d0e91faa7b614af5dd978e2a1eca4ef6861afeab`, [PR CI #48022996505](https://github.com/kunlong-luo/pagevela/actions/runs/48022996505), [main CI #48030266309](https://github.com/kunlong-luo/pagevela/actions/runs/48030266309) (8/8), [same-SHA Pages #48032498647](https://github.com/kunlong-luo/pagevela/actions/runs/48032498647) success; [Release #48032638793](https://github.com/kunlong-luo/pagevela/actions/runs/48032638793) safe no-op, v2.8.5 unchanged. 61 unit files / 449 tests, 96 Markdown / 524 local links, Chromium 247 passed/1 skipped, Firefox and WebKit each 230 passed/18 skipped, headed Firefox 2 passed; 34 Markdown files changed, 418 frozen G1 rows unchanged. No new runtime or hardware evidence; approved remote fallback; 88/100 unchanged.
+
+当前唯一治理任务 [G3.1 #367](https://github.com/kunlong-luo/pagevela/issues/367) — CustomSelect keyboard, focus, overlay, touch and accessibility only; branch `fix/g3-custom-select-367`. Candidate and production gates pending. No other component refactor, dependency change, release or G4. #282 历史已关闭；#312/#298/#262/#202/#200/#115 保持开放。独立依赖 PR #354/#360/#361/#362/#365/#366 不混入本任务。
 
 ## 工程评分与交付规则
 
