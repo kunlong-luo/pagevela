@@ -61,6 +61,8 @@ export function BasicInfoEditor({ model, onChange, expanded, onToggleExpanded, s
       model.jobStatus?.trim(),
     );
 
+  const focusCustomDegree = useRef(false);
+  const focusCustomJobStatus = useRef(false);
   const [customDegree, setCustomDegree] = useState(() => {
     return !!model.degree && !degreeOptions.some(o => o.value === model.degree);
   });
@@ -507,6 +509,13 @@ export function BasicInfoEditor({ model, onChange, expanded, onToggleExpanded, s
                       {customDegree ? (
                         <input 
                           type="text" 
+                          ref={(element) => {
+                            if (element && focusCustomDegree.current) {
+                              focusCustomDegree.current = false;
+                              element.focus({ preventScroll: true });
+                            }
+                          }}
+                          aria-label={t.degreeLabel}
                           value={model.degree || ''}
                           onChange={(e) => handleStructuredFieldChange('degree', e.target.value)}
                           className="w-full h-9.5 pl-9 pr-3 text-sm tactile-input rounded-lg"
@@ -514,9 +523,11 @@ export function BasicInfoEditor({ model, onChange, expanded, onToggleExpanded, s
                         />
                       ) : (
                         <CustomSelect
+                          ariaLabel={t.degreeLabel}
                           value={model.degree || ''}
                           onChange={(val) => {
                             if (val === '__custom__') {
+                              focusCustomDegree.current = true;
                               setCustomDegree(true);
                             } else {
                               handleStructuredFieldChange('degree', val);
@@ -579,6 +590,13 @@ export function BasicInfoEditor({ model, onChange, expanded, onToggleExpanded, s
                       {customJobStatus ? (
                         <input 
                           type="text" 
+                          ref={(element) => {
+                            if (element && focusCustomJobStatus.current) {
+                              focusCustomJobStatus.current = false;
+                              element.focus({ preventScroll: true });
+                            }
+                          }}
+                          aria-label={t.statusLabel}
                           value={model.jobStatus || ''}
                           onChange={(e) => handleStructuredFieldChange('jobStatus', e.target.value)}
                           className="w-full h-9.5 pl-9 pr-3 text-sm tactile-input rounded-lg"
@@ -586,9 +604,11 @@ export function BasicInfoEditor({ model, onChange, expanded, onToggleExpanded, s
                         />
                       ) : (
                         <CustomSelect
+                          ariaLabel={t.statusLabel}
                           value={model.jobStatus || ''}
                           onChange={(val) => {
                             if (val === '__custom__') {
+                              focusCustomJobStatus.current = true;
                               setCustomJobStatus(true);
                             } else {
                               handleStructuredFieldChange('jobStatus', val);

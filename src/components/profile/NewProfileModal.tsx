@@ -199,6 +199,7 @@ export function NewProfileModal({ isOpen, onClose, lang }: NewProfileModalProps)
                 {isEn ? 'Choose Template' : '选择标杆模板'}
               </label>
               <CustomSelect
+                ariaLabel={isEn ? 'Choose Template' : '选择标杆模板'}
                 value={selectedTemplateId}
                 onChange={(nextValue) => {
                   setSelectedTemplateId(nextValue);

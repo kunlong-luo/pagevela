@@ -63,6 +63,12 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
   const rememberedIndex = options.findIndex((opt) => opt.value === activeValue && !opt.disabled);
   const activeIndex = rememberedIndex >= 0 ? rememberedIndex
     : selectedIndex >= 0 ? selectedIndex : getNextEnabledIndex(options, -1, 1);
+  const optionGroups = options.reduce<Array<{ label?: string; items: Array<{ option: SelectOption; index: number }> }>>((groups, option, index) => {
+    const last = groups[groups.length - 1];
+    if (last && last.label === option.group) last.items.push({ option, index });
+    else groups.push({ label: option.group, items: [{ option, index }] });
+    return groups;
+  }, []);
   const optionId = useCallback((index: number) => listboxId + '-option-' + index, [listboxId]);
 
   const closeMenu = useCallback(() => {
@@ -202,6 +208,7 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
     };
     document.addEventListener('pointerdown', handleOutside, true);
     document.addEventListener('focusin', handleOutside, true);
+    window.addEventListener('blur', closeMenu);
     window.addEventListener('resize', handleScrollOrResize);
     window.addEventListener('scroll', handleScrollOrResize, true);
     const visual = window.visualViewport;
@@ -213,6 +220,7 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
     return () => {
       document.removeEventListener('pointerdown', handleOutside, true);
       document.removeEventListener('focusin', handleOutside, true);
+      window.removeEventListener('blur', closeMenu);
       window.removeEventListener('resize', handleScrollOrResize);
       window.removeEventListener('scroll', handleScrollOrResize, true);
       visual?.removeEventListener('resize', handleScrollOrResize);
@@ -325,18 +333,20 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
                 {options.length === 0 ? (
                   <div className="px-3 py-2 text-xs text-slate-400 text-center">{uiLanguage === 'en' ? 'No options available' : '无可选选项'}</div>
                 ) : (
-                  options.map((option, idx) => {
+                  optionGroups.map((group) => (
+                    <div key={group.items[0].index} role={group.label ? 'group' : 'presentation'} aria-label={group.label}>
+                      {group.label && (
+                        <div aria-hidden="true" className="px-2.5 pb-1 pt-2 text-[10px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">
+                          {group.label}
+                        </div>
+                      )}
+                      {group.items.map(({ option, index: idx }) => {
                     const isSelected = option.value === value;
                     const isActive = idx === activeIndex && !option.disabled;
                     const isBlankOption = !option.label || option.label.trim() === '';
                     return (
-                      <React.Fragment key={option.value || `__empty_${idx}`}>
-                        {option.group && options[idx - 1]?.group !== option.group && (
-                          <div role="presentation" aria-hidden="true" className="px-2.5 pb-1 pt-2 text-[10px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">
-                            {option.group}
-                          </div>
-                        )}
                       <button
+                        key={option.value || idx}
                         type="button"
                         role="option"
                         id={optionId(idx)}
@@ -379,9 +389,10 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
                           <Check aria-hidden="true" className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0 ml-1" />
                         )}
                       </button>
-                      </React.Fragment>
                     );
-                  })
+                  })}
+                    </div>
+                  ))
                 )}
                 </div>
               </motion.div>
