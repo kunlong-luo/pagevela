@@ -16,7 +16,7 @@
 
 ## 现行工程治理顺序 G0–G7（2026-12-05）
 
-来源：[已批准规格](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7431918411)；上一任务 [final #351 acceptance](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7432176566)。[G0 #356](https://github.com/kunlong-luo/pagevela/issues/356#issuecomment-7434220574) 已完成；[G1 #358](https://github.com/kunlong-luo/pagevela/issues/358#issuecomment-7505089090) 已完成；[文件清单](./engineering/FILE_INVENTORY.md) 为已验收冻结基线；[G2 #363](https://github.com/kunlong-luo/pagevela/issues/363) 是当前唯一治理任务，G3–G7 未启动。每阶段内一个可独立验收的改动一个 Issue/分支/PR/会话；发现高优先级数据安全或发布故障时记录理由并先处理唯一阻塞。所有阶段适用 AGENTS 的精确 SHA 门禁；无本地 runner 时使用负责人批准的完整远程 CI，明确证据边界。目标 95+ 仅为方向，正式七维评分按已部署证据调整。
+来源：[已批准规格](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7431918411)；上一任务 [final #351 acceptance](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7432176566)。[G0 #356](https://github.com/kunlong-luo/pagevela/issues/356#issuecomment-7434220574) 已完成；[G1 #358](https://github.com/kunlong-luo/pagevela/issues/358#issuecomment-7505089090) 已完成；[文件清单](./engineering/FILE_INVENTORY.md) 为已验收冻结基线；[G2 #363](https://github.com/kunlong-luo/pagevela/issues/363#issuecomment-7515882323) 已完成；[G3.1 #367](https://github.com/kunlong-luo/pagevela/issues/367) — CustomSelect keyboard, focus, overlay, touch and accessibility only; branch `fix/g3-custom-select-367`. Candidate and production gates pending. No other component refactor, dependency change, release or G4. G3 其他子任务与 G4–G7 未启动。每阶段内一个可独立验收的改动一个 Issue/分支/PR/会话；发现高优先级数据安全或发布故障时记录理由并先处理唯一阻塞。所有阶段适用 AGENTS 的精确 SHA 门禁；无本地 runner 时使用负责人批准的完整远程 CI，明确证据边界。目标 95+ 仅为方向，正式七维评分按已部署证据调整。
 
 | 阶段 | 边界与交付 | 专项验收 |
 | --- | --- | --- |
@@ -31,7 +31,7 @@
 
 G1 候选（不预批准删除）：favicon.ico（核对实际 SVG）、maskable icon（重复内容仍须验证安全区用途）、OG SVG/PNG 源与生成关系、metadata.json/.env.example AI Studio 残留、未用 logo 候选、PROMOTION.md、Vite 重复依赖声明、陈旧 allowBuilds、no-native-select 测试重叠。G1 记录每项依据，不凭此清单直接删除。
 
-G6 构建参考 [quality log](https://github.com/kunlong-luo/pagevela/actions/runs/47304510548/job/144943997083)：welcome gzip 21.7/45 KiB、初始 JS 163/260、CSS 29.2/32、PWA precache raw 2197/2300、lazy PDF gzip 736.6 KiB；仅为当时构建数据。G0 完成记录及 G1 命令已存于 #356 最终验收；G1 最终验收见 #358；G2 未完成，不得启动 G3。
+G6 构建参考 [quality log](https://github.com/kunlong-luo/pagevela/actions/runs/47304510548/job/144943997083)：welcome gzip 21.7/45 KiB、初始 JS 163/260、CSS 29.2/32、PWA precache raw 2197/2300、lazy PDF gzip 736.6 KiB；仅为当时构建数据。G0 完成记录及 G1 命令已存于 #356 最终验收；G1 最终验收见 #358；G2 最终验收见 #363；G3.1 仅限 CustomSelect，未通过验收不得启动其他任务。
 
 ## 下阶段 P1：性能与移动端真实体验（既有背景）
 

@@ -57,6 +57,7 @@ export function EduSectionEditor({
   contentLang = 'zh',
   marketRegion,
 }: EduSectionEditorProps) {
+  const focusCustomDegree = React.useRef<string | null>(null);
   const [customDegrees, setCustomDegrees] = React.useState<Record<string, boolean>>({});
   const activeUiLang = lang === 'en' ? 'en' : 'zh';
   const activeContentLang = contentLang === 'en' ? 'en' : 'zh';
@@ -270,6 +271,13 @@ export function EduSectionEditor({
                           {customDegrees[item.id] ? (
                             <input 
                               type="text" 
+                              ref={(element) => {
+                                if (element && focusCustomDegree.current === item.id) {
+                                  focusCustomDegree.current = null;
+                                  element.focus({ preventScroll: true });
+                                }
+                              }}
+                              aria-label={t.degreeLabel}
                               value={item.degree || ''}
                               onChange={(e) => onItemChange(item.id, 'degree', e.target.value)}
                               className="w-full px-2.5 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 tactile-input"
@@ -277,9 +285,11 @@ export function EduSectionEditor({
                             />
                           ) : (
                             <CustomSelect
+                              ariaLabel={t.degreeLabel}
                               value={item.degree || ''}
                               onChange={(val) => {
                                 if (val === '__custom__') {
+                                  focusCustomDegree.current = item.id;
                                   toggleCustomDegree(item.id);
                                 } else {
                                   onItemChange(item.id, 'degree', val);

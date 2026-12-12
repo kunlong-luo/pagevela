@@ -267,10 +267,13 @@ test.describe('international responsive UX', () => {
     await expectInsideViewport(picker, 390, 844);
 
     const currentYear = new Date().getFullYear();
-    await picker
-      .getByRole('button', { name: String(currentYear), exact: true })
-      .first()
-      .click();
+    const yearSelect = picker
+      .getByRole('combobox', { name: /^(Start|End) year$/ })
+      .filter({ hasText: new RegExp('^' + currentYear + '$') })
+      .first();
+    await expect(yearSelect).toBeVisible();
+    await expect(yearSelect).toHaveText(String(currentYear));
+    await yearSelect.click();
     await expect(
       page.getByRole('option', { name: String(currentYear - 50), exact: true }),
     ).toBeVisible();

@@ -287,16 +287,20 @@ test.describe('product state flows', () => {
 
     // Template selection uses the branded listbox, never the browser's native <select>.
     await expect(createDialog.locator('select')).toHaveCount(0);
-    const templateSelect = createDialog.getByRole('button', {
-      name: '[Global] US Software Engineer (Resume)',
+    const templateSelect = createDialog.getByRole('combobox', {
+      name: 'Choose Template',
+      exact: true,
     });
     await expect(templateSelect).toBeVisible();
+    await expect(templateSelect).toHaveText('[Global] US Software Engineer (Resume)');
     await templateSelect.click();
     const templateMenu = page.getByRole('listbox');
     await expect(templateMenu).toBeVisible();
-    await expect(templateMenu.getByRole('option', {
+    const selectedTemplate = templateMenu.getByRole('option', {
       name: '[Global] US Software Engineer (Resume)',
-    })).toBeVisible();
+    });
+    await expect(selectedTemplate).toBeVisible();
+    await expect(selectedTemplate).toHaveAttribute('aria-selected', 'true');
     await templateMenu.getByRole('option', {
       name: '[Global] US Software Engineer (Resume)',
     }).click();
