@@ -37,3 +37,22 @@ G6 构建参考 [quality log](https://github.com/kunlong-luo/pagevela/actions/ru
 
 G3.3 [#372](https://github.com/kunlong-luo/pagevela/issues/372) — Header 移动快捷操作面板展示职责最小提取，唯一分支 `refactor/g3-header-quick-actions-372`。保留 Header 状态、浅选择器、事件/动作路由、useDialogFocus、语言/主题入口、导入恢复草稿与 PDF/PWA 行为；新增 `src/components/header/MobileQuickActionsPanel.tsx`，扩展既有 critical-flows E2E 双语/双主题/桌面及 320px 移动矩阵（焦点、Escape、操作顺序、草稿持久化）。候选尚未验收；完整 exact-head PR CI → 保护合并 → main 八项 CI → 同 SHA Pages → 正式复评及结项，实时证据与下一会话命令以 #372 为准。无本地 pinned runner，使用已批准完整远程 CI；不声称本地测试、性能提升或真实设备验收。
 
+## 下阶段 P1：性能与移动端真实体验（既有背景）
+
+1. **页签生命周期与保存耐久性（[#339](https://github.com/kunlong-luo/pagevela/pull/339) 已通过 main CI/Pages）：** [切后台提前写入专项说明](./BACKGROUND_SAVE_LIFECYCLE_20261125.md)。 检查 `pagehide`、`visibilitychange`、手机杀进程及离线断电：异步 IndexedDB 写入不能在页面终止后得到完成保证。先记录等待写入、失败/恢复与重载回读 E2E，考虑更早的写入触发和离开页面前的状态提示；不伪称「关闭即保证保存」。
+2. **长简历/弱设备 Quick PDF（#340/#341/#342 已上线验收）：** [#340 内存预算与分页缓冲复用](./QUICK_PDF_MEMORY_GUARD_20261125.md) 已通过 [CI #45619738725](https://github.com/kunlong-luo/pagevela/actions/runs/45619738725) / [Pages #45620379121](https://github.com/kunlong-luo/pagevela/actions/runs/45620379121)；[#341 尾页内容完整性](./PDF_TRAILING_CONTENT_INTEGRITY_20261125.md) 已通过 [CI #45622118977](https://github.com/kunlong-luo/pagevela/actions/runs/45622118977) / [Pages #45624338741](https://github.com/kunlong-luo/pagevela/actions/runs/45624338741)。目前 [#342 智能分页白色间隔全宽确认](./QUICK_PDF_SMART_SPLIT_INTEGRITY_20261126.md) 已通过 [完整 main CI](https://github.com/kunlong-luo/pagevela/actions/runs/45744581862) 与 [同 SHA Pages](https://github.com/kunlong-luo/pagevela/actions/runs/45745920845)（`d278f889`）。后续量化 A4/Letter、1/2/3/5/8 页的 Canvas 内存峰值、CPU、失败草稿保留与实际打印分页，严禁把静态预算视为 Android 真机实测性能改进。ATS 提交优先保留文字的浏览器打印。
+
+3. **Android 验收矩阵。** 按 [#262](https://github.com/kunlong-luo/pagevela/issues/262) 分别记录微信内置浏览器、Chrome、OEM、安装后 PWA 的 PDF 下载/打印、应用回前台和离线。负责人确认的微信整体成功继续保留，但不扩展到尚未测试的每个分项。
+4. **Auto Fit 收敛与打印。** 按 [#312](https://github.com/kunlong-luo/pagevela/issues/312) 在完整纸型/语言/内容组合中收集实际页面测量和打印结果，保留撤销与字号底线，不承诺任意文档可强制一页。
+
+## 下阶段 P2：架构与治理（既有背景）
+
+- **拆分 Store、Editor 和 PDF 导出域：** 以真实输入延迟、预览更新时间和 chunk 体积数据先建基线，然后拆分，禁止一次性全局迁移触发数据损坏。
+- **旧版/多标签页数据协议：** 沿用 `resume-craft` IndexedDB、Web Lock 和 BroadcastChannel 兼容标识；处理仍存活的旧代码标签页、照片和完整档案元数据竞争，并能恢复冲突副本。
+- **安全与文档：** [GitHub 私有告警 #298](https://github.com/kunlong-luo/pagevela/issues/298) 另行授权审查；历史评分、版本 release、站外推广材料不与当前工程验收混淆。原生浏览器 `alert/confirm/prompt/tooltip` 继续不进入产品 UI。
+
+## 每一项必须一致的交付标准
+
+先确定故障复现或性能基线，再提交最小变更和自动回归。PR 的 quality、完整 Chromium、Firefox/WebKit 检查和 `build-and-test` 必须成功；合并到 main 后按**准确 SHA**重新独立核对完整 CI 与 Pages build/deploy。只读 Release 归档验收、正式版本更新、Android 真机单项验收分别记录，互相不能替代。评分只对通过门禁、实际在线且具备证据的改善重新评估。
+
+[文档目录](./README.md) · [项目状态](./PROJECT_STATUS.md) · [工程评分](./ASSESSMENT.md) · [历史路线图](./PRODUCT_OPTIMIZATION_ROADMAP_20261124.md)

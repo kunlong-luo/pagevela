@@ -39,7 +39,7 @@ export function MobileQuickActionsPanel({ isEn, dialogRef, actions, onClose }: M
       >
         <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
           <span className="font-extrabold text-sm text-slate-900 dark:text-white">{isEn ? 'Quick Actions' : '快捷功能菜单'}</span>
-          <button 
+          <button
             type="button"
             onClick={onClose}
             aria-label={isEn ? 'Close quick actions menu' : '关闭快捷功能菜单'}
@@ -48,7 +48,7 @@ export function MobileQuickActionsPanel({ isEn, dialogRef, actions, onClose }: M
             <X className="w-5 h-5" />
           </button>
         </div>
-  
+
         <div className="grid grid-cols-2 gap-2" data-testid="mobile-quick-actions-grid">
           {actions.map(({ id, label, Icon, fullWidth, onSelect }) => (
             <button
