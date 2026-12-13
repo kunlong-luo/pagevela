@@ -1,6 +1,6 @@
 # Pagevela 当前工程复评 / Current engineering assessment
 
-> **截至 2026-12-11 UTC：88/100**（项目自定的七维度定性工程评分，不是第三方认证）。评分以已完成 **main 完整 CI 和同 SHA Pages build/deploy** 的代码为准；PR 通过但未部署、文档整理、未独立测试的 Android/打印场景不额外加分。
+> **截至 2026-12-12 UTC：89/100**（项目自定的七维度定性工程评分，不是第三方认证）。评分以已完成 **main 完整 CI 和同 SHA Pages build/deploy** 的代码为准；PR 通过但未部署、文档整理、未独立测试的 Android/打印场景不额外加分。
 
 > **后续同日版本交付（评分保持 88）**：v2.8.4 正式 tag `ea2a65b` 通过 [CI](https://github.com/kunlong-luo/pagevela/actions/runs/45387428722)、[Pages](https://github.com/kunlong-luo/pagevela/actions/runs/45388989138)、[Release](https://github.com/kunlong-luo/pagevela/actions/runs/45389125140)；此前纯文档 main `dfad007` 也通过 [完整 CI](https://github.com/kunlong-luo/pagevela/actions/runs/45396241838) 和 [同 SHA Pages](https://github.com/kunlong-luo/pagevela/actions/runs/45398234063)。下文 `a8ec3ae` 是评分所依托的原始**功能验收基线**，不是最新 main。
 
@@ -31,13 +31,13 @@
 | 维度 | 分数 | 主要证据及未覆盖事项 |
 | --- | ---: | --- |
 | 产品能力与完成度 | **19/20** | #316 测量式 Auto Fit、#319 恢复前布局、#321 纸张/语言组合回归；不保证实际系统打印分页精确 |
-| 交互与多端适配 | **13/15** | 品牌 UI、跨浏览器关键回归；没有独立的 Android 系统 Print/Save-as-PDF、OEM/安装 PWA 全矩阵 |
+| 交互与多端适配 | **14/15** | **G3.1 +1**：共享 CustomSelect 键盘/焦点/弹层、双语无障碍语义及触控模拟实际改进，三浏览器回归及同 SHA 生产验收通过；实际屏幕阅读器、IME、Android 系统打印、OEM/安装 PWA 全矩阵仍未独立验证 |
 | 架构与可维护性 | **16/20** | Hook 与 #322 settings sanitizer 已独立拆分；大型 Zustand Store、编辑器/导出模块仍待分离 |
 | 隐私与数据可靠性 | **14/15** | **较历史 87 分 +1**：[#323](https://github.com/kunlong-luo/pagevela/pull/323) 事务级阻止过期标签页覆盖并保存冲突手动草稿，恢复提醒持续可见且不挡操作；[#325](https://github.com/kunlong-luo/pagevela/pull/325) 防止同毫秒档案主键碰撞。均取得上述完整 main CI/Pages。同分项仍扣分：旧版已打开标签页、照片/全部元数据冲突、多设备同步和备份 JSON 明文 |
 | 性能 | **8/10** | 有产物预算，但未提供低端 Android、长简历输入耗时/内存的可重复对照数据 |
 | 测试与发布可靠性 | **9/10** | Chromium 全量、Firefox/WebKit 4 分片、required `build-and-test`、同 SHA Pages；真机打印仍未独立验收；v2.8.4 归档已通过独立 SHA256 验收；v2.8.5 也通过独立下载 [#47477811428](https://github.com/kunlong-luo/pagevela/actions/runs/47477811428) |
 | 文档与交付治理 | **9/10** | 最新文档导航与可追溯 CI 链接；外部媒体、商标及 GitHub 私有安全告警未完成独立审查 |
-| **总分** | **88/100** | **87 → 88 仅因已上线且有双标签页 E2E 的数据安全改进；#325 是同维度补强，未重复加分。** |
+| **总分** | **89/100** | 历史 87→88 来自已部署数据安全改进；本次 88→89 仅来自 G3.1 已部署交互改进；其余六维不变，不按测试数量、文档或预算重复加分。 |
 
 ## 仍须明确标记为未完成的风险
 
@@ -57,4 +57,6 @@
 > **G0 最终复评 / G1 启动：88/100（不变）。** G0 #356 / PR #357 final acceptance: protected merge `d737092073df104f29140d39b74aa0e26a240611`; [PR CI #47482360867](https://github.com/kunlong-luo/pagevela/actions/runs/47482360867), [main CI #47483989939](https://github.com/kunlong-luo/pagevela/actions/runs/47483989939) (8/8 jobs), [same-SHA Pages #47484946821](https://github.com/kunlong-luo/pagevela/actions/runs/47484946821), [final record](https://github.com/kunlong-luo/pagevela/issues/356#issuecomment-7434220574) all passed. 449 unit tests, 247 Chromium passed/1 skipped, four full cross-browser shards plus headed proof; 95 Markdown/462 local links. Release v2.8.5 unchanged (release workflow no-op); 88/100 unchanged. No local full runner or new hardware proof. 当时 G1 盘点尚未验收；后续 [G1 #358 最终验收](https://github.com/kunlong-luo/pagevela/issues/358#issuecomment-7505089090) 已通过，评分仍不变。
 
 
-> **G2 正式复评：88/100（不变）。** [G2 final acceptance](https://github.com/kunlong-luo/pagevela/issues/363#issuecomment-7515882323): protected squash [#364](https://github.com/kunlong-luo/pagevela/pull/364), candidate `60b92c2343768f0eafc6fe3c57cd1e6b560ac72c`, main `d0e91faa7b614af5dd978e2a1eca4ef6861afeab`, [PR CI #48022996505](https://github.com/kunlong-luo/pagevela/actions/runs/48022996505), [main CI #48030266309](https://github.com/kunlong-luo/pagevela/actions/runs/48030266309) (8/8), [same-SHA Pages #48032498647](https://github.com/kunlong-luo/pagevela/actions/runs/48032498647) success; [Release #48032638793](https://github.com/kunlong-luo/pagevela/actions/runs/48032638793) safe no-op, v2.8.5 unchanged. 61 unit files / 449 tests, 96 Markdown / 524 local links, Chromium 247 passed/1 skipped, Firefox and WebKit each 230 passed/18 skipped, headed Firefox 2 passed; 34 Markdown files changed, 418 frozen G1 rows unchanged. No new runtime or hardware evidence; approved remote fallback; 88/100 unchanged. G3.1 尚未通过生产验收，不预先加分。
+> **G2 正式复评：88/100（不变）。** [G2 final acceptance](https://github.com/kunlong-luo/pagevela/issues/363#issuecomment-7515882323): protected squash [#364](https://github.com/kunlong-luo/pagevela/pull/364), candidate `60b92c2343768f0eafc6fe3c57cd1e6b560ac72c`, main `d0e91faa7b614af5dd978e2a1eca4ef6861afeab`, [PR CI #48022996505](https://github.com/kunlong-luo/pagevela/actions/runs/48022996505), [main CI #48030266309](https://github.com/kunlong-luo/pagevela/actions/runs/48030266309) (8/8), [same-SHA Pages #48032498647](https://github.com/kunlong-luo/pagevela/actions/runs/48032498647) success; [Release #48032638793](https://github.com/kunlong-luo/pagevela/actions/runs/48032638793) safe no-op, v2.8.5 unchanged. 61 unit files / 449 tests, 96 Markdown / 524 local links, Chromium 247 passed/1 skipped, Firefox and WebKit each 230 passed/18 skipped, headed Firefox 2 passed; 34 Markdown files changed, 418 frozen G1 rows unchanged. No new runtime or hardware evidence; approved remote fallback; 88/100 unchanged. 当时 G3.1 尚未通过生产验收，不预先加分；后续见下方。
+
+> **2026-12-12 G3.1 已部署功能复评：89/100（+1）。** [G3.1 production acceptance and reassessment](https://github.com/kunlong-luo/pagevela/issues/367#issuecomment-7662351991)；[PR #368](https://github.com/kunlong-luo/pagevela/pull/368) exact head `8c384912bab80d98869e6361bd64476b8b8ce86e` [PR CI #48908145579](https://github.com/kunlong-luo/pagevela/actions/runs/48908145579) success，正常保护 squash `77a666310e2e03aa2aaf0c6e920ceb956b78ea20`，[main CI #48952862953](https://github.com/kunlong-luo/pagevela/actions/runs/48952862953) 8/8 与 [same-SHA Pages #48954114143](https://github.com/kunlong-luo/pagevela/actions/runs/48954114143) build/deploy success。交互 13→14：从缺少完整键盘导航/焦点语义与弹层边界到可验证的共享 combobox 行为；五个纯规则测试、九个浏览器场景在三浏览器回归，双语/双主题、桌面/320px 触控模拟；不等同实际辅助技术或设备验收。产品 19/20、架构 16/20（纯规则拆分不重复计分）、数据安全 14/15、性能 8/10（仅产物预算）、测试发布 9/10、文档治理 9/10 均不变。[Release #48954190896](https://github.com/kunlong-luo/pagevela/actions/runs/48954190896) no-op，正式 v2.8.5 不变。完整证据见 [工程台账](./ENGINEERING_ACCEPTANCE_20261124.md)；文档补录自身 CI/Pages 与结项记录见 #367，不另加分。
