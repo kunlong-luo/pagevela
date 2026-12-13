@@ -1,10 +1,10 @@
 # Pagevela 项目状态 / Project status
 
-> **核验日期：2026-12-12 UTC（G0–G2 已验收；G3.1 运行时代码已生产验收）。** 当前已验证功能网站基线为 `77a666310e2e03aa2aaf0c6e920ceb956b78ea20`，发布包源代码仍为 `fec802964686a3bd6be5837a2fef67bd1bb014aa`，正式 Release 为 [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5)（2026-12-04 09:26:28 UTC）。此处是精确 SHA 快照，不是实时 Actions 控制台；后续纯文档部署不会改变历史 ZIP/TAR。
+> **核验日期：2026-12-13 UTC（G0–G3.1 已正式结项；G3.2 候选待验收）。** 当前已验证网站基线为 `bf713a7591cc678936f8f6f54f02a7093d94b0db`，发布包源代码仍为 `fec802964686a3bd6be5837a2fef67bd1bb014aa`，正式 Release 为 [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5)（2026-12-04 09:26:28 UTC）。此处是精确 SHA 快照，不是实时 Actions 控制台；后续纯文档部署不会改变历史 ZIP/TAR。
 
 ## 已完成的同 SHA 生产验收
 
-最新已验收功能生产基线：G3.1 [PR #368](https://github.com/kunlong-luo/pagevela/pull/368)，[main CI #48952862953](https://github.com/kunlong-luo/pagevela/actions/runs/48952862953)（8/8）与 [same-SHA Pages #48954114143](https://github.com/kunlong-luo/pagevela/actions/runs/48954114143) build/deploy 均成功，且与页首 SHA 一致。历史逐 SHA 证据见 [工程验收台账](./ENGINEERING_ACCEPTANCE_20261124.md)。本次仅文档补录的自身 PR/main/Pages 最终证据记录于 [#367](https://github.com/kunlong-luo/pagevela/issues/367)；以其最终验收和实时 GitHub 确认是否结项，不重复提交自引用 SHA。
+最新已验收功能生产基线：G3.1 [PR #368](https://github.com/kunlong-luo/pagevela/pull/368)，[main CI #48952862953](https://github.com/kunlong-luo/pagevela/actions/runs/48952862953)（8/8）与 [same-SHA Pages #48954114143](https://github.com/kunlong-luo/pagevela/actions/runs/48954114143) build/deploy 均成功，；随后 #369 纯文档补录的最终验收见 [#367](https://github.com/kunlong-luo/pagevela/issues/367#issuecomment-7663443014)，页首 SHA 为其部署结果。历史逐 SHA 证据见 [工程验收台账](./ENGINEERING_ACCEPTANCE_20261124.md)。
 
 ## 正式发行与未完门槛
 
@@ -26,7 +26,9 @@ G1 #358 已完成关闭，[G1 final acceptance](https://github.com/kunlong-luo/p
 
 G2 已完成关闭，[G2 final acceptance](https://github.com/kunlong-luo/pagevela/issues/363#issuecomment-7515882323): protected squash [#364](https://github.com/kunlong-luo/pagevela/pull/364), candidate `60b92c2343768f0eafc6fe3c57cd1e6b560ac72c`, main `d0e91faa7b614af5dd978e2a1eca4ef6861afeab`, [PR CI #48022996505](https://github.com/kunlong-luo/pagevela/actions/runs/48022996505), [main CI #48030266309](https://github.com/kunlong-luo/pagevela/actions/runs/48030266309) (8/8), [same-SHA Pages #48032498647](https://github.com/kunlong-luo/pagevela/actions/runs/48032498647) success; [Release #48032638793](https://github.com/kunlong-luo/pagevela/actions/runs/48032638793) safe no-op, v2.8.5 unchanged. 61 unit files / 449 tests, 96 Markdown / 524 local links, Chromium 247 passed/1 skipped, Firefox and WebKit each 230 passed/18 skipped, headed Firefox 2 passed; 34 Markdown files changed, 418 frozen G1 rows unchanged. No new runtime or hardware evidence; approved remote fallback; 88/100 unchanged.
 
-G3.1 [#367](https://github.com/kunlong-luo/pagevela/issues/367) — CustomSelect keyboard, focus, overlay, touch and accessibility；运行时代码通过完整生产验收，[G3.1 production acceptance and reassessment](https://github.com/kunlong-luo/pagevela/issues/367#issuecomment-7662351991)。负责人批准一次仅文档的保护补录 PR（同一 Issue，非新研发任务）；其 exact-head PR CI、保护合并、main CI、同 SHA Pages 和 Issue 正式关闭以 #367 最终记录为准。G3.2 条件性交接见 [路线图](./NEXT_PHASE_ROADMAP_20261125.md)，#367 未正式结项前不启动。#282 历史已关闭；#312/#298/#262/#202/#200/#115 保持开放。独立依赖 PR #354/#360/#361/#362/#365/#366 不混入本任务。
+G3.1 [#367](https://github.com/kunlong-luo/pagevela/issues/367#issuecomment-7663443014) 正式结项：运行时 #368 与负责人批准的纯文档 #369 均完成完整 PR CI、正常保护合并、main 完整 CI 与同 SHA Pages。最终 `bf713a7591cc678936f8f6f54f02a7093d94b0db`，[CI #49047625106](https://github.com/kunlong-luo/pagevela/actions/runs/49047625106) 8/8，[Pages #49048752087](https://github.com/kunlong-luo/pagevela/actions/runs/49048752087) success，[Release #49048823246](https://github.com/kunlong-luo/pagevela/actions/runs/49048823246) no-op；v2.8.5 不变，89/100。
+
+G3.2 [#370](https://github.com/kunlong-luo/pagevela/issues/370) — Editor 职责审查与 Markdown 源码高亮的最小纯函数提取。分支 `refactor/g3-editor-highlight-370`；保留原组件订阅、事件、Hooks、DOM、deferred/memo、草稿与模式切换；新增单测和双语双主题桌面移动端 DOM 回归，候选尚未验收。实时 PR/精确 HEAD/CI、保护合并、同 SHA Pages、正式七维复评及下一命令以 #370 为准；不自引用未发生的部署。#312/#298/#262/#202/#200/#115 与依赖 PR 保持独立。
 
 ## 工程评分与交付规则
 

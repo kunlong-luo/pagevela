@@ -16,7 +16,7 @@
 
 ## 现行工程治理顺序 G0–G7（2026-12-05）
 
-来源：[已批准规格](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7431918411)；上一任务 [final #351 acceptance](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7432176566)。[G0 #356](https://github.com/kunlong-luo/pagevela/issues/356#issuecomment-7434220574) 已完成；[G1 #358](https://github.com/kunlong-luo/pagevela/issues/358#issuecomment-7505089090) 已完成；[文件清单](./engineering/FILE_INVENTORY.md) 为已验收冻结基线；[G2 #363](https://github.com/kunlong-luo/pagevela/issues/363#issuecomment-7515882323) 已完成；[G3.1 #367](https://github.com/kunlong-luo/pagevela/issues/367) — CustomSelect 运行时代码已完成精确 SHA 生产验收，[G3.1 production acceptance and reassessment](https://github.com/kunlong-luo/pagevela/issues/367#issuecomment-7662351991)。负责人批准一次仅最终文档的保护补录例外；其结项门禁及最终状态以 #367 实时记录为准。G3.2 条件性交接见下方，其他组件、依赖、发版、G4–G7 未启动。每阶段内一个可独立验收的改动一个 Issue/分支/PR/会话；发现高优先级数据安全或发布故障时记录理由并先处理唯一阻塞。所有阶段适用 AGENTS 的精确 SHA 门禁；无本地 runner 时使用负责人批准的完整远程 CI，明确证据边界。目标 95+ 仅为方向，正式七维评分按已部署证据调整。
+来源：[已批准规格](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7431918411)；上一任务 [final #351 acceptance](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7432176566)。[G0 #356](https://github.com/kunlong-luo/pagevela/issues/356#issuecomment-7434220574) 已完成；[G1 #358](https://github.com/kunlong-luo/pagevela/issues/358#issuecomment-7505089090) 已完成；[文件清单](./engineering/FILE_INVENTORY.md) 为已验收冻结基线；[G2 #363](https://github.com/kunlong-luo/pagevela/issues/363#issuecomment-7515882323) 已完成；G3.1 [#367](https://github.com/kunlong-luo/pagevela/issues/367#issuecomment-7663443014) 正式结项：运行时 #368 与负责人批准的纯文档 #369 均完成完整 PR CI、正常保护合并、main 完整 CI 与同 SHA Pages。最终 `bf713a7591cc678936f8f6f54f02a7093d94b0db`，[CI #49047625106](https://github.com/kunlong-luo/pagevela/actions/runs/49047625106) 8/8，[Pages #49048752087](https://github.com/kunlong-luo/pagevela/actions/runs/49048752087) success，[Release #49048823246](https://github.com/kunlong-luo/pagevela/actions/runs/49048823246) no-op；v2.8.5 不变，89/100。 G3.2 [#370](https://github.com/kunlong-luo/pagevela/issues/370) 已启动，限 Editor 源码高亮职责；其最终门禁以 Issue 为准，其他组件、依赖、发版、G4–G7 未启动。每阶段内一个可独立验收的改动一个 Issue/分支/PR/会话；发现高优先级数据安全或发布故障时记录理由并先处理唯一阻塞。所有阶段适用 AGENTS 的精确 SHA 门禁；无本地 runner 时使用负责人批准的完整远程 CI，明确证据边界。目标 95+ 仅为方向，正式七维评分按已部署证据调整。
 
 | 阶段 | 边界与交付 | 专项验收 |
 | --- | --- | --- |
@@ -31,11 +31,11 @@
 
 G1 候选（不预批准删除）：favicon.ico（核对实际 SVG）、maskable icon（重复内容仍须验证安全区用途）、OG SVG/PNG 源与生成关系、metadata.json/.env.example AI Studio 残留、未用 logo 候选、PROMOTION.md、Vite 重复依赖声明、陈旧 allowBuilds、no-native-select 测试重叠。G1 记录每项依据，不凭此清单直接删除。
 
-G6 构建参考 [quality log](https://github.com/kunlong-luo/pagevela/actions/runs/47304510548/job/144943997083)：welcome gzip 21.7/45 KiB、初始 JS 163/260、CSS 29.2/32、PWA precache raw 2197/2300、lazy PDF gzip 736.6 KiB；仅为当时构建数据。G0 完成记录及 G1 命令已存于 #356 最终验收；G1 最终验收见 #358；G2 最终验收见 #363；G3.1 仅限 CustomSelect，运行时验收已通过；文档补录自身门禁及正式关闭前不得启动其他任务。
+G6 构建参考 [quality log](https://github.com/kunlong-luo/pagevela/actions/runs/47304510548/job/144943997083)：welcome gzip 21.7/45 KiB、初始 JS 163/260、CSS 29.2/32、PWA precache raw 2197/2300、lazy PDF gzip 736.6 KiB；仅为当时构建数据。G0 完成记录及 G1 命令已存于 #356 最终验收；G1 最终验收见 #358；G2 最终验收见 #363；G3.1 已正式结项，G3.2 为当前唯一任务。
 
-### 下一独立 G3 任务研发命令（仅在 #367 正式结项后生效）
+### 当前 G3.2 研发交接
 
-读取 AGENTS.md、双语 README、docs/README.md、PROJECT_STATUS.md、ASSESSMENT.md、NEXT_PHASE_ROADMAP_20261125.md、工程台账、目录规范、FILE_INVENTORY.md、BRANDED_UI_CONTRACT.md 和 #367 最终验收。先核对实时 Issues/PR/main/CI/Pages/Release，确认 G3.1 及其文档补录均已正式结项且无重复任务。执行 G3.2：仅审查 Editor 的职责边界、状态订阅、事件/副作用与现有 Hooks，选择一个可独立验证的职责进行最小提取或修复；先记录现状、依赖方向、替代方案、行为和渲染基线，再确定唯一 Issue/分支/PR，不按行数强拆、不做全量 Editor 重写。保留草稿、Markdown/Form、导出、快捷键及品牌 UI 行为，补针对性回归、双语双主题桌面移动端验证；无本地 runner 使用已批准完整远程 CI。完成 exact-head PR CI、正常保护合并、main 全量 CI、同 SHA Pages、文档与七维复评后结项；不混入其他组件、依赖、版本或 G4。仅在 #367 已完成后启动，不在本会话执行。
+继续 [#370](https://github.com/kunlong-luo/pagevela/issues/370)，唯一分支 `refactor/g3-editor-highlight-370`，只审查 Editor 与提取 Markdown 源码高亮。保留源文本、HTML escape、原样式与 memo/deferred 渲染边界，双语双主题桌面移动端回归；完整 PR CI → 正常保护合并 → exact main 全量 CI → 同 SHA Pages → 正式复评及结项。未验收不得开启其他任务。最终证据与下一独立 G3 命令仅在 #370 门禁全部通过后写入 Issue；不得自引用未发生的 SHA。
 
 ## 下阶段 P1：性能与移动端真实体验（既有背景）
 

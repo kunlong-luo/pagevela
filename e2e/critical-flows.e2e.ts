@@ -167,3 +167,49 @@ test.describe('critical resume flows', () => {
     ).toBeVisible();
   });
 });
+
+
+// Pin the real source overlay contract on both responsive layouts, languages
+// and themes. This is DOM/behavior evidence, not a React commit-count benchmark.
+for (const language of ['en', 'zh'] as const) {
+  for (const theme of ['light', 'dark'] as const) {
+    for (const mobile of [false, true]) {
+      test('Markdown source overlay: ' + language + ' ' + theme + (mobile ? ' mobile' : ' desktop'), async ({ page }) => {
+        await page.setViewportSize(mobile ? { width: 320, height: 568 } : { width: 1280, height: 800 });
+        await page.addInitScript(({ language, theme }) => {
+          localStorage.setItem('resume_ui_language', language);
+          localStorage.setItem('resume_theme_mode', theme);
+        }, { language, theme });
+        await page.goto('/?page=editor');
+        if (theme === 'dark') await expect(page.locator('html')).toHaveClass(/\bdark\b/);
+        else await expect(page.locator('html')).not.toHaveClass(/\bdark\b/);
+        const sourceButton = page.getByRole('button', { name: language === 'en' ? 'Markdown source editor' : 'Markdown 源码编辑模式', exact: true });
+        const formButton = page.getByRole('button', { name: language === 'en' ? 'Form editor' : '表单编辑模式', exact: true });
+        await sourceButton.click();
+        const editor = page.locator('#markdown-textarea');
+        const overlay = page.locator('pre.editor-pre');
+        await expect(editor).toBeVisible();
+        await expect(overlay).toHaveAttribute('aria-hidden', 'true');
+        const original = await editor.elementHandle();
+        const markdown = '# Fictional Candidate\n## 技能\n- React\n<b>literal</b> & 中文\n<!-- pagebreak -->';
+        await editor.fill(markdown);
+        await expect(editor).toHaveValue(markdown);
+        await expect.poll(() => overlay.textContent()).toBe(markdown + '\n');
+        await expect(overlay.locator('span').filter({ hasText: '# Fictional Candidate' })).toHaveClass(/font-extrabold/);
+        await expect(overlay.locator('b')).toHaveCount(0);
+        await expect(overlay.locator('span').filter({ hasText: '<!-- pagebreak -->' })).toHaveClass(/text-amber-600/);
+        const updated = markdown + '\n- Updated';
+        await editor.fill(updated);
+        await expect.poll(() => overlay.textContent()).toBe(updated + '\n');
+        expect(await original?.evaluate(element => element === document.getElementById('markdown-textarea'))).toBe(true);
+        await original?.dispose();
+        await formButton.click();
+        await expect(editor).toHaveCount(0);
+        await sourceButton.click();
+        await expect(editor).toHaveValue(updated);
+        await expect.poll(() => overlay.textContent()).toBe(updated + '\n');
+        await expect.poll(() => readActiveMarkdown(page)).toBe(updated);
+      });
+    }
+  }
+}
