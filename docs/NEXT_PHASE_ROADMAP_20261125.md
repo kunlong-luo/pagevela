@@ -16,7 +16,7 @@
 
 ## 现行工程治理顺序 G0–G7（2026-12-05）
 
-来源：[已批准规格](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7431918411)；上一任务 [final #351 acceptance](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7432176566)。[G0 #356](https://github.com/kunlong-luo/pagevela/issues/356#issuecomment-7434220574) 已完成；[G1 #358](https://github.com/kunlong-luo/pagevela/issues/358#issuecomment-7505089090) 已完成；[文件清单](./engineering/FILE_INVENTORY.md) 为已验收冻结基线；[G2 #363](https://github.com/kunlong-luo/pagevela/issues/363#issuecomment-7515882323) 已完成；[G3.1 #367](https://github.com/kunlong-luo/pagevela/issues/367#issuecomment-7663443014) 已正式结项（精确证据见工程台账）；G3.2 [#370](https://github.com/kunlong-luo/pagevela/issues/370) 已启动，限 Editor 源码高亮职责；其最终门禁以 Issue 为准，其他组件、依赖、发版、G4–G7 未启动。每阶段内一个可独立验收的改动一个 Issue/分支/PR/会话；发现高优先级数据安全或发布故障时记录理由并先处理唯一阻塞。所有阶段适用 AGENTS 的精确 SHA 门禁；无本地 runner 时使用负责人批准的完整远程 CI，明确证据边界。目标 95+ 仅为方向，正式七维评分按已部署证据调整。
+来源：[已批准规格](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7431918411)；上一任务 [final #351 acceptance](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7432176566)。[G0 #356](https://github.com/kunlong-luo/pagevela/issues/356#issuecomment-7434220574) 已完成；[G1 #358](https://github.com/kunlong-luo/pagevela/issues/358#issuecomment-7505089090) 已完成；[文件清单](./engineering/FILE_INVENTORY.md) 为已验收冻结基线；[G2 #363](https://github.com/kunlong-luo/pagevela/issues/363#issuecomment-7515882323) 已完成；[G3.1 #367](https://github.com/kunlong-luo/pagevela/issues/367#issuecomment-7663443014) 已正式结项（精确证据见工程台账）；G3.2 [G3.2 final acceptance](https://github.com/kunlong-luo/pagevela/issues/370#issuecomment-7666595543) 已正式结项；G3.3 [#372](https://github.com/kunlong-luo/pagevela/issues/372) 为当前唯一 Header 职责治理任务，其他组件、依赖、发版、G4–G7 未启动。每阶段内一个可独立验收的改动一个 Issue/分支/PR/会话；发现高优先级数据安全或发布故障时记录理由并先处理唯一阻塞。所有阶段适用 AGENTS 的精确 SHA 门禁；无本地 runner 时使用负责人批准的完整远程 CI，明确证据边界。目标 95+ 仅为方向，正式七维评分按已部署证据调整。
 
 | 阶段 | 边界与交付 | 专项验收 |
 | --- | --- | --- |
@@ -31,11 +31,11 @@
 
 G1 候选（不预批准删除）：favicon.ico（核对实际 SVG）、maskable icon（重复内容仍须验证安全区用途）、OG SVG/PNG 源与生成关系、metadata.json/.env.example AI Studio 残留、未用 logo 候选、PROMOTION.md、Vite 重复依赖声明、陈旧 allowBuilds、no-native-select 测试重叠。G1 记录每项依据，不凭此清单直接删除。
 
-G6 构建参考 [quality log](https://github.com/kunlong-luo/pagevela/actions/runs/47304510548/job/144943997083)：welcome gzip 21.7/45 KiB、初始 JS 163/260、CSS 29.2/32、PWA precache raw 2197/2300、lazy PDF gzip 736.6 KiB；仅为当时构建数据。G0 完成记录及 G1 命令已存于 #356 最终验收；G1 最终验收见 #358；G2 最终验收见 #363；G3.1 已正式结项，G3.2 为当前唯一任务。
+G6 构建参考 [quality log](https://github.com/kunlong-luo/pagevela/actions/runs/47304510548/job/144943997083)：welcome gzip 21.7/45 KiB、初始 JS 163/260、CSS 29.2/32、PWA precache raw 2197/2300、lazy PDF gzip 736.6 KiB；仅为当时构建数据。G0 完成记录及 G1 命令已存于 #356 最终验收；G1 最终验收见 #358；G2 最终验收见 #363；G3.1、G3.2 已正式结项，G3.3 为当前唯一任务。
 
-### 当前 G3.2 研发交接
+### 当前 G3.3 研发交接
 
-继续 [#370](https://github.com/kunlong-luo/pagevela/issues/370)，唯一分支 `refactor/g3-editor-highlight-370`，只审查 Editor 与提取 Markdown 源码高亮。保留源文本、HTML escape、原样式与 memo/deferred 渲染边界，双语双主题桌面移动端回归；完整 PR CI → 正常保护合并 → exact main 全量 CI → 同 SHA Pages → 正式复评及结项。初始候选 PR CI 已通过，后续精确 HEAD 及生产门禁以 #370 为准。未验收不得开启其他任务。最终证据、七维复评与下一独立 G3 命令仅在 #370 门禁全部通过后写入 Issue；文档预先提供此稳定入口，不为补写自身 SHA 再开 PR。
+G3.3 [#372](https://github.com/kunlong-luo/pagevela/issues/372) — Header 移动快捷操作面板展示职责最小提取，唯一分支 `refactor/g3-header-quick-actions-372`。保留 Header 状态、浅选择器、事件/动作路由、useDialogFocus、语言/主题入口、导入恢复草稿与 PDF/PWA 行为；新增 `src/components/header/MobileQuickActionsPanel.tsx`，扩展既有 critical-flows E2E 双语/双主题/桌面及 320px 移动矩阵（焦点、Escape、操作顺序、草稿持久化）。候选尚未验收；完整 exact-head PR CI → 保护合并 → main 八项 CI → 同 SHA Pages → 正式复评及结项，实时证据与下一会话命令以 #372 为准。无本地 pinned runner，使用已批准完整远程 CI；不声称本地测试、性能提升或真实设备验收。
 
 ## 下阶段 P1：性能与移动端真实体验（既有背景）
 

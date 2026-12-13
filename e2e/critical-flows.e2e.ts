@@ -213,3 +213,73 @@ for (const language of ['en', 'zh'] as const) {
     }
   }
 }
+
+// Header presentation contract across responsive layouts, UI languages and themes.
+for (const language of ['en', 'zh'] as const) {
+  for (const theme of ['light', 'dark'] as const) {
+    for (const mobile of [false, true]) {
+      test('Header quick actions: ' + language + ' ' + theme + (mobile ? ' mobile' : ' desktop'), async ({ page }) => {
+        await page.setViewportSize(mobile ? { width: 320, height: 568 } : { width: 1280, height: 800 });
+        await page.addInitScript(({ language, theme }) => {
+          localStorage.setItem('resume_ui_language', language);
+          localStorage.setItem('resume_theme_mode', theme);
+        }, { language, theme });
+        await page.goto('/?page=editor');
+        const en = language === 'en';
+        if (theme === 'dark') await expect(page.locator('html')).toHaveClass(/\bdark\b/);
+        else await expect(page.locator('html')).not.toHaveClass(/\bdark\b/);
+        const languageButton = page.getByRole('button', { name: en ? 'Switch interface to Chinese' : '切换界面为英文', exact: true });
+        const themeButton = page.getByRole('button', { name: en ? 'Theme: ' + (theme === 'dark' ? 'Dark' : 'Light') : '主题: ' + (theme === 'dark' ? '深色' : '浅色'), exact: true });
+        await expect(languageButton).toBeVisible();
+        await expect(themeButton).toBeVisible();
+        const trigger = page.getByRole('button', { name: en ? 'Open quick actions menu' : '打开快捷功能菜单', exact: true });
+        const panel = page.locator('#mobile-quick-actions');
+        await expect(panel).toHaveCount(0);
+        if (mobile) {
+          await expect(trigger).toBeVisible();
+          await trigger.focus();
+          await trigger.press('Enter');
+          await expect(panel).toBeVisible();
+          await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+          await expect(panel).toHaveAttribute('aria-modal', 'true');
+          const close = panel.getByRole('button', { name: en ? 'Close quick actions menu' : '关闭快捷功能菜单' });
+          await expect(close).toBeFocused();
+          const grid = panel.getByTestId('mobile-quick-actions-grid');
+          const buttons = grid.getByRole('button');
+          const ids = ['templates', 'layout', 'style', 'editing-tools', 'management', 'import', 'share', 'help'];
+          const labels = en
+            ? ['Templates', 'Layout', 'Style', 'Editing tools', 'Resume management', 'Import', 'Share', 'Help']
+            : ['模板', '排版', '样式', '编辑工具', '简历管理', '导入', '分享简历', '帮助'];
+          for (const [index, id] of ids.entries()) {
+            await expect(buttons.nth(index)).toHaveAttribute('data-testid', 'mobile-quick-action-' + id);
+            await expect(buttons.nth(index)).toHaveText(labels[index]);
+            await expect(buttons.nth(index).locator('svg')).toHaveAttribute('aria-hidden', 'true');
+          }
+          const count = await buttons.count();
+          expect([8, 9]).toContain(count);
+          if (count === 9) await expect(buttons.last()).toHaveAttribute('data-testid', 'mobile-quick-action-install');
+          await page.keyboard.press('Shift+Tab');
+          await expect(buttons.last()).toBeFocused();
+          await page.keyboard.press('Tab');
+          await expect(close).toBeFocused();
+          await page.keyboard.press('Escape');
+          await expect(panel).toHaveCount(0);
+          await expect(trigger).toBeFocused();
+          await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+          await trigger.press('Enter');
+          await expect(close).toBeFocused();
+          await close.click();
+          await expect(panel).toHaveCount(0);
+          await expect(trigger).toBeFocused();
+        } else {
+          await expect(trigger).toBeHidden();
+          await expect(page.getByRole('button', { name: en ? 'Share resume' : '分享简历', exact: true })).toBeVisible();
+        }
+        await page.getByRole('button', { name: en ? 'Markdown source editor' : 'Markdown 源码编辑模式', exact: true }).click();
+        const markdown = '# Fictional Header QA\n\n## 技能\n- TypeScript';
+        await page.locator('#markdown-textarea').fill(markdown);
+        await expect.poll(() => readActiveMarkdown(page)).toBe(markdown);
+      });
+    }
+  }
+}
