@@ -325,13 +325,13 @@ for (const language of ['en', 'zh'] as const) {
         await input.fill('');
         await input.evaluate(element => {
           const clipboardData = new DataTransfer();
-          clipboardData.setData('text', 'Data QA、Mobile QA');
+          clipboardData.setData('text', 'Data QA、Systems QA');
           element.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }));
         });
         await expect(input).toHaveValue('');
         await expect(input).toBeFocused();
         await expect(basic.getByText('Data QA', { exact: true })).toHaveCount(1);
-        await expect(basic.getByText('Mobile QA', { exact: true })).toBeVisible();
+        await expect(basic.getByText('Systems QA', { exact: true })).toBeVisible();
 
         await input.fill('Design QA');
         await add.click();
@@ -339,16 +339,18 @@ for (const language of ['en', 'zh'] as const) {
         await expect(basic.getByText('Design QA', { exact: true })).toBeVisible();
         await basic.getByText('Data QA', { exact: true }).getByRole('button').click();
         await expect(basic.getByText('Data QA', { exact: true })).toHaveCount(0);
-        const expectedSubtitle = 'Platform QA ｜ Mobile QA ｜ Design QA';
+        const expectedSubtitle = 'Platform QA ｜ Systems QA ｜ Design QA';
         await expect.poll(() => readActiveMarkdown(page)).toContain(expectedSubtitle);
         await expect.poll(() => readActiveMarkdown(page)).toContain('- TypeScript');
 
         await source.click();
-        await expect(page.locator('#markdown-textarea')).toHaveValue(await readActiveMarkdown(page));
+        const persisted = await readActiveMarkdown(page);
+        expect(persisted).not.toBeNull();
+        await expect(page.locator('#markdown-textarea')).toHaveValue(persisted ?? '');
         await page.reload();
         await form.click();
         await expect(basic.getByText('Platform QA', { exact: true })).toBeVisible();
-        await expect(basic.getByText('Mobile QA', { exact: true })).toBeVisible();
+        await expect(basic.getByText('Systems QA', { exact: true })).toBeVisible();
         await expect(basic.getByText('Design QA', { exact: true })).toBeVisible();
         await expect(basic.getByText('Data QA', { exact: true })).toHaveCount(0);
         await expect(basic.getByPlaceholder(en ? 'e.g., John Doe' : '例如：张三')).toHaveValue('Fictional Basic QA');
