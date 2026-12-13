@@ -1,6 +1,6 @@
 # Pagevela 下一阶段工程路线图 / 2026-11-25
 
-> **以证据为准的候选计划，不表示所有事项已交付。** 当前正式版为 [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5)（独立归档下载验收已通过），工程评分 [88/100](./ASSESSMENT.md)。历史决策见 [2026-11-24 原始路线图](./PRODUCT_OPTIMIZATION_ROADMAP_20261124.md)；当前仓库 SHA/流水以 [PROJECT_STATUS](./PROJECT_STATUS.md) 为准。
+> **以证据为准的候选计划，不表示所有事项已交付。** 当前正式版为 [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5)（独立归档下载验收已通过），工程评分 [89/100](./ASSESSMENT.md)。历史决策见 [2026-11-24 原始路线图](./PRODUCT_OPTIMIZATION_ROADMAP_20261124.md)；当前仓库 SHA/流水以 [PROJECT_STATUS](./PROJECT_STATUS.md) 为准。
 
 ## 本阶段 P0：先完成真实数据安全闭环
 
@@ -16,7 +16,7 @@
 
 ## 现行工程治理顺序 G0–G7（2026-12-05）
 
-来源：[已批准规格](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7431918411)；上一任务 [final #351 acceptance](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7432176566)。[G0 #356](https://github.com/kunlong-luo/pagevela/issues/356#issuecomment-7434220574) 已完成；[G1 #358](https://github.com/kunlong-luo/pagevela/issues/358#issuecomment-7505089090) 已完成；[文件清单](./engineering/FILE_INVENTORY.md) 为已验收冻结基线；[G2 #363](https://github.com/kunlong-luo/pagevela/issues/363#issuecomment-7515882323) 已完成；[G3.1 #367](https://github.com/kunlong-luo/pagevela/issues/367) — CustomSelect keyboard, focus, overlay, touch and accessibility only; branch `fix/g3-custom-select-367`. Candidate and production gates pending. No other component refactor, dependency change, release or G4. G3 其他子任务与 G4–G7 未启动。每阶段内一个可独立验收的改动一个 Issue/分支/PR/会话；发现高优先级数据安全或发布故障时记录理由并先处理唯一阻塞。所有阶段适用 AGENTS 的精确 SHA 门禁；无本地 runner 时使用负责人批准的完整远程 CI，明确证据边界。目标 95+ 仅为方向，正式七维评分按已部署证据调整。
+来源：[已批准规格](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7431918411)；上一任务 [final #351 acceptance](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7432176566)。[G0 #356](https://github.com/kunlong-luo/pagevela/issues/356#issuecomment-7434220574) 已完成；[G1 #358](https://github.com/kunlong-luo/pagevela/issues/358#issuecomment-7505089090) 已完成；[文件清单](./engineering/FILE_INVENTORY.md) 为已验收冻结基线；[G2 #363](https://github.com/kunlong-luo/pagevela/issues/363#issuecomment-7515882323) 已完成；[G3.1 #367](https://github.com/kunlong-luo/pagevela/issues/367) — CustomSelect 运行时代码已完成精确 SHA 生产验收，[G3.1 production acceptance and reassessment](https://github.com/kunlong-luo/pagevela/issues/367#issuecomment-7662351991)。负责人批准一次仅最终文档的保护补录例外；其结项门禁及最终状态以 #367 实时记录为准。G3.2 条件性交接见下方，其他组件、依赖、发版、G4–G7 未启动。每阶段内一个可独立验收的改动一个 Issue/分支/PR/会话；发现高优先级数据安全或发布故障时记录理由并先处理唯一阻塞。所有阶段适用 AGENTS 的精确 SHA 门禁；无本地 runner 时使用负责人批准的完整远程 CI，明确证据边界。目标 95+ 仅为方向，正式七维评分按已部署证据调整。
 
 | 阶段 | 边界与交付 | 专项验收 |
 | --- | --- | --- |
@@ -27,11 +27,15 @@
 | G4 算法 | ATS C++/C# 边界源正则问题、大小写/别名去重与误报（先复现）；PDF textItemsToLines 最坏 O(N²) 审查、排序聚类及增量均值；Markdown 无损 round-trip；Auto Fit 24 步/4 停滞边界及恢复；PDF raster 全像素安全、内存及扫描代价 | 各自独立任务，边缘输入、正确性、复杂度、合成多栏、基准时耗/内存、内容保留；ATS 标明启发式，不以降低正确性换性能 |
 | G5 架构 | Store slices 与 command/use-case 渐进拆分；衡量全档案 read/clear/bulkPut 写放大，等价测试后才考虑增量事务；冲突恢复照片及完整元数据 | atomic snapshot、FIFO、迁移、IndexedDB compare/write、保存回执、旧标签兼容、失败恢复及完整数据回读；禁止一次性架构搬迁 |
 | G6 性能 | 先基线再优化：LCP/INP/CLS、输入/预览延迟、React render count、存储 P50/P95、PDF 1/2/3/5/8 页耗时内存、低端 Android/OEM/微信/PWA/系统打印 | 同环境同夹具 before/after；目标 LCP ≤2.5s、INP ≤200ms、CLS ≤0.1 需注明方法与设备；不破坏 hydration 防护与 lazy chunks；构建预算不能当真机数据 |
-| G7 工程质量 | scoped strict typing/any、Hooks lint、import boundary/cycle、coverage 基线、算法性质、依赖清单、#298 授权私有告警、#262/#312 真实设备/打印 | 针对回归、跨浏览器、实际运行质量门禁；区分真实设备、私有告警、包校验与 CI；正式 88/100 仅凭部署证据复评，先前主观 82.5/100 十二维审查非替代 |
+| G7 工程质量 | scoped strict typing/any、Hooks lint、import boundary/cycle、coverage 基线、算法性质、依赖清单、#298 授权私有告警、#262/#312 真实设备/打印 | 针对回归、跨浏览器、实际运行质量门禁；区分真实设备、私有告警、包校验与 CI；正式七维评分仅凭部署证据复评，先前主观 82.5/100 十二维审查非替代 |
 
 G1 候选（不预批准删除）：favicon.ico（核对实际 SVG）、maskable icon（重复内容仍须验证安全区用途）、OG SVG/PNG 源与生成关系、metadata.json/.env.example AI Studio 残留、未用 logo 候选、PROMOTION.md、Vite 重复依赖声明、陈旧 allowBuilds、no-native-select 测试重叠。G1 记录每项依据，不凭此清单直接删除。
 
-G6 构建参考 [quality log](https://github.com/kunlong-luo/pagevela/actions/runs/47304510548/job/144943997083)：welcome gzip 21.7/45 KiB、初始 JS 163/260、CSS 29.2/32、PWA precache raw 2197/2300、lazy PDF gzip 736.6 KiB；仅为当时构建数据。G0 完成记录及 G1 命令已存于 #356 最终验收；G1 最终验收见 #358；G2 最终验收见 #363；G3.1 仅限 CustomSelect，未通过验收不得启动其他任务。
+G6 构建参考 [quality log](https://github.com/kunlong-luo/pagevela/actions/runs/47304510548/job/144943997083)：welcome gzip 21.7/45 KiB、初始 JS 163/260、CSS 29.2/32、PWA precache raw 2197/2300、lazy PDF gzip 736.6 KiB；仅为当时构建数据。G0 完成记录及 G1 命令已存于 #356 最终验收；G1 最终验收见 #358；G2 最终验收见 #363；G3.1 仅限 CustomSelect，运行时验收已通过；文档补录自身门禁及正式关闭前不得启动其他任务。
+
+### 下一独立 G3 任务研发命令（仅在 #367 正式结项后生效）
+
+读取 AGENTS.md、双语 README、docs/README.md、PROJECT_STATUS.md、ASSESSMENT.md、NEXT_PHASE_ROADMAP_20261125.md、工程台账、目录规范、FILE_INVENTORY.md、BRANDED_UI_CONTRACT.md 和 #367 最终验收。先核对实时 Issues/PR/main/CI/Pages/Release，确认 G3.1 及其文档补录均已正式结项且无重复任务。执行 G3.2：仅审查 Editor 的职责边界、状态订阅、事件/副作用与现有 Hooks，选择一个可独立验证的职责进行最小提取或修复；先记录现状、依赖方向、替代方案、行为和渲染基线，再确定唯一 Issue/分支/PR，不按行数强拆、不做全量 Editor 重写。保留草稿、Markdown/Form、导出、快捷键及品牌 UI 行为，补针对性回归、双语双主题桌面移动端验证；无本地 runner 使用已批准完整远程 CI。完成 exact-head PR CI、正常保护合并、main 全量 CI、同 SHA Pages、文档与七维复评后结项；不混入其他组件、依赖、版本或 G4。仅在 #367 已完成后启动，不在本会话执行。
 
 ## 下阶段 P1：性能与移动端真实体验（既有背景）
 
