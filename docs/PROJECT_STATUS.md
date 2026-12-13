@@ -4,7 +4,7 @@
 
 ## 已完成的同 SHA 生产验收
 
-最新已验收功能生产基线：G3.1 [PR #368](https://github.com/kunlong-luo/pagevela/pull/368)，[main CI #48952862953](https://github.com/kunlong-luo/pagevela/actions/runs/48952862953)（8/8）与 [same-SHA Pages #48954114143](https://github.com/kunlong-luo/pagevela/actions/runs/48954114143) build/deploy 均成功，；随后 #369 纯文档补录的最终验收见 [#367](https://github.com/kunlong-luo/pagevela/issues/367#issuecomment-7663443014)，页首 SHA 为其部署结果。历史逐 SHA 证据见 [工程验收台账](./ENGINEERING_ACCEPTANCE_20261124.md)。
+最新已验收功能生产基线：G3.1 [PR #368](https://github.com/kunlong-luo/pagevela/pull/368)，[main CI #48952862953](https://github.com/kunlong-luo/pagevela/actions/runs/48952862953)（8/8）与 [same-SHA Pages #48954114143](https://github.com/kunlong-luo/pagevela/actions/runs/48954114143) build/deploy 均成功；随后 #369 纯文档补录的最终验收见 [#367](https://github.com/kunlong-luo/pagevela/issues/367#issuecomment-7663443014)，页首 SHA 为其部署结果。历史逐 SHA 证据见 [工程验收台账](./ENGINEERING_ACCEPTANCE_20261124.md)。
 
 ## 正式发行与未完门槛
 
@@ -26,9 +26,9 @@ G1 #358 已完成关闭，[G1 final acceptance](https://github.com/kunlong-luo/p
 
 G2 已完成关闭，[G2 final acceptance](https://github.com/kunlong-luo/pagevela/issues/363#issuecomment-7515882323): protected squash [#364](https://github.com/kunlong-luo/pagevela/pull/364), candidate `60b92c2343768f0eafc6fe3c57cd1e6b560ac72c`, main `d0e91faa7b614af5dd978e2a1eca4ef6861afeab`, [PR CI #48022996505](https://github.com/kunlong-luo/pagevela/actions/runs/48022996505), [main CI #48030266309](https://github.com/kunlong-luo/pagevela/actions/runs/48030266309) (8/8), [same-SHA Pages #48032498647](https://github.com/kunlong-luo/pagevela/actions/runs/48032498647) success; [Release #48032638793](https://github.com/kunlong-luo/pagevela/actions/runs/48032638793) safe no-op, v2.8.5 unchanged. 61 unit files / 449 tests, 96 Markdown / 524 local links, Chromium 247 passed/1 skipped, Firefox and WebKit each 230 passed/18 skipped, headed Firefox 2 passed; 34 Markdown files changed, 418 frozen G1 rows unchanged. No new runtime or hardware evidence; approved remote fallback; 88/100 unchanged.
 
-G3.1 [#367](https://github.com/kunlong-luo/pagevela/issues/367#issuecomment-7663443014) 正式结项：运行时 #368 与负责人批准的纯文档 #369 均完成完整 PR CI、正常保护合并、main 完整 CI 与同 SHA Pages。最终 `bf713a7591cc678936f8f6f54f02a7093d94b0db`，[CI #49047625106](https://github.com/kunlong-luo/pagevela/actions/runs/49047625106) 8/8，[Pages #49048752087](https://github.com/kunlong-luo/pagevela/actions/runs/49048752087) success，[Release #49048823246](https://github.com/kunlong-luo/pagevela/actions/runs/49048823246) no-op；v2.8.5 不变，89/100。
+G3.1 [#367](https://github.com/kunlong-luo/pagevela/issues/367#issuecomment-7663443014) 正式结项：运行时 #368 与负责人批准的纯文档 #369 均完成完整 PR CI、正常保护合并、main 完整 CI 与同 SHA Pages；最终逐 SHA 证据见工程台账。
 
-G3.2 [#370](https://github.com/kunlong-luo/pagevela/issues/370) — Editor 职责审查与 Markdown 源码高亮的最小纯函数提取。分支 `refactor/g3-editor-highlight-370`；保留原组件订阅、事件、Hooks、DOM、deferred/memo、草稿与模式切换；新增单测和双语双主题桌面移动端 DOM 回归，候选尚未验收。实时 PR/精确 HEAD/CI、保护合并、同 SHA Pages、正式七维复评及下一命令以 #370 为准；不自引用未发生的部署。#312/#298/#262/#202/#200/#115 与依赖 PR 保持独立。
+G3.2 [#370](https://github.com/kunlong-luo/pagevela/issues/370) — Editor 职责审查与 Markdown 源码高亮的最小纯函数提取。分支 `refactor/g3-editor-highlight-370`；保留原组件订阅、事件、Hooks、DOM、deferred/memo、草稿与模式切换；[PR #371](https://github.com/kunlong-luo/pagevela/pull/371) 初始候选完整 [PR CI](https://github.com/kunlong-luo/pagevela/actions/runs/49050922339) 已通过；本次仅补充验收文档，更新后 exact-head CI 仍需复验，尚未生产验收。实时 PR/精确 HEAD/CI、保护合并、同 SHA Pages、正式七维复评及下一命令以 #370 为准；不自引用未发生的部署。#312/#298/#262/#202/#200/#115 与依赖 PR 保持独立。
 
 ## 工程评分与交付规则
 

@@ -16,7 +16,7 @@
 
 ## 现行工程治理顺序 G0–G7（2026-12-05）
 
-来源：[已批准规格](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7431918411)；上一任务 [final #351 acceptance](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7432176566)。[G0 #356](https://github.com/kunlong-luo/pagevela/issues/356#issuecomment-7434220574) 已完成；[G1 #358](https://github.com/kunlong-luo/pagevela/issues/358#issuecomment-7505089090) 已完成；[文件清单](./engineering/FILE_INVENTORY.md) 为已验收冻结基线；[G2 #363](https://github.com/kunlong-luo/pagevela/issues/363#issuecomment-7515882323) 已完成；G3.1 [#367](https://github.com/kunlong-luo/pagevela/issues/367#issuecomment-7663443014) 正式结项：运行时 #368 与负责人批准的纯文档 #369 均完成完整 PR CI、正常保护合并、main 完整 CI 与同 SHA Pages。最终 `bf713a7591cc678936f8f6f54f02a7093d94b0db`，[CI #49047625106](https://github.com/kunlong-luo/pagevela/actions/runs/49047625106) 8/8，[Pages #49048752087](https://github.com/kunlong-luo/pagevela/actions/runs/49048752087) success，[Release #49048823246](https://github.com/kunlong-luo/pagevela/actions/runs/49048823246) no-op；v2.8.5 不变，89/100。 G3.2 [#370](https://github.com/kunlong-luo/pagevela/issues/370) 已启动，限 Editor 源码高亮职责；其最终门禁以 Issue 为准，其他组件、依赖、发版、G4–G7 未启动。每阶段内一个可独立验收的改动一个 Issue/分支/PR/会话；发现高优先级数据安全或发布故障时记录理由并先处理唯一阻塞。所有阶段适用 AGENTS 的精确 SHA 门禁；无本地 runner 时使用负责人批准的完整远程 CI，明确证据边界。目标 95+ 仅为方向，正式七维评分按已部署证据调整。
+来源：[已批准规格](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7431918411)；上一任务 [final #351 acceptance](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7432176566)。[G0 #356](https://github.com/kunlong-luo/pagevela/issues/356#issuecomment-7434220574) 已完成；[G1 #358](https://github.com/kunlong-luo/pagevela/issues/358#issuecomment-7505089090) 已完成；[文件清单](./engineering/FILE_INVENTORY.md) 为已验收冻结基线；[G2 #363](https://github.com/kunlong-luo/pagevela/issues/363#issuecomment-7515882323) 已完成；[G3.1 #367](https://github.com/kunlong-luo/pagevela/issues/367#issuecomment-7663443014) 已正式结项（精确证据见工程台账）；G3.2 [#370](https://github.com/kunlong-luo/pagevela/issues/370) 已启动，限 Editor 源码高亮职责；其最终门禁以 Issue 为准，其他组件、依赖、发版、G4–G7 未启动。每阶段内一个可独立验收的改动一个 Issue/分支/PR/会话；发现高优先级数据安全或发布故障时记录理由并先处理唯一阻塞。所有阶段适用 AGENTS 的精确 SHA 门禁；无本地 runner 时使用负责人批准的完整远程 CI，明确证据边界。目标 95+ 仅为方向，正式七维评分按已部署证据调整。
 
 | 阶段 | 边界与交付 | 专项验收 |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ G6 构建参考 [quality log](https://github.com/kunlong-luo/pagevela/actions/ru
 
 ### 当前 G3.2 研发交接
 
-继续 [#370](https://github.com/kunlong-luo/pagevela/issues/370)，唯一分支 `refactor/g3-editor-highlight-370`，只审查 Editor 与提取 Markdown 源码高亮。保留源文本、HTML escape、原样式与 memo/deferred 渲染边界，双语双主题桌面移动端回归；完整 PR CI → 正常保护合并 → exact main 全量 CI → 同 SHA Pages → 正式复评及结项。未验收不得开启其他任务。最终证据与下一独立 G3 命令仅在 #370 门禁全部通过后写入 Issue；不得自引用未发生的 SHA。
+继续 [#370](https://github.com/kunlong-luo/pagevela/issues/370)，唯一分支 `refactor/g3-editor-highlight-370`，只审查 Editor 与提取 Markdown 源码高亮。保留源文本、HTML escape、原样式与 memo/deferred 渲染边界，双语双主题桌面移动端回归；完整 PR CI → 正常保护合并 → exact main 全量 CI → 同 SHA Pages → 正式复评及结项。初始候选 PR CI 已通过，后续精确 HEAD 及生产门禁以 #370 为准。未验收不得开启其他任务。最终证据、七维复评与下一独立 G3 命令仅在 #370 门禁全部通过后写入 Issue；文档预先提供此稳定入口，不为补写自身 SHA 再开 PR。
 
 ## 下阶段 P1：性能与移动端真实体验（既有背景）
 
