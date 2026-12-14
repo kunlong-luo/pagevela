@@ -9,6 +9,7 @@ import { getTranslation } from '../../i18n';
 import { getDegreeOptions, getJobStatusOptions, getPopularCities } from '../../lib/form-constants';
 import { InternationalPhoneField } from './InternationalPhoneField';
 import { ResumePhotoEditor } from './ResumePhotoEditor';
+import { addJobTargetTags, parseJobTargetTags, removeJobTargetTag } from '../../lib/basic-info-tags';
 
 import { MarketRegion } from '../../types';
 import { getMarketProfile } from '../../lib/market-profile';
@@ -61,6 +62,8 @@ export function BasicInfoEditor({ model, onChange, expanded, onToggleExpanded, s
       model.jobStatus?.trim(),
     );
 
+  const focusCustomDegree = useRef(false);
+  const focusCustomJobStatus = useRef(false);
   const [customDegree, setCustomDegree] = useState(() => {
     return !!model.degree && !degreeOptions.some(o => o.value === model.degree);
   });
@@ -133,23 +136,9 @@ export function BasicInfoEditor({ model, onChange, expanded, onToggleExpanded, s
   };
 
   const addTagsFromString = (raw: string) => {
-    if (!raw.trim()) return;
-    const incoming = raw
-      .split(/[｜|、,，;/；\n]+/)
-      .map(item => item.trim())
-      .filter(Boolean);
-    if (incoming.length === 0) return;
-
-    const existingTags = model.subtitle ? model.subtitle.split(/[｜|]/).map(item => item.trim()).filter(Boolean) : [];
-    const set = new Set(existingTags);
-    const updated = [...existingTags];
-    for (const tag of incoming) {
-      if (!set.has(tag)) {
-        set.add(tag);
-        updated.push(tag);
-      }
-    }
-    handleBasicInfoChange('subtitle', updated.join(' ｜ '));
+    const subtitle = addJobTargetTags(model.subtitle, raw);
+    if (subtitle === null) return;
+    handleBasicInfoChange('subtitle', subtitle);
     setTagInput('');
   };
 
@@ -168,9 +157,7 @@ export function BasicInfoEditor({ model, onChange, expanded, onToggleExpanded, s
   };
 
   const handleRemoveTag = (tagToRemove: string) => {
-    const tags = model.subtitle ? model.subtitle.split(/[｜|]/).map(item => item.trim()).filter(Boolean) : [];
-    const newTags = tags.filter(item => item !== tagToRemove);
-    handleBasicInfoChange('subtitle', newTags.join(' ｜ '));
+    handleBasicInfoChange('subtitle', removeJobTargetTag(model.subtitle, tagToRemove));
   };
 
   const cityInputRef = useRef<HTMLInputElement>(null);
@@ -213,7 +200,7 @@ export function BasicInfoEditor({ model, onChange, expanded, onToggleExpanded, s
     }
   };
 
-  const tags = model.subtitle ? model.subtitle.split(/[｜|]/).map(t => t.trim()).filter(Boolean) : [];
+  const tags = parseJobTargetTags(model.subtitle);
 
   return (
     <div 
@@ -507,6 +494,13 @@ export function BasicInfoEditor({ model, onChange, expanded, onToggleExpanded, s
                       {customDegree ? (
                         <input 
                           type="text" 
+                          ref={(element) => {
+                            if (element && focusCustomDegree.current) {
+                              focusCustomDegree.current = false;
+                              element.focus({ preventScroll: true });
+                            }
+                          }}
+                          aria-label={t.degreeLabel}
                           value={model.degree || ''}
                           onChange={(e) => handleStructuredFieldChange('degree', e.target.value)}
                           className="w-full h-9.5 pl-9 pr-3 text-sm tactile-input rounded-lg"
@@ -514,9 +508,11 @@ export function BasicInfoEditor({ model, onChange, expanded, onToggleExpanded, s
                         />
                       ) : (
                         <CustomSelect
+                          ariaLabel={t.degreeLabel}
                           value={model.degree || ''}
                           onChange={(val) => {
                             if (val === '__custom__') {
+                              focusCustomDegree.current = true;
                               setCustomDegree(true);
                             } else {
                               handleStructuredFieldChange('degree', val);
@@ -579,6 +575,13 @@ export function BasicInfoEditor({ model, onChange, expanded, onToggleExpanded, s
                       {customJobStatus ? (
                         <input 
                           type="text" 
+                          ref={(element) => {
+                            if (element && focusCustomJobStatus.current) {
+                              focusCustomJobStatus.current = false;
+                              element.focus({ preventScroll: true });
+                            }
+                          }}
+                          aria-label={t.statusLabel}
                           value={model.jobStatus || ''}
                           onChange={(e) => handleStructuredFieldChange('jobStatus', e.target.value)}
                           className="w-full h-9.5 pl-9 pr-3 text-sm tactile-input rounded-lg"
@@ -586,9 +589,11 @@ export function BasicInfoEditor({ model, onChange, expanded, onToggleExpanded, s
                         />
                       ) : (
                         <CustomSelect
+                          ariaLabel={t.statusLabel}
                           value={model.jobStatus || ''}
                           onChange={(val) => {
                             if (val === '__custom__') {
+                              focusCustomJobStatus.current = true;
                               setCustomJobStatus(true);
                             } else {
                               handleStructuredFieldChange('jobStatus', val);

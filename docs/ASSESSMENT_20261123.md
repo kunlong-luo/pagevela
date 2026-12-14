@@ -1,5 +1,7 @@
 # Pagevela 工程复评与优化路线 / 2026-11-23
 
+> **历史 84/100 快照，不是当前评分或现行路线图。** 当前复评见 [ASSESSMENT.md](./ASSESSMENT.md)，当前优先级见 [工程路线图](./NEXT_PHASE_ROADMAP_20261125.md)。
+
 > **2026-11-24 后续补充（不改动历史评分）：** [v2.8.3](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.3) 已从 `501ca26` 完成 [main CI](https://github.com/kunlong-luo/pagevela/actions/runs/45194841125) → [Pages](https://github.com/kunlong-luo/pagevela/actions/runs/45197119172) → [Release](https://github.com/kunlong-luo/pagevela/actions/runs/45197385098) 的同 SHA正式发布；下方“v2.8.2 仍为正式版”的措辞仅反映**本评估原始写作时点**。后续工作区安全 Hook 拆分 [#310](https://github.com/kunlong-luo/pagevela/pull/310) 已合并并完成 [`16b11ff` main CI](https://github.com/kunlong-luo/pagevela/actions/runs/45305029314) 和 [同 SHA Pages](https://github.com/kunlong-luo/pagevela/actions/runs/45307035196)。**84/100 仍为 11 月 23 日原始基线，不因这次新证据自动提分。**
 
 > **综合评分：84 / 100（良好，仍有工程与真机验收风险）。**

@@ -1,5 +1,7 @@
 # 2026-11-25 引导重播与启动恢复检查
 
+> **阅读边界 / Reading scope:** 后续验收：连续重播与文字完整性修复 [#343](https://github.com/kunlong-luo/pagevela/pull/343) 已合并并取得 [main CI #45750449141](https://github.com/kunlong-luo/pagevela/actions/runs/45750449141) 和 [同 SHA Pages #45751810942](https://github.com/kunlong-luo/pagevela/actions/runs/45751810942) 成功证据；下文候选措辞属于当时记录，不代表当前任务。实时版本及风险见 [项目状态](./PROJECT_STATUS.md)。
+
 > 2026-11-26 复核：原 [#332](https://github.com/kunlong-luo/pagevela/pull/332) 引导重播及启动恢复已包含于后续通过完整 CI 与 Pages 的主分支；最新已验收基线 `626729fc`：[CI](https://github.com/kunlong-luo/pagevela/actions/runs/45622118977) · [Pages](https://github.com/kunlong-luo/pagevela/actions/runs/45624338741)。正式发行包仍为 v2.8.4。本文新增的连续重播与实际文字边界测试为待验收候选，不改变运行时代码、IndexedDB、存储迁移或发布附件。
 
 ## 排查结果和改动

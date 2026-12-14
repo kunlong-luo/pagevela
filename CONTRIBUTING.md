@@ -21,19 +21,11 @@ Requirements:
 ```bash
 git clone https://github.com/kunlong-luo/pagevela.git
 cd pagevela
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Before opening a pull request, run:
-
-```bash
-pnpm typecheck
-pnpm lint
-pnpm test
-pnpm build
-pnpm perf:budget
-```
+Before opening a pull request, follow the complete validation command list and acceptance gates in [AGENTS.md](AGENTS.md#4-implement-and-validate). That is the maintained engineering checklist; run affected browser tests as well. A local pass does not replace protected CI.
 
 ## Contribution workflow
 

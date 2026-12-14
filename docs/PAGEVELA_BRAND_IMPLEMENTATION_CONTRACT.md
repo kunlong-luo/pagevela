@@ -80,4 +80,4 @@ Re-run repository-wide string search before code merge, including `public/`, CSS
 - [ ] Installed PWA and A4/US Letter PDF export regression evidence recorded.
 - [ ] Privacy, DNS, SEO/canonical, rollback and owner launch sign-off recorded.
 
-**Current deployment decision: NO-GO.** Product-name selection is approved; trademark, domain purchase and public migration are separate decisions.
+**Original pre-launch deployment decision (historical; superseded for the existing Pages launch): NO-GO.** Product-name selection is approved; trademark, domain purchase and public migration are separate decisions.

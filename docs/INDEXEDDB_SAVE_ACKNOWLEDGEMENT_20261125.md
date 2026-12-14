@@ -1,5 +1,7 @@
 # IndexedDB 真正落盘回执 / Accurate resume save acknowledgement
 
+> **阅读边界 / Reading scope:** 下文 2026-12-06 的 main SHA 为该次源码核对基线，不是当前 main。当前部署和正式发行以 [项目状态](./PROJECT_STATUS.md) 为准。
+
 > **2026-12-06 follow-up / 后续交付：** The candidate described below was implemented and merged by [PR #335](https://github.com/kunlong-luo/pagevela/pull/335) on 2026-11-25 as `5564c869cc0a621f8c8ed205292771e80587c40a`. That merge is an ancestor of the v2.8.5 release source `fec802964686a3bd6be5837a2fef67bd1bb014aa` (12 commits ahead, 0 behind). Current protected main `d737092073df104f29140d39b74aa0e26a240611` contains `ResumeSaveProgress`, `subscribeProgress` and emits `saved` only for the latest revision (`src/lib/resume-persistence.ts:24, 93, 158`). The original candidate record below is retained as historical design evidence, not an open delivery status. Current release and deployment state belongs to [PROJECT_STATUS](./PROJECT_STATUS.md).
 
 ## 背景

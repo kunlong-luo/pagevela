@@ -1,6 +1,6 @@
 # Pagevela — 品牌及迁移结项审计 / 2026-10-25
 
-**Scope:** This is the current *engineering* status for [issue #202](https://github.com/kunlong-luo/pagevela/issues/202), which contains a long pre-launch chronology. Historic pre-launch "do not launch" statements were superseded by the owner's **Option A** decision and the actual v2.8.0 GitHub Pages launch and the subsequent verified v2.8.2 release on 2026-10-25. Preserve the historical record, but do not read it as the current deploy instruction.
+**Scope:** This records the 2026-10-25 *engineering* status for [issue #202](https://github.com/kunlong-luo/pagevela/issues/202), which contains a long pre-launch chronology. Historic pre-launch "do not launch" statements were superseded by the owner's **Option A** decision and the actual v2.8.0 GitHub Pages launch and the subsequent verified v2.8.2 release on 2026-10-25. Preserve the historical record, but do not read it as the current deploy instruction.
 
 ## Engineering / 已核实项目
 

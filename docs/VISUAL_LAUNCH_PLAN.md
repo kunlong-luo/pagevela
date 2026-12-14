@@ -1,5 +1,7 @@
 # Pagevela — visual launch and first-run activation plan
 
+> **Historical plan:** The stage checklist records original launch work, not current roadmap or a live privacy audit. Current priorities: [engineering roadmap](./NEXT_PHASE_ROADMAP_20261125.md); current analytics/privacy contract: [PRODUCT_ANALYTICS](./PRODUCT_ANALYTICS.md). The historical zero-tracking goal below must not be read as a claim that no privacy-gated metadata-free analytics events exist today.
+
 > **Pagevela is live:** The public brand and repo are at https://kunlong-luo.github.io/pagevela/ and https://github.com/kunlong-luo/pagevela. Historical stage checkmarks below do not establish review/approval of current screenshots, promotional videos, final logo or trademark rights. The old `/resume-craft/` Pages URL is not redirected.
 >
 > Goal: improve the first impression and first-edit activation **without** blocking the existing editor or making unverified conversion claims.

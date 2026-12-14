@@ -254,6 +254,7 @@ export function MonthRangePicker({
                   {isUiEn ? 'Start' : '起始时间'}
                 </span>
                 <CustomSelect
+                  ariaLabel={isUiEn ? 'Start year' : '起始年份'}
                   value={startYear}
                   onChange={(val) => setStartYear(val)}
                   options={years.map(y => ({ value: y, label: y }))}
@@ -303,6 +304,7 @@ export function MonthRangePicker({
                 </div>
                 
                 <CustomSelect
+                  ariaLabel={isUiEn ? 'End year' : '结束年份'}
                   disabled={isOngoing}
                   value={endYear}
                   onChange={(val) => setEndYear(val)}

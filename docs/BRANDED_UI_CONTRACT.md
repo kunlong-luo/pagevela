@@ -31,6 +31,12 @@
 
 The restriction concerns **visible native widgets and default platform chrome**, not the HTML platform itself. Semantic buttons, links, ordinary text entry, focus handling and hidden file inputs may be used as implementation primitives. A user-initiated file-system picker and browser print/PDF dialog are unavoidable platform services; **their triggering controls in Pagevela must still be custom-designed**. Do not turn off native accessibility or keyboard behavior to achieve a custom look.
 
+## CustomSelect interaction contract (G3.1)
+
+- The select-only combobox retains keyboard focus on its trigger, exposes a unique controlled listbox and active option, and distinguishes active navigation from the committed selection. Arrow keys and Home/End move among enabled options; Enter/Space commit, Escape cancels without closing an enclosing dialog, Tab/Shift+Tab close without trapping the next focus target. Prefix navigation is locale-aware; empty or disabled options must not cause an invalid selection.
+- Pointer/touch selection restores focus before invoking the caller; fields that replace the trigger with a custom text input explicitly hand focus to that input. Field labels remain stable across selection, and named option groups retain group semantics. Outside dismissal must not steal the next focused control. Keep the portal immediately non-interactive when closed and preserve touch scrolling. Position using actual rendered width and available visible viewport, preserve the caller's height limit and adjust on viewport, trigger or ancestor scroll/resize; active-item scrolling stays in the menu.
+- Keep the existing branded trigger, theme tokens and portal marker, stable props and native-UI guard. See [G3.1 #367](https://github.com/kunlong-luo/pagevela/issues/367) for scoped regression and production acceptance; this contract does not claim screen-reader or physical-device verification.
+
 ## 合并门槛 / Merge checklist
 
 - Run `pnpm test` (includes `src/tests/no-native-ui.test.ts` and `no-native-select.test.ts`), `pnpm lint` and `pnpm build`.

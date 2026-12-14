@@ -1,6 +1,6 @@
 # Pagevela 下一阶段工程路线图 / 2026-11-25
 
-> **以证据为准的候选计划，不表示所有事项已交付。** 当前正式版为 [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5)（独立归档下载验收已通过），工程评分 [88/100](./ASSESSMENT.md)。历史决策见 [2026-11-24 原始路线图](./PRODUCT_OPTIMIZATION_ROADMAP_20261124.md)；当前仓库 SHA/流水以 [PROJECT_STATUS](./PROJECT_STATUS.md) 为准。
+> **以证据为准的候选计划，不表示所有事项已交付。** 当前正式版为 [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5)（独立归档下载验收已通过），工程评分 [89/100](./ASSESSMENT.md)。历史决策见 [2026-11-24 原始路线图](./PRODUCT_OPTIMIZATION_ROADMAP_20261124.md)；当前仓库 SHA/流水以 [PROJECT_STATUS](./PROJECT_STATUS.md) 为准。
 
 ## 本阶段 P0：先完成真实数据安全闭环
 
@@ -16,7 +16,7 @@
 
 ## 现行工程治理顺序 G0–G7（2026-12-05）
 
-来源：[已批准规格](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7431918411)；上一任务 [final #351 acceptance](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7432176566)。[G0 #356](https://github.com/kunlong-luo/pagevela/issues/356#issuecomment-7434220574) 已完成；[G1 #358](https://github.com/kunlong-luo/pagevela/issues/358) 是当前唯一治理任务，[文件清单](./engineering/FILE_INVENTORY.md) 已完成第一轮内容及决策核对，最终精确 SHA 验收中；G2–G7 未启动。每阶段内一个可独立验收的改动一个 Issue/分支/PR/会话；发现高优先级数据安全或发布故障时记录理由并先处理唯一阻塞。所有阶段适用 AGENTS 的精确 SHA 门禁；无本地 runner 时使用负责人批准的完整远程 CI，明确证据边界。目标 95+ 仅为方向，正式七维评分按已部署证据调整。
+来源：[已批准规格](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7431918411)；上一任务 [final #351 acceptance](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7432176566)。[G0 #356](https://github.com/kunlong-luo/pagevela/issues/356#issuecomment-7434220574) 已完成；[G1 #358](https://github.com/kunlong-luo/pagevela/issues/358#issuecomment-7505089090) 已完成；[文件清单](./engineering/FILE_INVENTORY.md) 为已验收冻结基线；[G2 #363](https://github.com/kunlong-luo/pagevela/issues/363#issuecomment-7515882323) 已完成；[G3.1 #367](https://github.com/kunlong-luo/pagevela/issues/367#issuecomment-7663443014) 已正式结项（精确证据见工程台账）；G3.2 [G3.2 final acceptance](https://github.com/kunlong-luo/pagevela/issues/370#issuecomment-7666595543) 已正式结项；G3.3 [#372](https://github.com/kunlong-luo/pagevela/issues/372#issuecomment-7673658483) 已正式结项；G3.4 [#374](https://github.com/kunlong-luo/pagevela/issues/374#issuecomment-7686736177) 已正式结项；当前唯一任务为 #298 安全阻塞的 cross-spawn #361 修复，v2.8.6、G3.5 与 G4–G7 尚未启动。每阶段内一个可独立验收的改动一个 Issue/分支/PR/会话；发现高优先级数据安全或发布故障时记录理由并先处理唯一阻塞。所有阶段适用 AGENTS 的精确 SHA 门禁；无本地 runner 时使用负责人批准的完整远程 CI，明确证据边界。目标 95+ 仅为方向，正式七维评分按已部署证据调整。
 
 | 阶段 | 边界与交付 | 专项验收 |
 | --- | --- | --- |
@@ -27,11 +27,23 @@
 | G4 算法 | ATS C++/C# 边界源正则问题、大小写/别名去重与误报（先复现）；PDF textItemsToLines 最坏 O(N²) 审查、排序聚类及增量均值；Markdown 无损 round-trip；Auto Fit 24 步/4 停滞边界及恢复；PDF raster 全像素安全、内存及扫描代价 | 各自独立任务，边缘输入、正确性、复杂度、合成多栏、基准时耗/内存、内容保留；ATS 标明启发式，不以降低正确性换性能 |
 | G5 架构 | Store slices 与 command/use-case 渐进拆分；衡量全档案 read/clear/bulkPut 写放大，等价测试后才考虑增量事务；冲突恢复照片及完整元数据 | atomic snapshot、FIFO、迁移、IndexedDB compare/write、保存回执、旧标签兼容、失败恢复及完整数据回读；禁止一次性架构搬迁 |
 | G6 性能 | 先基线再优化：LCP/INP/CLS、输入/预览延迟、React render count、存储 P50/P95、PDF 1/2/3/5/8 页耗时内存、低端 Android/OEM/微信/PWA/系统打印 | 同环境同夹具 before/after；目标 LCP ≤2.5s、INP ≤200ms、CLS ≤0.1 需注明方法与设备；不破坏 hydration 防护与 lazy chunks；构建预算不能当真机数据 |
-| G7 工程质量 | scoped strict typing/any、Hooks lint、import boundary/cycle、coverage 基线、算法性质、依赖清单、#298 授权私有告警、#262/#312 真实设备/打印 | 针对回归、跨浏览器、实际运行质量门禁；区分真实设备、私有告警、包校验与 CI；正式 88/100 仅凭部署证据复评，先前主观 82.5/100 十二维审查非替代 |
+| G7 工程质量 | scoped strict typing/any、Hooks lint、import boundary/cycle、coverage 基线、算法性质、依赖清单、#298 授权私有告警、#262/#312 真实设备/打印 | 针对回归、跨浏览器、实际运行质量门禁；区分真实设备、私有告警、包校验与 CI；正式七维评分仅凭部署证据复评，先前主观 82.5/100 十二维审查非替代 |
 
 G1 候选（不预批准删除）：favicon.ico（核对实际 SVG）、maskable icon（重复内容仍须验证安全区用途）、OG SVG/PNG 源与生成关系、metadata.json/.env.example AI Studio 残留、未用 logo 候选、PROMOTION.md、Vite 重复依赖声明、陈旧 allowBuilds、no-native-select 测试重叠。G1 记录每项依据，不凭此清单直接删除。
 
-G6 构建参考 [quality log](https://github.com/kunlong-luo/pagevela/actions/runs/47304510548/job/144943997083)：welcome gzip 21.7/45 KiB、初始 JS 163/260、CSS 29.2/32、PWA precache raw 2197/2300、lazy PDF gzip 736.6 KiB；仅为当时构建数据。G0 完成记录及 G1 命令已存于 #356 最终验收；G1 尚未完成，不得启动 G2。
+G6 构建参考 [quality log](https://github.com/kunlong-luo/pagevela/actions/runs/47304510548/job/144943997083)：welcome gzip 21.7/45 KiB、初始 JS 163/260、CSS 29.2/32、PWA precache raw 2197/2300、lazy PDF gzip 736.6 KiB；仅为当时构建数据。G0 完成记录及 G1 命令已存于 #356 最终验收；G1 最终验收见 #358；G2 最终验收见 #363；G3.1–G3.4 已正式结项，当前优先解除 v2.8.6 安全阻塞。
+
+### 当前发布阻塞与 G3.4 结项
+
+**2026-12-14 UTC — v2.8.6 发布阻塞 / release blocked:** [#298 preflight](https://github.com/kunlong-luo/pagevela/issues/298#issuecomment-7689349433); [registry audit log #49201453757](https://github.com/kunlong-luo/pagevela/actions/runs/49201453757/job/151359757367) reports exit 1, eight records (1 critical, 3 high, 3 moderate, 1 low). A green report-only job does not mean clean dependencies. First scoped candidate [#361](https://github.com/kunlong-luo/pagevela/pull/361) changes cross-spawn 7.0.6 → 7.1.2 in the existing lockfile (package, snapshot, ESLint and foreground-child references plus integrity), preserving all other dependency entries, including Workbox/glob and both minimatch paths. Source, version, workflow, frozen G1 inventory and historical release assets unchanged. Candidate not accepted until exact-head full PR CI, protected squash, exact main 8/8, same-SHA Pages and registry audit log verify the three cross-spawn records are absent; Windows tooling compatibility and private GitHub alerts remain independently unverified. Then evaluate DOMPurify, glob, terser and minimatch findings in isolated changes; only after release blockers cleared begin v2.8.6, then G3.5. No score increase.
+
+G3.4 [#374 final acceptance](https://github.com/kunlong-luo/pagevela/issues/374#issuecomment-7686736177): protected squash [#375](https://github.com/kunlong-luo/pagevela/pull/375), exact candidate `586899f0f6853b751b744af85cdd4cad76ee7c5f`, main `db9a10765dbc43cf64b3474add2707519658fd19`; [main CI #49204121732](https://github.com/kunlong-luo/pagevela/actions/runs/49204121732) 8/8, [same-SHA Pages #49205909603](https://github.com/kunlong-luo/pagevela/actions/runs/49205909603) build/deploy, [Release #49205997582](https://github.com/kunlong-luo/pagevela/actions/runs/49205997582) no-op success. 465 unit tests, 808 browser passes including 2 headed, 37 existing skips; formal deployed assessment 89/100 unchanged. v2.8.5 remains the published archive. No measured runtime, real-device or AT/IME claim.
+
+### 历史 G3.4 候选研发交接
+
+G3.3 [#372 final acceptance](https://github.com/kunlong-luo/pagevela/issues/372#issuecomment-7673658483): protected squash [#373](https://github.com/kunlong-luo/pagevela/pull/373), exact head `e8872dc8853192bc06dd1ec0fd5a27ab5af5575a`, main `bf8203e478c5d6b994eb6b18240110ee7da0d92c`; [PR CI #49115121997](https://github.com/kunlong-luo/pagevela/actions/runs/49115121997), [main CI #49116417017](https://github.com/kunlong-luo/pagevela/actions/runs/49116417017) (8/8), [same-SHA Pages #49117747807](https://github.com/kunlong-luo/pagevela/actions/runs/49117747807) build/deploy and [Release #49117838592](https://github.com/kunlong-luo/pagevela/actions/runs/49117838592) no-op success; v2.8.5 unchanged. 459 unit tests, 784 browser passes including headed Firefox 2, 37 existing skips, 24/24 new Header cases on both final PR and main. Formal 89/100 unchanged. No measured runtime or real-device/AT/IME evidence.
+
+G3.4 [#374](https://github.com/kunlong-luo/pagevela/issues/374) — BasicInfoEditor 求职意向标签转换最小职责提取，唯一分支 `refactor/g3-basic-info-tags-374`。新增 `src/lib/basic-info-tags.ts` 和 `src/tests/basic-info-tags.test.ts`，保持原 UI、标签草稿、事件顺序、焦点、字段、校验、Markdown/持久化链路；扩展 critical-flows EN/ZH × light/dark × desktop/320px mobile。纯函数保持分隔符、顺序、大小写、旧重复项、空输入 no-op 和删除语义。当前候选尚未验收；exact-head PR 完整 CI → 正常保护合并 → main 八项 CI → 同 SHA Pages/Release 核验 → 七维复评与结项。实时证据及续接以 #374 为准。已批准完整远程 CI（本地 Node 22.16.0、无 pnpm/checkout/GitHub DNS）；不声称本地、实测性能、真机或 AT/IME 验收。
 
 ## 下阶段 P1：性能与移动端真实体验（既有背景）
 
