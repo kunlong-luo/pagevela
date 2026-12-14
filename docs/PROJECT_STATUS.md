@@ -36,6 +36,8 @@ G3.3 已正式结项，最终证据见上方及工程台账。
 
 G3.4 [#374](https://github.com/kunlong-luo/pagevela/issues/374) — BasicInfoEditor 求职意向标签转换最小职责提取，唯一分支 `refactor/g3-basic-info-tags-374`。新增 `src/lib/basic-info-tags.ts` 和 `src/tests/basic-info-tags.test.ts`，保持原 UI、标签草稿、事件顺序、焦点、字段、校验、Markdown/持久化链路；扩展 critical-flows EN/ZH × light/dark × desktop/320px mobile。纯函数保持分隔符、顺序、大小写、旧重复项、空输入 no-op 和删除语义。当前候选尚未验收；exact-head PR 完整 CI → 正常保护合并 → main 八项 CI → 同 SHA Pages/Release 核验 → 七维复评与结项。实时证据及续接以 #374 为准。已批准完整远程 CI（本地 Node 22.16.0、无 pnpm/checkout/GitHub DNS）；不声称本地、实测性能、真机或 AT/IME 验收。
 
+G3.4 首轮 exact-head 完整 PR CI 失败，Firefox 新增合成粘贴用例 8/8 失败；Chromium 全量成功、WebKit 新增 8/8 成功。仅修测试事件载荷并增加防默认行为断言，保留完整原矩阵和运行时代码。根因假设待新 HEAD 完整复验；逐 SHA 失败证据见工程台账及 #374，正式评分不变。
+
 #312/#298/#262/#202/#200/#115 与依赖 PR 保持独立。
 
 ## 工程评分与交付规则

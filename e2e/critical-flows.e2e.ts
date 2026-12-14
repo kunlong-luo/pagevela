@@ -323,11 +323,16 @@ for (const language of ['en', 'zh'] as const) {
         await expect(input).toHaveValue('  ,； ');
         await expect(input).toBeFocused();
         await input.fill('');
-        await input.evaluate(element => {
+        const paste = await input.evaluate(element => {
           const clipboardData = new DataTransfer();
-          clipboardData.setData('text', 'Data QA、Systems QA');
-          element.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }));
+          clipboardData.setData('text/plain', 'Data QA、Systems QA');
+          // Exercise the React paste handler with explicit synthetic clipboard data.
+          // Engines need not preserve clipboardData passed to ClipboardEvent's constructor.
+          const event = new ClipboardEvent('paste', { bubbles: true, cancelable: true });
+          Object.defineProperty(event, 'clipboardData', { value: clipboardData });
+          return { text: clipboardData.getData('text'), prevented: !element.dispatchEvent(event) };
         });
+        expect(paste).toEqual({ text: 'Data QA、Systems QA', prevented: true });
         await expect(input).toHaveValue('');
         await expect(input).toBeFocused();
         await expect(basic.getByText('Data QA', { exact: true })).toHaveCount(1);
