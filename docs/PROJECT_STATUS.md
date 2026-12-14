@@ -1,8 +1,10 @@
 # Pagevela 项目状态 / Project status
 
-> **核验日期：2026-12-13 UTC（G0–G3.2 已正式结项；G3.3 候选待验收）。** 当前已验证网站基线为 `211b10a3bf52d7b041c9f7bcc414c41be5c22616`，发布包源代码仍为 `fec802964686a3bd6be5837a2fef67bd1bb014aa`，正式 Release 为 [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5)（2026-12-04 09:26:28 UTC）。此处是精确 SHA 快照，不是实时 Actions 控制台；后续纯文档部署不会改变历史 ZIP/TAR。
+> **核验日期：2026-12-13 UTC（G0–G3.3 已正式结项；G3.4 候选待验收）。** 当前已验证网站基线为 `bf8203e478c5d6b994eb6b18240110ee7da0d92c`，发布包源代码仍为 `fec802964686a3bd6be5837a2fef67bd1bb014aa`，正式 Release 为 [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5)（2026-12-04 09:26:28 UTC）。此处是精确 SHA 快照，不是实时 Actions 控制台；后续纯文档部署不会改变历史 ZIP/TAR。
 
 ## 已完成的同 SHA 生产验收
+
+G3.3 [#372 final acceptance](https://github.com/kunlong-luo/pagevela/issues/372#issuecomment-7673658483): protected squash [#373](https://github.com/kunlong-luo/pagevela/pull/373), exact head `e8872dc8853192bc06dd1ec0fd5a27ab5af5575a`, main `bf8203e478c5d6b994eb6b18240110ee7da0d92c`; [PR CI #49115121997](https://github.com/kunlong-luo/pagevela/actions/runs/49115121997), [main CI #49116417017](https://github.com/kunlong-luo/pagevela/actions/runs/49116417017) (8/8), [same-SHA Pages #49117747807](https://github.com/kunlong-luo/pagevela/actions/runs/49117747807) build/deploy and [Release #49117838592](https://github.com/kunlong-luo/pagevela/actions/runs/49117838592) no-op success; v2.8.5 unchanged. 459 unit tests, 784 browser passes including headed Firefox 2, 37 existing skips, 24/24 new Header cases on both final PR and main. Formal 89/100 unchanged. No measured runtime or real-device/AT/IME evidence.
 
 G3.2 [G3.2 final acceptance](https://github.com/kunlong-luo/pagevela/issues/370#issuecomment-7666595543): protected squash [#371](https://github.com/kunlong-luo/pagevela/pull/371), final head `a3c899d562cc1391ea01407929b6c9cc352e1eb1`, main `211b10a3bf52d7b041c9f7bcc414c41be5c22616`, [PR CI #49053024554](https://github.com/kunlong-luo/pagevela/actions/runs/49053024554), [main CI #49054739955](https://github.com/kunlong-luo/pagevela/actions/runs/49054739955) (8/8), [same-SHA Pages #49055747343](https://github.com/kunlong-luo/pagevela/actions/runs/49055747343) success; [Release #49055820177](https://github.com/kunlong-luo/pagevela/actions/runs/49055820177) no-op, v2.8.5 unchanged. 459 unit tests, Chromium 264 passed/1 skipped, Firefox/WebKit each 247 passed/18 skipped, headed Firefox 2; 24/24 overlay matrix cases each on final PR and main; 96 Markdown/527 links. Seven-dimension assessment 89/100 unchanged. No quantitative render/latency, physical device, IME, AT or system print evidence. 历史逐 SHA 证据见 [工程验收台账](./ENGINEERING_ACCEPTANCE_20261124.md)。
 
@@ -30,7 +32,11 @@ G3.1 [#367](https://github.com/kunlong-luo/pagevela/issues/367#issuecomment-7663
 
 G3.2 已正式结项，最终证据见上方及工程台账。
 
-G3.3 [#372](https://github.com/kunlong-luo/pagevela/issues/372) — Header 移动快捷操作面板展示职责最小提取，唯一分支 `refactor/g3-header-quick-actions-372`。保留 Header 状态、浅选择器、事件/动作路由、useDialogFocus、语言/主题入口、导入恢复草稿与 PDF/PWA 行为；新增 `src/components/header/MobileQuickActionsPanel.tsx`，扩展既有 critical-flows E2E 双语/双主题/桌面及 320px 移动矩阵（焦点、Escape、操作顺序、草稿持久化）。候选尚未验收；完整 exact-head PR CI → 保护合并 → main 八项 CI → 同 SHA Pages → 正式复评及结项，实时证据与下一会话命令以 #372 为准。无本地 pinned runner，使用已批准完整远程 CI；不声称本地测试、性能提升或真实设备验收。
+G3.3 已正式结项，最终证据见上方及工程台账。
+
+G3.4 [#374](https://github.com/kunlong-luo/pagevela/issues/374) — BasicInfoEditor 求职意向标签转换最小职责提取，唯一分支 `refactor/g3-basic-info-tags-374`。新增 `src/lib/basic-info-tags.ts` 和 `src/tests/basic-info-tags.test.ts`，保持原 UI、标签草稿、事件顺序、焦点、字段、校验、Markdown/持久化链路；扩展 critical-flows EN/ZH × light/dark × desktop/320px mobile。纯函数保持分隔符、顺序、大小写、旧重复项、空输入 no-op 和删除语义。当前候选尚未验收；exact-head PR 完整 CI → 正常保护合并 → main 八项 CI → 同 SHA Pages/Release 核验 → 七维复评与结项。实时证据及续接以 #374 为准。已批准完整远程 CI（本地 Node 22.16.0、无 pnpm/checkout/GitHub DNS）；不声称本地、实测性能、真机或 AT/IME 验收。
+
+G3.4 首轮 exact-head 完整 PR CI 失败，Firefox 新增合成粘贴用例 8/8 失败；Chromium 全量成功、WebKit 新增 8/8 成功。仅修测试事件载荷并增加防默认行为断言，保留完整原矩阵和运行时代码。根因假设待新 HEAD 完整复验；逐 SHA 失败证据见工程台账及 #374，正式评分不变。
 
 #312/#298/#262/#202/#200/#115 与依赖 PR 保持独立。
 

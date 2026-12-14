@@ -9,6 +9,7 @@ import { getTranslation } from '../../i18n';
 import { getDegreeOptions, getJobStatusOptions, getPopularCities } from '../../lib/form-constants';
 import { InternationalPhoneField } from './InternationalPhoneField';
 import { ResumePhotoEditor } from './ResumePhotoEditor';
+import { addJobTargetTags, parseJobTargetTags, removeJobTargetTag } from '../../lib/basic-info-tags';
 
 import { MarketRegion } from '../../types';
 import { getMarketProfile } from '../../lib/market-profile';
@@ -135,23 +136,9 @@ export function BasicInfoEditor({ model, onChange, expanded, onToggleExpanded, s
   };
 
   const addTagsFromString = (raw: string) => {
-    if (!raw.trim()) return;
-    const incoming = raw
-      .split(/[｜|、,，;/；\n]+/)
-      .map(item => item.trim())
-      .filter(Boolean);
-    if (incoming.length === 0) return;
-
-    const existingTags = model.subtitle ? model.subtitle.split(/[｜|]/).map(item => item.trim()).filter(Boolean) : [];
-    const set = new Set(existingTags);
-    const updated = [...existingTags];
-    for (const tag of incoming) {
-      if (!set.has(tag)) {
-        set.add(tag);
-        updated.push(tag);
-      }
-    }
-    handleBasicInfoChange('subtitle', updated.join(' ｜ '));
+    const subtitle = addJobTargetTags(model.subtitle, raw);
+    if (subtitle === null) return;
+    handleBasicInfoChange('subtitle', subtitle);
     setTagInput('');
   };
 
@@ -170,9 +157,7 @@ export function BasicInfoEditor({ model, onChange, expanded, onToggleExpanded, s
   };
 
   const handleRemoveTag = (tagToRemove: string) => {
-    const tags = model.subtitle ? model.subtitle.split(/[｜|]/).map(item => item.trim()).filter(Boolean) : [];
-    const newTags = tags.filter(item => item !== tagToRemove);
-    handleBasicInfoChange('subtitle', newTags.join(' ｜ '));
+    handleBasicInfoChange('subtitle', removeJobTargetTag(model.subtitle, tagToRemove));
   };
 
   const cityInputRef = useRef<HTMLInputElement>(null);
@@ -215,7 +200,7 @@ export function BasicInfoEditor({ model, onChange, expanded, onToggleExpanded, s
     }
   };
 
-  const tags = model.subtitle ? model.subtitle.split(/[｜|]/).map(t => t.trim()).filter(Boolean) : [];
+  const tags = parseJobTargetTags(model.subtitle);
 
   return (
     <div 

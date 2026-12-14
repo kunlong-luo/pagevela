@@ -16,7 +16,7 @@
 
 ## 现行工程治理顺序 G0–G7（2026-12-05）
 
-来源：[已批准规格](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7431918411)；上一任务 [final #351 acceptance](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7432176566)。[G0 #356](https://github.com/kunlong-luo/pagevela/issues/356#issuecomment-7434220574) 已完成；[G1 #358](https://github.com/kunlong-luo/pagevela/issues/358#issuecomment-7505089090) 已完成；[文件清单](./engineering/FILE_INVENTORY.md) 为已验收冻结基线；[G2 #363](https://github.com/kunlong-luo/pagevela/issues/363#issuecomment-7515882323) 已完成；[G3.1 #367](https://github.com/kunlong-luo/pagevela/issues/367#issuecomment-7663443014) 已正式结项（精确证据见工程台账）；G3.2 [G3.2 final acceptance](https://github.com/kunlong-luo/pagevela/issues/370#issuecomment-7666595543) 已正式结项；G3.3 [#372](https://github.com/kunlong-luo/pagevela/issues/372) 为当前唯一 Header 职责治理任务，其他组件、依赖、发版、G4–G7 未启动。每阶段内一个可独立验收的改动一个 Issue/分支/PR/会话；发现高优先级数据安全或发布故障时记录理由并先处理唯一阻塞。所有阶段适用 AGENTS 的精确 SHA 门禁；无本地 runner 时使用负责人批准的完整远程 CI，明确证据边界。目标 95+ 仅为方向，正式七维评分按已部署证据调整。
+来源：[已批准规格](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7431918411)；上一任务 [final #351 acceptance](https://github.com/kunlong-luo/pagevela/issues/351#issuecomment-7432176566)。[G0 #356](https://github.com/kunlong-luo/pagevela/issues/356#issuecomment-7434220574) 已完成；[G1 #358](https://github.com/kunlong-luo/pagevela/issues/358#issuecomment-7505089090) 已完成；[文件清单](./engineering/FILE_INVENTORY.md) 为已验收冻结基线；[G2 #363](https://github.com/kunlong-luo/pagevela/issues/363#issuecomment-7515882323) 已完成；[G3.1 #367](https://github.com/kunlong-luo/pagevela/issues/367#issuecomment-7663443014) 已正式结项（精确证据见工程台账）；G3.2 [G3.2 final acceptance](https://github.com/kunlong-luo/pagevela/issues/370#issuecomment-7666595543) 已正式结项；G3.3 [#372](https://github.com/kunlong-luo/pagevela/issues/372#issuecomment-7673658483) 已正式结项；G3.4 [#374](https://github.com/kunlong-luo/pagevela/issues/374) 为当前唯一 BasicInfoEditor 职责治理任务，其他组件、依赖、发版、G4–G7 未启动。每阶段内一个可独立验收的改动一个 Issue/分支/PR/会话；发现高优先级数据安全或发布故障时记录理由并先处理唯一阻塞。所有阶段适用 AGENTS 的精确 SHA 门禁；无本地 runner 时使用负责人批准的完整远程 CI，明确证据边界。目标 95+ 仅为方向，正式七维评分按已部署证据调整。
 
 | 阶段 | 边界与交付 | 专项验收 |
 | --- | --- | --- |
@@ -31,11 +31,13 @@
 
 G1 候选（不预批准删除）：favicon.ico（核对实际 SVG）、maskable icon（重复内容仍须验证安全区用途）、OG SVG/PNG 源与生成关系、metadata.json/.env.example AI Studio 残留、未用 logo 候选、PROMOTION.md、Vite 重复依赖声明、陈旧 allowBuilds、no-native-select 测试重叠。G1 记录每项依据，不凭此清单直接删除。
 
-G6 构建参考 [quality log](https://github.com/kunlong-luo/pagevela/actions/runs/47304510548/job/144943997083)：welcome gzip 21.7/45 KiB、初始 JS 163/260、CSS 29.2/32、PWA precache raw 2197/2300、lazy PDF gzip 736.6 KiB；仅为当时构建数据。G0 完成记录及 G1 命令已存于 #356 最终验收；G1 最终验收见 #358；G2 最终验收见 #363；G3.1、G3.2 已正式结项，G3.3 为当前唯一任务。
+G6 构建参考 [quality log](https://github.com/kunlong-luo/pagevela/actions/runs/47304510548/job/144943997083)：welcome gzip 21.7/45 KiB、初始 JS 163/260、CSS 29.2/32、PWA precache raw 2197/2300、lazy PDF gzip 736.6 KiB；仅为当时构建数据。G0 完成记录及 G1 命令已存于 #356 最终验收；G1 最终验收见 #358；G2 最终验收见 #363；G3.1–G3.3 已正式结项，G3.4 为当前唯一任务。
 
-### 当前 G3.3 研发交接
+### 当前 G3.4 研发交接
 
-G3.3 [#372](https://github.com/kunlong-luo/pagevela/issues/372) — Header 移动快捷操作面板展示职责最小提取，唯一分支 `refactor/g3-header-quick-actions-372`。保留 Header 状态、浅选择器、事件/动作路由、useDialogFocus、语言/主题入口、导入恢复草稿与 PDF/PWA 行为；新增 `src/components/header/MobileQuickActionsPanel.tsx`，扩展既有 critical-flows E2E 双语/双主题/桌面及 320px 移动矩阵（焦点、Escape、操作顺序、草稿持久化）。候选尚未验收；完整 exact-head PR CI → 保护合并 → main 八项 CI → 同 SHA Pages → 正式复评及结项，实时证据与下一会话命令以 #372 为准。无本地 pinned runner，使用已批准完整远程 CI；不声称本地测试、性能提升或真实设备验收。
+G3.3 [#372 final acceptance](https://github.com/kunlong-luo/pagevela/issues/372#issuecomment-7673658483): protected squash [#373](https://github.com/kunlong-luo/pagevela/pull/373), exact head `e8872dc8853192bc06dd1ec0fd5a27ab5af5575a`, main `bf8203e478c5d6b994eb6b18240110ee7da0d92c`; [PR CI #49115121997](https://github.com/kunlong-luo/pagevela/actions/runs/49115121997), [main CI #49116417017](https://github.com/kunlong-luo/pagevela/actions/runs/49116417017) (8/8), [same-SHA Pages #49117747807](https://github.com/kunlong-luo/pagevela/actions/runs/49117747807) build/deploy and [Release #49117838592](https://github.com/kunlong-luo/pagevela/actions/runs/49117838592) no-op success; v2.8.5 unchanged. 459 unit tests, 784 browser passes including headed Firefox 2, 37 existing skips, 24/24 new Header cases on both final PR and main. Formal 89/100 unchanged. No measured runtime or real-device/AT/IME evidence.
+
+G3.4 [#374](https://github.com/kunlong-luo/pagevela/issues/374) — BasicInfoEditor 求职意向标签转换最小职责提取，唯一分支 `refactor/g3-basic-info-tags-374`。新增 `src/lib/basic-info-tags.ts` 和 `src/tests/basic-info-tags.test.ts`，保持原 UI、标签草稿、事件顺序、焦点、字段、校验、Markdown/持久化链路；扩展 critical-flows EN/ZH × light/dark × desktop/320px mobile。纯函数保持分隔符、顺序、大小写、旧重复项、空输入 no-op 和删除语义。当前候选尚未验收；exact-head PR 完整 CI → 正常保护合并 → main 八项 CI → 同 SHA Pages/Release 核验 → 七维复评与结项。实时证据及续接以 #374 为准。已批准完整远程 CI（本地 Node 22.16.0、无 pnpm/checkout/GitHub DNS）；不声称本地、实测性能、真机或 AT/IME 验收。
 
 ## 下阶段 P1：性能与移动端真实体验（既有背景）
 
