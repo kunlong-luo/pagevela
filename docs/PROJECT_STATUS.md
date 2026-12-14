@@ -1,8 +1,10 @@
 # Pagevela 项目状态 / Project status
 
-> **核验日期：2026-12-13 UTC（G0–G3.3 已正式结项；G3.4 候选待验收）。** 当前已验证网站基线为 `bf8203e478c5d6b994eb6b18240110ee7da0d92c`，发布包源代码仍为 `fec802964686a3bd6be5837a2fef67bd1bb014aa`，正式 Release 为 [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5)（2026-12-04 09:26:28 UTC）。此处是精确 SHA 快照，不是实时 Actions 控制台；后续纯文档部署不会改变历史 ZIP/TAR。
+> **核验日期：2026-12-14 UTC（G0–G3.4 已正式结项；v2.8.6 安全阻塞）。** 当前已验证网站基线为 `db9a10765dbc43cf64b3474add2707519658fd19`，发布包源代码仍为 `fec802964686a3bd6be5837a2fef67bd1bb014aa`，正式 Release 为 [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5)（2026-12-04 09:26:28 UTC）。此处是精确 SHA 快照，不是实时 Actions 控制台；后续纯文档部署不会改变历史 ZIP/TAR。
 
 ## 已完成的同 SHA 生产验收
+
+G3.4 [#374 final acceptance](https://github.com/kunlong-luo/pagevela/issues/374#issuecomment-7686736177): protected squash [#375](https://github.com/kunlong-luo/pagevela/pull/375), exact candidate `586899f0f6853b751b744af85cdd4cad76ee7c5f`, main `db9a10765dbc43cf64b3474add2707519658fd19`; [main CI #49204121732](https://github.com/kunlong-luo/pagevela/actions/runs/49204121732) 8/8, [same-SHA Pages #49205909603](https://github.com/kunlong-luo/pagevela/actions/runs/49205909603) build/deploy, [Release #49205997582](https://github.com/kunlong-luo/pagevela/actions/runs/49205997582) no-op success. 465 unit tests, 808 browser passes including 2 headed, 37 existing skips; formal deployed assessment 89/100 unchanged. v2.8.5 remains the published archive. No measured runtime, real-device or AT/IME claim.
 
 G3.3 [#372 final acceptance](https://github.com/kunlong-luo/pagevela/issues/372#issuecomment-7673658483): protected squash [#373](https://github.com/kunlong-luo/pagevela/pull/373), exact head `e8872dc8853192bc06dd1ec0fd5a27ab5af5575a`, main `bf8203e478c5d6b994eb6b18240110ee7da0d92c`; [PR CI #49115121997](https://github.com/kunlong-luo/pagevela/actions/runs/49115121997), [main CI #49116417017](https://github.com/kunlong-luo/pagevela/actions/runs/49116417017) (8/8), [same-SHA Pages #49117747807](https://github.com/kunlong-luo/pagevela/actions/runs/49117747807) build/deploy and [Release #49117838592](https://github.com/kunlong-luo/pagevela/actions/runs/49117838592) no-op success; v2.8.5 unchanged. 459 unit tests, 784 browser passes including headed Firefox 2, 37 existing skips, 24/24 new Header cases on both final PR and main. Formal 89/100 unchanged. No measured runtime or real-device/AT/IME evidence.
 
@@ -19,6 +21,10 @@ G3.2 [G3.2 final acceptance](https://github.com/kunlong-luo/pagevela/issues/370#
 - **治理清理：** 重复发布归档草稿 [#333](https://github.com/kunlong-luo/pagevela/pull/333) 已关闭、未合并；主分支已包含其可核实的发布证据。旧版已打开的标签页需另行保障兼容。
 
 ## 新会话接手 / Handoff
+
+**2026-12-14 UTC — v2.8.6 发布阻塞 / release blocked:** [#298 preflight](https://github.com/kunlong-luo/pagevela/issues/298#issuecomment-7689349433); [registry audit log #49201453757](https://github.com/kunlong-luo/pagevela/actions/runs/49201453757/job/151359757367) reports exit 1, eight records (1 critical, 3 high, 3 moderate, 1 low). A green report-only job does not mean clean dependencies. First scoped candidate [#361](https://github.com/kunlong-luo/pagevela/pull/361) changes cross-spawn 7.0.6 → 7.1.2 in the existing lockfile (package, snapshot, ESLint and foreground-child references plus integrity), preserving all other dependency entries, including Workbox/glob and both minimatch paths. Source, version, workflow, frozen G1 inventory and historical release assets unchanged. Candidate not accepted until exact-head full PR CI, protected squash, exact main 8/8, same-SHA Pages and registry audit log verify the three cross-spawn records are absent; Windows tooling compatibility and private GitHub alerts remain independently unverified. Then evaluate DOMPurify, glob, terser and minimatch findings in isolated changes; only after release blockers cleared begin v2.8.6, then G3.5. No score increase.
+
+**历史 G3.4 候选记录（已由上述结项证据取代）：**
 
 先读 [AGENTS.md](../AGENTS.md)，核对实时 GitHub。
 
