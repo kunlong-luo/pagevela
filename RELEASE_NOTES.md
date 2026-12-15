@@ -1,3 +1,19 @@
+# Pagevela v2.8.6
+
+**Planned stable release / 待正式发布。** [v2.8.6 planned release address](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.6); currently v2.8.5 remains the independently verified formal release. [Issue #379](https://github.com/kunlong-luo/pagevela/issues/379) tracks version PR, exact-SHA production gates and independent published archive acceptance.
+
+## Highlights / 更新重点
+
+- **Engineering governance / 工程治理：** G0–G2 repository rules, directory and file inventory, and canonical documentation; G3.1–G3.4 CustomSelect keyboard/focus/overlay interaction and Editor, Header, BasicInfoEditor responsibility governance. Existing product behavior and bilingual/theme/responsive contracts preserved; exact evidence in [engineering ledger](./docs/ENGINEERING_ACCEPTANCE_20261124.md).
+- **Security / 安全：** cross-spawn 7.1.2 ([#361](https://github.com/kunlong-luo/pagevela/pull/361)), DOMPurify 3.5.1 ([#360](https://github.com/kunlong-luo/pagevela/pull/360)), glob 14.0.6 ([#376](https://github.com/kunlong-luo/pagevela/pull/376)), terser 5.51.4 ([#362](https://github.com/kunlong-luo/pagevela/pull/362)), minimatch 11.0.10 ([#377](https://github.com/kunlong-luo/pagevela/pull/377)); eight initial registry records removed on accepted baseline. Legacy filelist/minimatch v5 path retained, scoped overrides only. [Final security review](https://github.com/kunlong-luo/pagevela/issues/298#issuecomment-7727057082) records actual main audit exit 0 and separate owner confirmation of no unresolved alerts in enabled private scans, not an independently retrieved private alert list.
+- **Delivery / 交付：** [#378](https://github.com/kunlong-luo/pagevela/pull/378) independent Pages artifact source-map/path and PWA precache review; all 50 production files matched previous reviewed artifact by SHA-256. No device benchmark or universal security guarantee. Version PR changes metadata/docs only; historical tags/assets and data identifiers remain unchanged.
+
+## Compatibility & acceptance / 兼容与验收
+
+No change to IndexedDB, Web Lock, BroadcastChannel, encrypted-share identifiers, backup format or product UI in the version PR. Existing local data compatibility retained. Android/OEM/system print, Windows, actual device performance and broader credential/penetration reviews remain separate limitations. Formal assessment 89/100 until deployed evidence warrants change. Expected assets: `pagevela-2.8.6.zip`, `pagevela-2.8.6.tar.gz`, `SHA256SUMS.txt`; publication and independent downloaded-byte verification are pending, not implied by a planned version. Follow [release procedure](./RELEASING.md) and [project status](./docs/PROJECT_STATUS.md).
+
+---
+
 # Pagevela v2.8.5
 
 **Published / 已发布（2026-12-04）。** [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5) is a formal stable release. Independent post-publication archive verification passed twice on 2026-12-05.

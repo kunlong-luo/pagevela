@@ -62,6 +62,10 @@ docs/
 
 Check local document links with `pnpm run docs:check`. The documentation quality check also runs in CI. The former duplicate `README.en.md` entry was removed: **this README is the canonical English guide**.
 
+## v2.8.6 release candidate
+
+**Release pending.** Pagevela 2.8.6 is the planned stable release of the accepted G0–G3.4 governance, shared control interaction and component responsibility improvements, and five scoped dependency security fixes. [Planned v2.8.6 release](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.6) will become available only after the version PR, exact-SHA main CI, Pages and Release gates pass; independent downloaded archive acceptance is tracked separately in [Issue #379](https://github.com/kunlong-luo/pagevela/issues/379). See [current project status](docs/PROJECT_STATUS.md). The latest independently verified formal release remains v2.8.5 until publication is verified.
+
 ## v2.8.5 release
 
 **Pagevela [v2.8.5](https://github.com/kunlong-luo/pagevela/releases/tag/v2.8.5) was published on 2026-12-04.** The full main CI, same-SHA Pages deployment and release gates passed. Independent post-publication archive verification passed twice on 2026-12-05; see [project status](docs/PROJECT_STATUS.md), [acceptance ledger](docs/ENGINEERING_ACCEPTANCE_20261124.md) and [Issue #351](https://github.com/kunlong-luo/pagevela/issues/351). Download from [Latest Release](https://github.com/kunlong-luo/pagevela/releases/latest).
